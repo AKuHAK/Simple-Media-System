@@ -1325,6 +1325,10 @@ redo:
 
   SMS_CodecContext* lpVideoCtx = lpStm -> m_pCodec;
 
+  /* Pause only parks the renderers; decoders can still own MPEG state and
+   * input packets. Stop all workers before resetting or seeking (#24). */
+  InitQueues ( 0 );
+
   SMS_Codec_MPEG12_Reset (
    SMS_MPEG12_RESET_QUEUE   |
    SMS_MPEG12_RESET_DECODER |
@@ -1354,11 +1358,10 @@ redo:
 
     retVal = -1;
 
-   }  /* end if */
+   } else retVal = 0;  /* workers are stopped: a failed seek cannot resume */
 
   }  /* end if */
 
-  InitQueues ( 0 );
   lpVideoCtx -> HWCtl ( lpVideoCtx, SMS_HWC_Reset );
 
  }  /* end if */
