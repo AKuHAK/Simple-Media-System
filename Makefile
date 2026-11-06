@@ -38,7 +38,8 @@ EE_OBJS  = main.o SMS_OS.o SMS_GS_0.o SMS_GS_1.o SMS_GS_2.o SMS_Timer.o         
            SMS_PlayerBallSim.o SMS_SIF.o SMS_ContainerJPG.o SMS_FileMapping.o     \
            SMS_JPEGData.o SMS_JPEG.o SMS_Rescale.o SMS_MPEGInit.o                 \
            lzma2.o xz_crc32.o xz_dec_lzma2.o xz_dec_stream.o jellyfish_jpg.o     \
-           SMS_IconsRGBA.o SMS_LoadingRGBA.o SMS_BallRGBA.o splash_jpg.o main_bg_mini_jpg.o
+           SMS_IconsRGBA.o SMS_LoadingRGBA.o SMS_BallRGBA.o splash_jpg.o main_bg_mini_jpg.o \
+           SMS_Args.o
 
 ifeq ($(BDM),1)
   IRX_DIR = irx/
@@ -116,6 +117,11 @@ $(EE_OBJ_DIR)SMS_MPEG.o : $(EE_SRC_DIR)SMS_MPEG.c $(EE_INC_DIR)SMS_MPEG.h
 
 $(EE_OBJ_DIR)SMS_H263.o : $(EE_SRC_DIR)SMS_H263.c $(EE_INC_DIR)SMS_MPEG.h
 	$(EE_CC) $(EE_CFLAGS) $(EE_INCS) -c $< -o $@
+
+# SMS_Args ( command-line options ) is built -G0: the GP small-data window is ~35 bytes from
+# full at -G8192, and even its string literals would overflow it. Nothing references its data
+# GP-relative from outside ( accessors only, see SMS_Args.h ), so this is safe.
+$(EE_OBJ_DIR)SMS_Args.o : EE_CFLAGS += -G0
 
 # The C/assembly motion layout is shared even though the core is handwritten.
 $(EE_OBJ_DIR)libmpeg.o $(EE_OBJ_DIR)libmpeg_core.o: $(EE_INC_DIR)libmpeg_internal.h $(EE_INC_DIR)libmpeg.h

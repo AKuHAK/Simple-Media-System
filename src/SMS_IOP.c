@@ -15,6 +15,7 @@
 #define NO_DEBUG 1
 #include "SMS.h"
 #include "SMS_IOP.h"
+#include "SMS_Args.h"
 #include "SMS_Data.h"
 #include "SMS_Config.h"
 
@@ -1663,6 +1664,12 @@ void SMS_IOPInit ( void ) {
 
  DIAG_CRUMB ( 53, "SPU init" );
  if ( s_fLIBSD ) SPU_Initialize ();   /* no LIBSD -> no AUDSRV -> nothing to bind to */
+
+ DIAG_CRUMB ( 63, "args device" );
+/* -file ( SMS_Args.c ): start the device that holds it BEFORE the AUTO_* starts below, so a
+ * saved "autostart HDD" cannot take the ATA bus from an exFAT ( ata_bd ) file and vice versa.
+ * No-op without -file. */
+ SMS_ArgsStartDevice ();
 
  DIAG_CRUMB ( 54, "HDD APA" );
  if ( g_Config.m_NetworkFlags & SMS_DF_AUTO_HDD ) SMS_IOPStartHDD ( 1 );

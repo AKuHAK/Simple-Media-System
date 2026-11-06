@@ -25,6 +25,7 @@
 #include "SMS_PgInd.h"
 #include "SMS_CDDA.h"
 #include "SMS_VIF.h"
+#include "SMS_Args.h"
 #include <kernel.h>
 #include <sys/ioctl.h>
 #include <fileio.h>
@@ -37,7 +38,17 @@ DISABLE_EXTRA_TIMERS_FUNCTIONS();
 
 int main ( int argc, char** argv ) {
 
- if ( argc > 0 && argv[ 0 ][ 0 ] == 'm' && argv[ 0 ][ 1 ] == 'c' ) {
+ int lfVideo;
+
+/* "-<arg>=<value>" options ( NHDDL style, see SMS_Args.h ). Parsed first: argv[ 0 ] may itself
+ * be an option when the launcher passes no ELF path, and then it is not a boot dir either. */
+ if (  SMS_ArgsPresent ( argc, argv )  ) SMS_ArgsParse ( argc, argv );
+
+ if ( argc > 0 && argv[ 0 ][ 0 ] == '-' ) {
+
+  ;   /* no ELF path in argv[ 0 ] -> no CWD, settings stay on the memory card */
+
+ } else if ( argc > 0 && argv[ 0 ][ 0 ] == 'm' && argv[ 0 ][ 1 ] == 'c' ) {
 
   char lSlot = argv[ 0 ][ 2 ];
 
@@ -88,6 +99,8 @@ int main ( int argc, char** argv ) {
  GUI_DeleteObject ( g_pVerStr );
  SMS_PgIndStop ();
 
+ lfVideo = SMS_ArgsApplyVideo ();   /* -video: after every SMS.cfg ( re )load, so it wins */
+
 #ifdef BDM
 /* Filesystem boot ( USB / MMCE / ... ): the config -- and thus the chosen display
  * mode -- was loaded by SMS_IOPInit AFTER GUI_Initialize already brought the
@@ -104,15 +117,20 @@ int main ( int argc, char** argv ) {
  * desktop kept its pre-config default background and the skin a user picked
  * never came back after restart ( #27 ). The mode is Default here, so
  * GSContext_Init re-inits to the same mode -- no flash, just the repaint. */
- if (   SMS_ConfigOnFS () &&
+ if (   lfVideo || (
+        SMS_ConfigOnFS () &&
         (  g_Config.m_DisplayMode != GSVideoMode_Default || g_Config.m_SkinName[ 0 ]  ) &&
-        !( g_pBootDir[ 0 ] == 'm' && g_pBootDir[ 1 ] == 'c' )
+        !( g_pBootDir[ 0 ] == 'm' && g_pBootDir[ 1 ] == 'c' )  )
  ) GUI_Initialize ( 0 );
 /* ^ the re-init applies the saved display mode for FS boots whose config loaded LATE ( the
  * device mounts only in SMS_IOPInit, after the screen came up in the default mode ). An mc
  * boot re-mounts early, so its config -- and the mode -- already applied inside the first
  * GUI_Initialize; skip the redundant re-init to avoid a boot-time mode flash. */
+#else
+ if ( lfVideo ) GUI_Initialize ( 0 );   /* -video */
 #endif
+
+ if ( SMS_ArgsFile () ) SMS_ArgsRun ();   /* -file: play and leave SMS, never returns */
 
  GUI_Run ();
 

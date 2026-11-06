@@ -33,6 +33,7 @@
 #include "SMS_RC.h"
 #include "SMS_PgInd.h"
 #include "SMS_GUIClock.h"
+#include "SMS_Args.h"
 
 #include <kernel.h>
 #include <loadfile.h>
@@ -970,7 +971,10 @@ void GUI_Run ( void ) {
 
  u64           lEvent;
 
- if ( !s_lLevel++ ) {
+/* -file ( SMS_Args.c ) plays without the browser loop, so the player menu's GUI_Run is the
+ * FIRST one here. It must still behave as the nested run it always is: the browser set-up
+ * below would reset g_CMedia under the playing file and post an HDD mount into the menu. */
+ if ( !s_lLevel++ && !SMS_ArgsFile () ) {
 
   s_GUIFlags |= GUIF_DEV_CHECK;
   g_CMedia    = -1;
