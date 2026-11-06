@@ -87,6 +87,25 @@ relaunch; changing Autostart alone does not unload the running stack. An IOP
 restart also invalidates storage mounts. [Devices](https://nathanneurotic.github.io/Simple-Media-System/devices.html)
 · [Network setup](https://nathanneurotic.github.io/Simple-Media-System/network.html).
 
+### Command-line arguments
+
+Like NHDDL, SMS accepts launcher options in `argv` as `-<arg>=<value>` (any
+position; `argv[0]` stays the ELF path). With `-file` SMS skips the browser,
+plays the file and exits when playback ends, so a launcher (e.g. the PSBBN
+movie channel) gets control back. `SMS.cfg` is still loaded.
+
+| Argument | Values |
+|---|---|
+| `-file=<path>` | `mass0:/…`, `mmce0:/…`, `udpfs:/…`, `host:…`, `pfs:/…` (needs `-partition`), or `hdd0:<partition>:pfs:/<path>`; a `file://` prefix is ignored |
+| `-mode=<dev>` | `usb`, `ata`, `mx4sio`, `ilink`, `mass` (all four), `mmce`, `hdd`, `udpfs`; repeatable or comma-separated. Default: from the path prefix |
+| `-partition=<name>` | APA partition mounted read-only on `pfs:` (`__contents` or `hdd0:__contents`) |
+| `-video=<mode>` | `auto`, `ntsc`, `pal`, `480p`, `576p`, `720p`, `1080i`, `vesa60`, `vesa75`; this run only, not saved |
+| `-exit=<elf>` | ELF to start after playback (the "Exit to → EXEC" path). Default: `Exit(0)` |
+
+Example: `SMS.elf -file=hdd0:__contents:pfs:/movie/clip.avi -video=480p`.
+Subtitles `<name>.srt/.sub/.txt` next to the file are picked up when enabled
+in player settings. If the file cannot be opened, SMS shows an error and exits.
+
 For folder shuffle, enable **Player settings → MP3 settings → Randomize playlist**,
 then use **Play all → Video** or Audio. The preference also affects video folders.
 
