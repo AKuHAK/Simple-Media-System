@@ -202,6 +202,22 @@ static void _normalize_file ( const char* apPath ) {
 
   lMode = SMS_ARGS_MODE_HDD;
 
+ } else if ( !strncmp ( apPath, "pfs:/__", 7 ) ) {
+
+  const char* lpPart = apPath + 5;
+  const char* lpRest = strchr ( lpPart, '/' );
+
+  if ( !lpRest ) return;
+
+  _set_partition ( lpPart, lpRest - lpPart );
+
+  if (  strlen ( lpRest ) + 6 > sizeof ( s_File )  ) return;
+
+  strcpy ( s_File, g_pPFS );                 /* "pfs:" */
+  strcat ( s_File, lpRest );
+
+  lMode = SMS_ARGS_MODE_HDD;
+
  } else {
 
   if (  strlen ( apPath ) + 1 > sizeof ( s_File )  ) return;
