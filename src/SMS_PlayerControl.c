@@ -647,9 +647,11 @@ static int PlayerControl_Scroll ( int aDir ) {
 
  if ( lpStm -> m_pCodec -> m_ID == SMS_CodecID_MPEG1 ||
       lpStm -> m_pCodec -> m_ID == SMS_CodecID_MPEG2
- ) lIncr <<= 3;
+ ) lIncr *= 8;
 
  lTime += lIncr;
+
+ if ( lTime < lpCont -> m_StartTime ) lTime = lpCont -> m_StartTime;
 
  lpFileCtx -> Stream ( lpFileCtx, lpFileCtx -> m_CurPos,  0 );
  lpFileCtx -> Stream ( lpFileCtx, lpFileCtx -> m_CurPos, 10 );
@@ -672,7 +674,11 @@ static int PlayerControl_Scroll ( int aDir ) {
    retVal = 0;
    break;
 
-  } else if ( lTime == 0LL ) {
+  }  /* end if */
+
+  lFilePos = lpFileCtx -> m_CurPos;
+
+  if ( lTime == lpCont -> m_StartTime ) {
 
    s_Player.m_VideoTime = 0;
    s_Player.m_AudioTime = 0;
@@ -682,8 +688,6 @@ static int PlayerControl_Scroll ( int aDir ) {
    break;
 
   }  /* end if */
-
-  lFilePos = lpFileCtx -> m_CurPos;
 
   if (  s_Player.m_pVideoCodec -> Decode (
          lpStm -> m_pCodec, lpDispBuff, lpBuff
@@ -784,7 +788,7 @@ static int PlayerControl_Scroll ( int aDir ) {
 
   lTime += lIncr;
 
-  if ( lTime < 0 ) lTime = 0;
+  if ( lTime < lpCont -> m_StartTime ) lTime = lpCont -> m_StartTime;
 
   SMS_Codec_MPEG12_Reset ( SMS_MPEG12_RESET_DECODER );
 
@@ -1041,7 +1045,9 @@ unsigned int PlayerControl_GSPacket ( int anY, SMS_List* apList, uint64_t* apDMA
 
   if ( anY >= -32 ) {
 
-   unsigned int lLen   = strlen (  _STR( lpNode )  );
+   char         lName[ 320 ];   /* never longer than the node, so PlayerControl_GSPLen still bounds it */
+   const char*  lpName = DisplayUTF8 (  _STR( lpNode ), lName, sizeof ( lName )  );
+   unsigned int lLen   = strlen ( lpName );
    int          lH     = 32;
    int          lDTY   = 0;
    int          lY     = anY;
@@ -1049,12 +1055,12 @@ unsigned int PlayerControl_GSPacket ( int anY, SMS_List* apList, uint64_t* apDMA
    int          lDW;
    float        lAR;
 
-   while (   GSFont_WidthEx (  _STR( lpNode ), lLen, lDelta  ) > lDispW && lDelta > -16   ) --lDelta;
-   while (   GSFont_WidthEx (  _STR( lpNode ), lLen, lDelta  ) > lDispW                   ) --lLen;
+   while (   GSFont_WidthEx (  ( char* )lpName, lLen, lDelta  ) > lDispW && lDelta > -16   ) --lDelta;
+   while (   GSFont_WidthEx (  ( char* )lpName, lLen, lDelta  ) > lDispW                   ) --lLen;
 
    lAR      = ( 32.0F + lDelta ) / 32.0F;
    lDW      = lDelta << 4;
-   lCurX    = (   g_GSCtx.m_Width - GSFont_WidthEx (  _STR( lpNode ), lLen, lDelta  )   ) >> 1;
+   lCurX    = (   g_GSCtx.m_Width - GSFont_WidthEx (  ( char* )lpName, lLen, lDelta  )   ) >> 1;
    lDelta >>= lShift;
 
    if ( lCurX > g_GSCtx.m_Width ) lCurX = 0;
@@ -1090,7 +1096,7 @@ unsigned int PlayerControl_GSPacket ( int anY, SMS_List* apList, uint64_t* apDMA
 
    for ( j = 0; j < lLen; ++j, k += 4 ) {
 
-    unsigned char lChr = _STR( lpNode )[ j ] - ' ';
+    unsigned char lChr = lpName[ j ] - ' ';
 
     lX     = lCurX << 4;
     lCurX += ( int )(  ( float )g_GSCharWidth[ lChr ] * lAR + 0.5F  );
@@ -1221,7 +1227,7 @@ int PlayerControl_ScrollBar (  void ( *InitQueues ) ( int )  ) {
  lpIPUCtx -> Suspend ();
 begin:
  lScale   = (  lTotalTime / ( g_Config.m_ScrollBarNum + 1 )  );
- lCurPos1 = (  lPassTime / lScale  );
+ lCurPos1 = ( float )lPassTime / ( float )lScale;
 
  for (  j = 0; j < ( g_Config.m_ScrollBarNum - 1 ); j += 1  )
 
@@ -1234,12 +1240,9 @@ begin:
 
  int     lCurPos = SMS_clip ( lCurPos1, 0, g_Config.m_ScrollBarNum );
  int     lDir    = 0;
+ int     lDraw   = 1;
  int64_t lTime;
  int64_t lPos;
-
- lScale = (  lTotalTime / ( g_Config.m_ScrollBarNum + 1 )  );
-
- _sc_repaint ( lPassTime + lpCont -> m_StartTime, 2, lCurPos );
 
  if ( g_CMedia & 1 ) CDVD_Stop ();
 
@@ -1266,6 +1269,10 @@ begin:
   }  /* end else */
 
   lPassTime = lTime;
+  if ( lDraw ) {
+   _sc_repaint ( lTime + lpCont -> m_StartTime, 2, lCurPos );
+   lDraw = 0;
+  }  /* end if */
   lButtons  = GUI_ReadButtons ();
 
   if ( lButtons && g_Timer > lNextTime ) {
@@ -1283,13 +1290,13 @@ begin:
 
     lCurPos = SMS_clip (  ( lCurPos + 1 ), 0, g_Config.m_ScrollBarNum  );
     lResume = 0;
-    _sc_repaint ( lTime + lpCont -> m_StartTime, 2, lCurPos );
+    lDraw   = 1;
 
    } else if (  ( lButtons == SMS_PAD_LEFT || lButtons == RC_SCAN_LEFT ) && lCurPos > 0  ) {
 
     lCurPos = SMS_clip (  ( lCurPos - 1 ), 0, g_Config.m_ScrollBarNum  );
     lResume = 0;
-    _sc_repaint ( lTime + lpCont -> m_StartTime, 2, lCurPos );
+    lDraw   = 1;
 
    } else if ( lButtons == SMS_PAD_TRIANGLE || lButtons == RC_RESET || lButtons == RC_RETURN || lButtons == RC_STOP ) {
 
@@ -1325,6 +1332,10 @@ redo:
 
   SMS_CodecContext* lpVideoCtx = lpStm -> m_pCodec;
 
+  /* Pause only parks the renderers; decoders can still own MPEG state and
+   * input packets. Stop all workers before resetting or seeking (#24). */
+  InitQueues ( 0 );
+
   SMS_Codec_MPEG12_Reset (
    SMS_MPEG12_RESET_QUEUE   |
    SMS_MPEG12_RESET_DECODER |
@@ -1338,14 +1349,15 @@ redo:
 
    lpFileCtx -> Stream ( lpFileCtx, lpFileCtx -> m_CurPos, 0 );
 
-   lDir = ( lTime - lPassTime );
-
-   if ( lDir >  0 ) lDir =  1;
-   if ( lDir <= 0 ) lDir = -1;
+   lDir = lTime > ( s_Player.m_VideoTime - lpCont -> m_StartTime ) ? 1 : -1;
 
    lPos = SMS_Rescale (  lTime, lpStm -> m_TimeBase.m_Den, SMS_TIME_BASE * ( int64_t )lpStm -> m_TimeBase.m_Num  );
  
-   if (  lpCont -> Seek ( lpCont, s_Player.m_VideoIdx, lDir, lPos )  ) {
+   /* A forward seek fails when no keyframe follows the target: use the one before it.
+    * The MPEG-PS seek ignores the direction, so repeating it would only rescan. */
+   if (  lpCont -> Seek ( lpCont, s_Player.m_VideoIdx, lDir, lPos ) ||
+         (  lDir > 0 && lpCont -> m_pName != g_pMPEGPS && lpCont -> Seek ( lpCont, s_Player.m_VideoIdx, -1, lPos )  )
+   ) {
 
     lpFileCtx -> Stream ( lpFileCtx, lpFileCtx -> m_CurPos, lpFileCtx -> m_StreamSize >> 3 );
 
@@ -1354,11 +1366,14 @@ redo:
 
     retVal = -1;
 
-   }  /* end if */
+   } else {
+
+    retVal = 0;  /* workers are stopped: a failed seek cannot resume */
+
+   }  /* end else */
 
   }  /* end if */
 
-  InitQueues ( 0 );
   lpVideoCtx -> HWCtl ( lpVideoCtx, SMS_HWC_Reset );
 
  }  /* end if */

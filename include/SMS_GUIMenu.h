@@ -27,7 +27,8 @@
 #define MENU_ITEM_TYPE_PALIDX 0x00000002
 #define MENU_ITEM_HIDDEN      0x00800000
 
-#define MENU_FLAGS_TEXT 0x00000001
+#define MENU_FLAGS_TEXT  0x00000001
+#define MENU_FLAGS_NAMES 0x00000002   /* items are file names: drawn through DisplayUTF8 */
 
 struct GUIMenu;
 
@@ -92,6 +93,7 @@ GUIObject* GUI_CreateMenuSMS ( void );
 GUIMenuState* GUI_MenuPushState        ( GUIMenu*              );
 int           GUI_MenuPopState         ( GUIMenu*              );
 void          GUIMenu_SelectItemByName ( GUIMenu*, const char* );
+void          GUIMenu_SelectItem       ( GUIMenu*, int         );
 void          GUIMenu_ShowItem         ( GUIMenu*, int, int    );
 
 #ifdef __cplusplus

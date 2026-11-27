@@ -44,7 +44,7 @@ formats and file extensions this build plays:</p>
 <tr><td>AAC Main / LC and HE-AAC/SBR</td><td><code>.aac</code> <code>.m4a</code> <code>.mp4</code></td><td><code>.aac</code>
 is raw ADTS; <code>.m4a</code> is the audio-only ISO-BMFF route. An audio-only <code>.mp4</code> falls back to the
 same reader.</td></tr>
-<tr><td>AC3 (Dolby&nbsp;Digital)</td><td><code>.ac3</code></td><td>The same audio format SMS decodes for DVD-style video soundtracks.</td></tr>
+<tr><td>AC3 (Dolby&nbsp;Digital)</td><td><code>.ac3</code></td><td>The same audio format SMS decodes for DVD-style video soundtracks. SMS mixes 5.1 down to stereo, or with <b>S/PDIF - Dolby Digital/DTS</b> on (and <b>Video auto 2:2 pulldown</b> off) passes it untouched to a receiver.</td></tr>
 <tr><td>FLAC</td><td><code>.flac</code></td><td>Mono or stereo; decoded to 16-bit PCM output.</td></tr>
 <tr><td>Ogg Vorbis</td><td><code>.ogg</code></td><td>Mono or stereo; decoded to 16-bit PCM output.</td></tr>
 <tr><td>WMA v1 / v2</td><td><code>.wma</code></td><td>Windows Media Audio carried in an ASF container. This is audio,
@@ -114,7 +114,7 @@ Triangle to step up a level. The <b>status line</b> at the bottom shows your cur
 <p>Highlight the audio file and press <kbd>✕</kbd>. SMS opens the audio player and starts playback.</p></div>
 </div>
 
-<p><img src="images/usage-sms-mp3browsing.png" alt="Browsing to an MP3 file in the SMS file list" style="max-width:100%;border-radius:8px">
+<figure class="ui-capture"><a href="assets/ui/music-folder.png"><img src="assets/ui/music-folder.png" width="640" height="480" loading="lazy" decoding="async" alt="SMS file list of a Music folder with three MP3 files, each shown with a note icon"></a><figcaption>A folder of MP3 files in the SMS file list.</figcaption></figure>
 </p>
 
 <h3 id="player-screen">The audio player screen</h3>
@@ -133,9 +133,13 @@ track is enough — it plays on through the rest of the folder's music, skipping
 press <b>Triangle</b>. To play a folder without picking a track first, highlight the <i>folder</i> and choose
 <b>Play all → Audio</b>. Two related options live in
 <b>Settings → Player settings → MP3 settings</b>: <b>Randomize playlist</b> and <b>Repeat mode</b>.</p>
-<p>They behave differently from what the names suggest. <b>Repeat mode</b> repeats <i>the item you are playing</i>,
-not the folder — so with an <code>.m3u</code> playlist it loops the whole playlist, but during folder playback it
-loops the current track and never advances. Turn it off if you want a folder to play through.</p></details>
+<p>They behave differently from what the names suggest. <b>Repeat mode</b> only acts when the last track ends: with an
+<code>.m3u</code> playlist with several entries it starts again from the first track. Anything else, including each track of
+<b>Play all → Audio</b>, is a single item, so it is simply replayed. With Repeat mode off, a track started from the file
+browser plays on through its folder and then stops; with Repeat mode on, that track replays instead.
+<b>Randomize playlist</b> changes what pressing <b>Cross</b> on a track does: each next track is picked at random from
+the folder's other tracks, so a track can come round again before the rest have played, and it keeps going until you
+stop it, so with it on a folder does not stop at its end either: turn it off for that. For a shuffle that plays each track once, use <b>Play all → Audio</b>.</p></details>
 
 <h2 id="playlists">Playlists (M3U)</h2>
 <p>An <b>M3U</b> file (<code>.m3u</code>) is a plain-text list of tracks to play, in order. Instead of opening songs
@@ -217,6 +221,6 @@ in the <a href="settings.html">Settings reference</a>.</div>
 <p class="audit-source">Code/fixture references: <a href="https://github.com/NathanNeurotic/Simple-Media-System/blob/master/src/SMS_Codec.c">decoder registration</a>, <a href="https://github.com/NathanNeurotic/Simple-Media-System/blob/master/include/SMS_Container.h">stream table</a>, <a href="https://github.com/NathanNeurotic/Simple-Media-System/blob/master/tools/gen-test-media.sh">fixture definitions</a>. See <a href="known-issues.html">current acceptance gaps</a>.</p>
 </main><aside class="toc" aria-label="On this page"><div class="toc-h">On this page</div><nav id="toc-nav" aria-label="Page sections"></nav></aside></div>
 <footer><p><b>SMS Documentation</b> — Simple Media System for PlayStation 2. Created by Eugene Plotnikov; this community fork is maintained by NathanNeurotic and contributors. <a href="credits.html">Credits &amp; licenses</a>.</p>
-<p class="prov-inline">Documentation reviewed 2026-10-27. See <a href="known-issues.html">known issues and validation limits</a>. Sister projects: <a href="https://nathanneurotic.github.io/Launchstation/">Launchstation</a> · <a href="https://nathanneurotic.github.io/POPSLoader/">POPSLoader</a> · <a href="https://nathanneurotic.github.io/Open-PS2-Loader/">RiptOPL</a>.</p></footer>
+<p class="prov-inline">Documentation reviewed 2026-10-27. See <a href="known-issues.html">known issues and validation limits</a>. Sister projects: <a href="https://nathanneurotic.github.io/Launchstation/">Launchstation</a> · <a href="https://nathanneurotic.github.io/POPSLoader/">POPSLoader</a> · <a href="https://nathanneurotic.github.io/RiptOPL/">RiptOPL</a>.</p></footer>
 <script src="data/search-index.js"></script><script src="assets/app.js"></script><script src="assets/orbs.js"></script>
 </body></html>

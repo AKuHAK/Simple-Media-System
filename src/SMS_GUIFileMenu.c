@@ -43,7 +43,6 @@
 static char s_pPPHDL[] __attribute__(   (  section( ".data" ), aligned( 1 )  )   ) = "PP.HDL.";
 static char s_pHDLdr[] __attribute__(   (  section( ".data" ), aligned( 1 )  )   ) = "HDLoade";
 
-extern int  TranslateUTF8 ( int, char*, int, const char* );   /* SMS_InverseCodePages.c */
 extern char g_SMSLng[ 12 ] __attribute__(   (  aligned( 1 ), section( ".data" )  )   );
 extern char g_SMSPal[ 13 ] __attribute__(   (  aligned( 1 ), section( ".data" )  )   );
 extern char g_SMSSMB[ 128 ] __attribute__(   (  aligned( 1 ), section( ".data" )  )   );
@@ -241,20 +240,29 @@ static void _artwork_packet ( u64* apDMA, unsigned char* apPixels, int aX, int a
  * Ordinary photographs and audio/playlist artwork remain browseable. */
 static int _is_video_artwork ( SMS_ListNode* apNode ) {
  SMS_ListNode* lpMedia;
+ const char* lpName;
  const char* lpExt;
  char lName[ 320 ];
- int i;
+ int lJPEG;
+ unsigned int lStem;
 
  if ( !g_pFileList || ( int )apNode -> m_Param != GUICON_PICTURE ) return 0;
- lpExt = strrchr ( _STR( apNode ), '.' );
- if ( !lpExt || ( stricmp ( lpExt, ".jpg" ) && stricmp ( lpExt, ".jpeg" ) ) ) return 0;
+ lpName = _STR( apNode );
+ lpExt  = strrchr ( lpName, '.' );
+ if ( !lpExt || lpExt == lpName || ( stricmp ( lpExt, ".jpg" ) && stricmp ( lpExt, ".jpeg" ) ) ) return 0;
+ lJPEG = !stricmp ( lpExt, ".jpeg" );
+ lStem = ( unsigned int )( lpExt - lpName );
+ if ( lStem + ( lJPEG ? 6 : 5 ) > sizeof ( lName ) ) return 0;
 
  for ( lpMedia = g_pFileList -> m_pHead; lpMedia; lpMedia = lpMedia -> m_pNext ) {
+  const char* lpVideo = _STR( lpMedia );
+  const char* lpDot;
   int lType = ( int )lpMedia -> m_Param;
   if ( lType != GUICON_AVI && lType != GUICON_AVIS ) continue;
-  for ( i = 0; i < 2; ++i )
-   if ( SMS_ArtworkName ( lName, sizeof ( lName ), _STR( lpMedia ), i ) &&
-        !stricmp ( lName, _STR( apNode ) ) ) return 1;
+  lpDot = strrchr ( lpVideo, '.' );
+  if ( lpDot && ( unsigned int )( lpDot - lpVideo ) == lStem &&
+       SMS_ArtworkName ( lName, sizeof ( lName ), lpVideo, lJPEG ) &&
+       !stricmp ( lName, lpName ) ) return 1;
  }
  return 0;
 }
@@ -293,63 +301,16 @@ static int _filter_item ( SMS_ListNode* apNode ) {
 
 }  /* end _filter_item */
 
-/* Filenames arrive as UTF-8 and the font is a single-byte codepage, so an accented letter
- * is TWO bytes and gets drawn as TWO glyphs -- "Canción" measures 30px where "Cancion"
- * measures 15px for the same letter. That extra width is what pushes an accented name past
- * the column and makes the fit loop below chop the tail, which is what a Spanish tester
- * reported: remove the accents and the name shows in full.
- *
- * ( The signed-char width lookup fixed in adf377e was a genuine out-of-bounds read on the
- *   same bytes and had to go, but it is not the whole story: correcting it leaves each
- *   accent still costing two glyphs. )
- *
- * bdmfs_fatfs.irx is the module SMS loads, and it really does emit UTF-8 -- its code carries
- * the encoder signature ( the < 0x80 / < 0x800 range tests, the 0x3F continuation mask and
- * the 0xC0 lead-byte construction ); the unused bdmfs_vfat.irx has none of it.
- *
- * TranslateUTF8 already does this conversion for subtitles, and collapses each sequence to
- * one codepage byte -- so the name both measures and DRAWS correctly. Unmappable characters
- * become '?' ( NOT_AVAILABLE_CHAR ), never NUL, so a name can never be cut short by this.
- *
- * DISPLAY ONLY. The node's own string stays untouched and is what every fioOpen uses; a
- * transcoded name would not open. */
-static int _is_utf8 ( const char* apStr ) {
-
- int lfAny = 0;
-
- while ( *apStr ) {
-
-  unsigned char c = ( unsigned char )*apStr++;
-
-  if ( c < 0x80 ) continue;
-
-  if ( c >= 0xC2 && c <= 0xDF ) {                       /* 2-byte */
-   if (  (  ( unsigned char )*apStr & 0xC0  ) != 0x80  ) return 0;
-   ++apStr;
-  } else if ( c >= 0xE0 && c <= 0xEF ) {                /* 3-byte */
-   if (  (  ( unsigned char )apStr[ 0 ] & 0xC0  ) != 0x80 ||
-         (  ( unsigned char )apStr[ 1 ] & 0xC0  ) != 0x80  ) return 0;
-   apStr += 2;
-  } else return 0;                                      /* stray continuation or 4-byte */
-
-  lfAny = 1;
-
- }  /* end while */
-
- return lfAny;   /* pure ASCII -> 0: nothing to convert, leave it alone */
-
-}  /* end _is_utf8 */
+/* Names are drawn through DisplayUTF8 ( SMS_InverseCodePages.c ): USB names arrive as UTF-8,
+ * and drawn raw each accented letter costs two glyphs, which made the fit loop below chop
+ * the tail of the name. Display only -- the node keeps the real name for fioOpen. */
 
 static _FileMenuItem* GUIFileMenu_RenderItem ( SMS_ListNode* apNode, int anY, int aWidth, int afDim ) {
 
  int            lLen;
  _FileMenuItem* retVal;
  char           lName[ 320 ];
- const char*    lpName = _STR( apNode );
-
- if (  _is_utf8 ( lpName )  &&
-       TranslateUTF8 (  g_GSCtx.m_CodePage, lName, sizeof ( lName ) - 1, lpName  ) > 0
- ) lpName = lName;
+ const char*    lpName = DisplayUTF8 (  _STR( apNode ), lName, sizeof ( lName )  );
 
  lLen = strlen ( lpName );
 
@@ -397,7 +358,7 @@ static void _poster_names ( SMS_ListNode* apNode, char aLines[ 2 ][ 320 ], int a
  const char* lpName = _STR( apNode );
  const char* lpDot;
  int lLen, lFirst, lRest, lSkip = 0;
- if ( _is_utf8 ( lpName ) && TranslateUTF8 ( g_GSCtx.m_CodePage, lName, sizeof ( lName ) - 1, lpName ) > 0 ) lpName = lName;
+ lpName = DisplayUTF8 ( lpName, lName, sizeof ( lName ) );
  lLen = strlen ( lpName );
  /* Captions only: preserve extensions in the actual list nodes/file paths. */
  lpDot = strrchr ( lpName, '.' );
@@ -451,15 +412,21 @@ static void _poster_render ( GUIFileMenu* apMenu, int aCtx ) {
  lFontW = lTextH * 25 / 22 - 32;
  lFontH = lTextH - 32;
  if ( !apMenu -> m_pGSPacket ) {
-  unsigned char* lpPixels;
-  const void* lKey;
+  unsigned char* lpPixels = NULL;
+  const void* lKeys[ SMS_ARTWORK_SLOTS ];
+  unsigned int lKeyCount = 0, lSelIdx = SMS_ARTWORK_SLOTS;
   u64* lpDMA;
   int lPosterX = lSplit + ( g_GSCtx.m_Width - lSplit - SMS_POSTER_COLUMNS * lTile ) / 2;
   _artwork_position ( apMenu );
-  lKey = apMenu -> m_pCurrent;
+  lpNode = apMenu -> m_pFirst;
+  while ( lpNode && lKeyCount < SMS_ARTWORK_SLOTS ) {
+   if ( lpNode == apMenu -> m_pCurrent ) lSelIdx = lKeyCount;
+   lKeys[ lKeyCount++ ] = lpNode;
+   lpNode = lpNode -> m_pNext;
+  }
   _artwork_drain ();
-  SMS_ArtworkPage ( &apMenu -> m_Artwork, lKey ? &lKey : NULL, lKey ? 1 : 0 );
-  lpPixels = lKey ? SMS_ArtworkGet ( &apMenu -> m_Artwork, 0, _artwork_load, apMenu ) : NULL;
+  SMS_ArtworkPage ( &apMenu -> m_Artwork, lKeys, lKeyCount );
+  if ( lSelIdx < lKeyCount ) lpPixels = SMS_ArtworkGet ( &apMenu -> m_Artwork, lSelIdx, _artwork_load, apMenu );
   lpDMA = GSContext_NewList ( GS_RRT_PACKET_SIZE() );
   GS_RenderRoundRect ( ( GSRoundRectPacket* )( lpDMA - 2 ), 0, 60,
    g_GSCtx.m_Width - 1, g_GSCtx.m_Height - 101, -8, g_Palette[ *apMenu -> m_pColor - 1 ] );
@@ -572,7 +539,7 @@ static void _artwork_render ( GUIFileMenu* apMenu, int aCtx ) {
    else GUI_DrawIcon ( ( int )lpNode -> m_Param, lX + ( lCellW - 32 ) / 2,
     lY + 5 + ( lSide - 32 ) / 2, GUIcon_Browser, UNCACHED_SEG( lpPack -> m_IconPack ) );
 
-   if ( _is_utf8 ( lpName ) && TranslateUTF8 ( g_GSCtx.m_CodePage, lName, sizeof ( lName ) - 1, lpName ) > 0 ) lpName = lName;
+   lpName = DisplayUTF8 ( lpName, lName, sizeof ( lName ) );
    lLen = strlen ( lpName );
    while ( lLen > 0 && GSFont_WidthEx ( ( char* )lpName, lLen, -6 ) > lCellW - 12 ) --lLen;
    lpPack -> m_pTxtPack = GSContext_NewList ( GS_TXT_PACKET_SIZE( lLen ) );
@@ -1027,8 +994,10 @@ void** SMS_OpenMediaFile ( const char* apName, int aFlags ) {
 
 static void _perform_file_action ( GUIFileMenu* apMenu, int aFlags ) {
 
- if ( apMenu -> m_ArtworkMode ) GUIFileMenu_Cleanup ( ( GUIObject* )apMenu );
- if ( !SMS_OpenMediaFile ( _STR( apMenu -> m_pCurrent ), aFlags | SMS_FA_FLAGS_MSG ) && apMenu -> m_ArtworkMode ) _redraw ( apMenu, 0 );
+ /* Release artwork only once the file is open: the subtitle picker repaints
+  * the page from the cache and a failed open leaves it as drawn. */
+ if ( SMS_OpenMediaFile ( _STR( apMenu -> m_pCurrent ), aFlags | SMS_FA_FLAGS_MSG ) && apMenu -> m_ArtworkMode )
+  GUIFileMenu_Cleanup ( ( GUIObject* )apMenu );
 
 }  /* end _perform_file_action */
 
@@ -1433,7 +1402,12 @@ static int GUIFileMenu_HandleEvent ( GUIObject* apObj, u64           anEvent ) {
    /* R2: ordinary list -> artwork grid -> selected poster -> ordinary list. */
    lpMenu -> m_ArtworkMode = ( lpMenu -> m_ArtworkMode + 1 ) % 3;
    if ( lpMenu -> m_ArtworkMode ) _artwork_position ( lpMenu );
-   else { lpMenu -> m_pFirst = lpMenu -> m_pCurrent; lpMenu -> m_YOffset = 0; }
+   else {
+    /* List rows: the selection is never the dimmed "more above" first row. */
+    SMS_ListNode* lpPrev = lpMenu -> m_pCurrent ? lpMenu -> m_pCurrent -> m_pPrev : NULL;
+    lpMenu -> m_pFirst  = lpPrev ? lpPrev : lpMenu -> m_pCurrent;
+    lpMenu -> m_YOffset = lpPrev != NULL;
+   }
    _redraw ( lpMenu, 0 );
    return GUIHResult_Handled;
   }
@@ -1551,6 +1525,11 @@ redraw:
      lpMenu -> m_pFirst   = lpNode;
      lpMenu -> m_pCurrent = SMS_ListFind ( lpMenu -> m_pFiltList, lpInfo -> m_pCurrent );
      lpMenu -> m_YOffset  = lpInfo -> m_YOffset;
+     /* A level saved in a grid/poster view can start its page on the selection. */
+     if ( !lpMenu -> m_ArtworkMode && lpMenu -> m_pCurrent == lpNode && lpNode -> m_pPrev ) {
+      lpMenu -> m_pFirst  = lpNode -> m_pPrev;
+      lpMenu -> m_YOffset = 1;
+     }
 
     } else {
 
@@ -1609,8 +1588,9 @@ redraw:
    _redraw ( lpMenu, anEvent & GUI_MSG_MENU_BIT );
 
    retVal = GUIHResult_Handled;
-
-   if ( !lpMenu -> m_Active ) GUI_PostMessage ( SMS_PAD_DOWN );
+/* Not with GUI_MSG_MENU_BIT: a menu is open on top ( GUIMenu_HandleEvent re-posts the
+ * event with that bit ), so this Down would move that menu's cursor, not focus us. */
+   if (  !lpMenu -> m_Active && !( anEvent & GUI_MSG_MENU_BIT )  ) GUI_PostMessage ( SMS_PAD_DOWN );
 
   } break;
 

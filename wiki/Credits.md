@@ -67,7 +67,7 @@ To be precise about which parts are new here versus inherited: this fork's own w
 
 Some of the most valuable work on this fork was not writing code. Homebrew runs on hardware nobody has all of, and a fault nobody can reproduce is a fault nobody can fix. These people supplied the missing half.
 
-- **[Nadwiślański (Berion)](https://www.psx-place.com/members/berion.1431)** — the fork's graphics and interface work, and the sustained visual feedback behind the current theme, icons, splash and menu layout.
+- **[Nadwiślański (Berion)](https://www.psx-place.com/members/berion.1431)** — the fork's graphics and interface work, and the sustained visual feedback behind the current theme, icons, splash and menu layout, and the `APP_SMS3` app package and its icons.
 - **GhostTownUS** — systematic hardware testing on PS2 and PSX (DESR), with recorded sessions rather than descriptions. Traced the memory-card-less IP problem, and the screen capture that localised the PSX boot hang to a single step. Also spotted that wLaunchELF R3Z keeps its boot driver loaded where SMS resets the IOP — which is why config beside the ELF had to be read at a different point in boot.
 - **[israpps](https://github.com/israpps)** — root-caused the PSX boot failure from a DESR‑5000 ROM dump: the DESR BIOS has no `rom0:LIBSD`, only the XMB and testmode variants. That single observation turned an unreproducible hang into a one-line diagnosis, and is why SMS now ships its own sound driver instead of relying on the console's.
 - **[TnA](https://github.com/TnA-Plastic)** — encoder expertise behind the Media Converter: multi-pass encoding, the distinction between B‑frames and the keyframe interval, and the push that led to real Xvid being used where the preset claimed it.
@@ -97,7 +97,7 @@ SMS was created by Eugene Plotnikov (copyright 2001–2005, ps2dev) and is docum
 This site is one of a small family of PlayStation 2 homebrew documentation projects. If you are here for SMS you may also want:
 
 - [POPStarter docs ↗ PS1 / POPSTARTER reference](https://nathanneurotic.github.io/POPSLoader/)
-- [RiptOPL docs ↗ Open PS2 Loader fork reference](https://nathanneurotic.github.io/Open-PS2-Loader/)
+- [RiptOPL docs ↗ Open PS2 Loader fork reference](https://nathanneurotic.github.io/RiptOPL/)
 
 <details><summary>Why is this a fork, and where does the canonical SMS live?</summary>
 
@@ -108,12 +108,12 @@ The community-maintained SMS project lives with the [ps2homebrew](https://github
 ## October continuation and documentation
 
 - **[eggcatroll](https://github.com/eggcatroll)** — the parser, stream, skin, playlist and regression continuation incorporated before PR #30 merged, the artwork grid ([PR #34](https://github.com/NathanNeurotic/Simple-Media-System/pull/34)) and the converter, browser and AAC follow-ups through [PR #46](https://github.com/NathanNeurotic/Simple-Media-System/pull/46).
-- **[alekszverr-jpg](https://github.com/alekszverr-jpg)** — SMB direct share access and Cyrillic filenames from Windows servers ([PR #28](https://github.com/NathanNeurotic/Simple-Media-System/pull/28)).
+- **[alekszverr-jpg](https://github.com/alekszverr-jpg)** — SMB direct share access and Cyrillic filenames from Windows servers ([PR #28](https://github.com/NathanNeurotic/Simple-Media-System/pull/28)), and in November the hidden JPEG sidecars and the selected-poster view in the video browser ([PR #52](https://github.com/NathanNeurotic/Simple-Media-System/pull/52), [PR #53](https://github.com/NathanNeurotic/Simple-Media-System/pull/53)).
 - **[Nacheras](https://github.com/Nacheras)** — updated Spanish strings and skin/language feedback.
 - **[tktagmedia](https://github.com/tktagmedia)** — the reported high-resolution MPEG-2/MX4SIO conversion profile, retained with its settings and limits.
 - Issue reporters supplied videos, logs, hardware comparisons and reproductions that remain essential to acceptance.
 
-The documentation theme shares the black/cyan PS2 design of the [Launchstation](https://nathanneurotic.github.io/Launchstation/), [POPSLoader](https://nathanneurotic.github.io/POPSLoader/) and [RiptOPL](https://nathanneurotic.github.io/Open-PS2-Loader/) sites. Existing SMS artwork is reused; the original manual/XML, screenshots, historical downloads and original README/changelog sections are preserved.
+The documentation theme shares the black/cyan PS2 design of the [Launchstation](https://nathanneurotic.github.io/Launchstation/), [POPSLoader](https://nathanneurotic.github.io/POPSLoader/) and [RiptOPL](https://nathanneurotic.github.io/RiptOPL/) sites. Existing SMS artwork is reused; the original manual/XML, screenshots, historical downloads and original README/changelog sections are preserved.
 
 ## Source and evidence map
 

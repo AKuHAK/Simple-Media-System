@@ -16,7 +16,9 @@ The SMS screen is split into three stacked areas, each drawn inside a rounded re
 
 Only the active area is highlighted. You move around the device bar with **Left/Right**, and press **Down** to drop into the file list for the highlighted device; **Left/Right** from the top of the file list takes you back up to the bar. A device only earns an icon on the bar once it has been *started* and something is present. Startup may already remount the launch source to read its settings; otherwise start the source you need (see [Autostart vs Start now](https://nathanneurotic.github.io/Simple-Media-System/devices.html#autostart) below).
 
-![The SMS main screen: a row of device icons across the top (the device bar), the file browser in the middle, and the status line with path and clock at the bottom.](https://nathanneurotic.github.io/Simple-Media-System/images/usage-sms-maingui.png)
+![SMS browser: the USB icon in the device bar at the top, Music, Pictures and Videos folders in the file list, and mass0:/ with the clock on the status line](https://nathanneurotic.github.io/Simple-Media-System/assets/ui/usb-root.png)
+
+The browser in SMS 3.0 Rev.2 after **Start USB support**: the device bar (top), the file list (middle) and the status line with the current path (bottom).
 
 ℹ Navigating a device
 
@@ -34,7 +36,7 @@ Each source mounts under a short device name, the same style of prefix PS2 homeb
 | `cdfs` | **CD/DVD data disc.** A burned or pressed data disc (including DVD-Video), read through the console's optical drive. |
 | `cdda` | **Audio CD.** Red-book audio tracks from a music CD. |
 | `smb:` | **SMB share.** A folder shared from a Windows PC or a Samba server, reached over the network adapter. |
-| `udpfs:` | **UDPFS network drive.** A PC folder served by PS2-Servers UDPFSD and discovered automatically over Ethernet. This is file-level UDPFS, not an emulated disk or UDPBD image. |
+| `udpfs:` | **UDPFS network drive.** A PC folder served by the UDPFS card in PS2-Servers and discovered automatically over Ethernet. This is file-level UDPFS, not an emulated disk or UDPBD image. |
 | `host:` | **ps2link host.** Files served from a PC over ps2link — a developer/testing path, not something you use for everyday playback. |
 
 The `massN:` number can move
@@ -57,7 +59,9 @@ When a device is *not* already running, a matching "Start <device> now" item app
 
 Out of the box, **no optional Autostart flag is enabled**. You decide what to enable. This keeps boot fast and avoids probing hardware you don't have. Clearing the config returns you to this state (see [Where settings live](https://nathanneurotic.github.io/Simple-Media-System/devices.html#config)).
 
-![The SMS device settings screen, with the per-device Autostart toggles.](https://nathanneurotic.github.io/Simple-Media-System/images/usage-sms-devicesettings.png)
+![SMS Device settings menu: the Autostart toggles for USB, i.LINK, MX4SIO, MMCE, HDD APA and HDD BDM, then Network settings and Autostart HOST, all off](https://nathanneurotic.github.io/Simple-Media-System/assets/ui/device-settings.png)
+
+Device settings on a clean install: every Autostart toggle is off.
 
 ℹ Just want to try a device?
 
@@ -92,7 +96,7 @@ Every storage backend SMS can read, side by side. Click a device to open its ful
 | [i.LINK](https://nathanneurotic.github.io/Simple-Media-System/ilink.html) | i.LINK / IEEE 1394 (BDM mass) | FAT32 / exFAT | `massN:` | A FireWire drive on models with an i.LINK port. Added in this fork. |
 | [MMCE](https://nathanneurotic.github.io/Simple-Media-System/mmce.html) | Memory-card slot / SIO2 (non-BDM) | Handled by the MMCE device | `mmce0:` / `mmce1:` | SD2PSX or MemCard PRO2. Its own device, not `massN:`. Excludes MX4SIO. |
 | [SMB network](https://nathanneurotic.github.io/Simple-Media-System/smb.html) | Network adapter (Ethernet) | SMB / CIFS share | `smb:` | A Windows or Samba shared folder, set up fully on-screen. Needs a network adapter. |
-| [UDPFS network drive](https://nathanneurotic.github.io/Simple-Media-System/network.html#udpfs) | Network adapter (Ethernet) | PC folder via UDPFS / UDPRDMA | `udpfs:` | Automatic LAN discovery of a PS2-Servers UDPFSD folder. File-level service, not UDPBD. Excludes SMB/host for that boot. |
+| [UDPFS network drive](https://nathanneurotic.github.io/Simple-Media-System/network.html#udpfs) | Network adapter (Ethernet) | PC folder via UDPFS / UDPRDMA | `udpfs:` | Automatic LAN discovery of a folder served by PS2-Servers' UDPFS card. File-level service, not UDPBD. Excludes SMB/host for that boot. |
 | [CD / DVD](https://nathanneurotic.github.io/Simple-Media-System/cd-dvd.html) | Optical drive | ISO 9660 (incl. DVD-Video) | `cdfs` | A burned or pressed data disc, read through the console's own drive. |
 | [Audio CD (CDDA)](https://nathanneurotic.github.io/Simple-Media-System/cd-dvd.html) | Optical drive | Red-book audio | `cdda` | Music CD tracks played directly. |
 

@@ -14,7 +14,7 @@ SMS recognises audio files by their extension and hands them to the matching dec
 | --- | --- | --- |
 | MPEG Audio Layer II / III | `.mp2` `.mp3` `.mpa` | MP2 and MP3 use the shared MPEG-audio decoder. |
 | AAC Main / LC and HE-AAC/SBR | `.aac` `.m4a` `.mp4` | `.aac` is raw ADTS; `.m4a` is the audio-only ISO-BMFF route. An audio-only `.mp4` falls back to the same reader. |
-| AC3 (Dolby Digital) | `.ac3` | The same audio format SMS decodes for DVD-style video soundtracks. |
+| AC3 (Dolby Digital) | `.ac3` | The same audio format SMS decodes for DVD-style video soundtracks. SMS mixes 5.1 down to stereo, or with **S/PDIF - Dolby Digital/DTS** on (and **Video auto 2:2 pulldown** off) passes it untouched to a receiver. |
 | FLAC | `.flac` | Mono or stereo; decoded to 16-bit PCM output. |
 | Ogg Vorbis | `.ogg` | Mono or stereo; decoded to 16-bit PCM output. |
 | WMA v1 / v2 | `.wma` | Windows Media Audio carried in an ASF container. This is audio, not WMV video. |
@@ -72,7 +72,9 @@ In the **file list**, move with Up/Down; use `L1`/`L2` to page-scroll long folde
 
 Highlight the audio file and press `✕`. SMS opens the audio player and starts playback.
 
-![Browsing to an MP3 file in the SMS file list](https://nathanneurotic.github.io/Simple-Media-System/images/usage-sms-mp3browsing.png)
+![SMS file list of a Music folder with three MP3 files, each shown with a note icon](https://nathanneurotic.github.io/Simple-Media-System/assets/ui/music-folder.png)
+
+A folder of MP3 files in the SMS file list.
 
 ### The audio player screen
 
@@ -84,7 +86,7 @@ While a track plays, SMS shows its audio player rather than a video picture. Fro
 
 Yes. SMS has long had a "play all the music in this folder" behaviour, so once one track finishes it can roll on to the next file in the same directory rather than stopping after a single song. Simply pressing **Cross** on a track is enough — it plays on through the rest of the folder's music, skipping non-audio files, and stops when you press **Triangle**. To play a folder without picking a track first, highlight the *folder* and choose **Play all → Audio**. Two related options live in **Settings → Player settings → MP3 settings**: **Randomize playlist** and **Repeat mode**.
 
-They behave differently from what the names suggest. **Repeat mode** repeats *the item you are playing*, not the folder — so with an `.m3u` playlist it loops the whole playlist, but during folder playback it loops the current track and never advances. Turn it off if you want a folder to play through.
+They behave differently from what the names suggest. **Repeat mode** only acts when the last track ends: with an `.m3u` playlist with several entries it starts again from the first track. Anything else, including each track of **Play all → Audio**, is a single item, so it is simply replayed. With Repeat mode off, a track started from the file browser plays on through its folder and then stops; with Repeat mode on, that track replays instead. **Randomize playlist** changes what pressing **Cross** on a track does: each next track is picked at random from the folder's other tracks, so a track can come round again before the rest have played, and it keeps going until you stop it, so with it on a folder does not stop at its end either: turn it off for that. For a shuffle that plays each track once, use **Play all → Audio**.
 
 </details>
 

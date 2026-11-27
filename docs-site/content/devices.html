@@ -26,7 +26,7 @@ device bar.</li>
 takes you back up to the bar. A device only earns an icon on the bar once it has been <i>started</i> and something is
 present. Startup may already remount the launch source to read its settings; otherwise start the source you need (see
 <a href="#autostart">Autostart vs Start&nbsp;now</a> below).</p>
-<p><img src="images/usage-sms-maingui.png" alt="The SMS main screen: a row of device icons across the top (the device bar), the file browser in the middle, and the status line with path and clock at the bottom." style="max-width:100%;border-radius:10px"></p>
+<figure class="ui-capture"><a href="assets/ui/usb-root.png"><img src="assets/ui/usb-root.png" width="640" height="480" loading="lazy" decoding="async" alt="SMS browser: the USB icon in the device bar at the top, Music, Pictures and Videos folders in the file list, and mass0:/ with the clock on the status line"></a><figcaption>The browser in SMS 3.0 Rev.2 after <b>Start USB support</b>: the device bar (top), the file list (middle) and the status line with the current path (bottom).</figcaption></figure>
 
 <div class="callout info"><div class="h">ℹ Navigating a device</div>
 Inside the file list: <b>Up/Down</b> move the cursor, <b>L1/L2</b> page-scroll, <b>Cross</b> opens a folder or plays
@@ -46,7 +46,7 @@ name helps you read the status line and understand which device you're on.</p>
 <tr><td><code>cdfs</code></td><td><b>CD/DVD data disc.</b> A burned or pressed data disc (including DVD-Video), read through the console's optical drive.</td></tr>
 <tr><td><code>cdda</code></td><td><b>Audio CD.</b> Red-book audio tracks from a music CD.</td></tr>
 <tr><td><code>smb:</code></td><td><b>SMB share.</b> A folder shared from a Windows PC or a Samba server, reached over the network adapter.</td></tr>
-<tr><td><code>udpfs:</code></td><td><b>UDPFS network drive.</b> A PC folder served by PS2-Servers UDPFSD and discovered automatically over Ethernet. This is file-level UDPFS, not an emulated disk or UDPBD image.</td></tr>
+<tr><td><code>udpfs:</code></td><td><b>UDPFS network drive.</b> A PC folder served by the UDPFS card in PS2-Servers and discovered automatically over Ethernet. This is file-level UDPFS, not an emulated disk or UDPBD image.</td></tr>
 <tr><td><code>host:</code></td><td><b>ps2link host.</b> Files served from a PC over ps2link — a developer/testing path, not something you use for everyday playback.</td></tr>
 </tbody>
 </table>
@@ -66,7 +66,7 @@ demand without a reboot.</p>
 <div class="step"><h3>Start &lt;device&gt; now</h3><p>When a device is <i>not</i> already running, a matching "Start&nbsp;&lt;device&gt;&nbsp;now" item appears so you can spin it up for this session without turning on Autostart or rebooting — handy for a one-off (plug in a drive, start it, browse it).</p></div>
 <div class="step"><h3>Clean config = optional Autostart off</h3><p>Out of the box, <b>no optional Autostart flag is enabled</b>. You decide what to enable. This keeps boot fast and avoids probing hardware you don't have. Clearing the config returns you to this state (see <a href="#config">Where settings live</a>).</p></div>
 </div>
-<p><img src="images/usage-sms-devicesettings.png" alt="The SMS device settings screen, with the per-device Autostart toggles." style="max-width:100%;border-radius:10px"></p>
+<figure class="ui-capture"><a href="assets/ui/device-settings.png"><img src="assets/ui/device-settings.png" width="640" height="480" loading="lazy" decoding="async" alt="SMS Device settings menu: the Autostart toggles for USB, i.LINK, MX4SIO, MMCE, HDD APA and HDD BDM, then Network settings and Autostart HOST, all off"></a><figcaption>Device settings on a clean install: every Autostart toggle is off.</figcaption></figure>
 <div class="callout info"><div class="h">ℹ Just want to try a device?</div>
 Use <b>Start&nbsp;now</b>. It doesn't change your saved config, so the device won't come up again on the next boot
 unless you also flip its <b>Autostart</b> toggle. Once you know a source is one you use every session, turn on
@@ -150,7 +150,7 @@ NIC until the next boot. Pick one of <b>Autostart HOST&nbsp;(ps2dev)</b>, <b>Aut
   <td>Network adapter (Ethernet)</td>
   <td>PC folder via UDPFS / UDPRDMA</td>
   <td><code>udpfs:</code></td>
-  <td>Automatic LAN discovery of a PS2-Servers UDPFSD folder. File-level service, not UDPBD. Excludes SMB/host for that boot.</td>
+  <td>Automatic LAN discovery of a folder served by PS2-Servers' UDPFS card. File-level service, not UDPBD. Excludes SMB/host for that boot.</td>
 </tr>
 <tr>
   <td><a href="cd-dvd.html"><b>CD / DVD</b></a></td>

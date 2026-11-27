@@ -1,15 +1,15 @@
 # Languages & Fonts
 
-Install a language pack from the same build as your player. The current table has 311 strings; a pack from an older release can leave the Language row ineffective.
+Install a language pack from the same build as your player. The current table has 342 strings; a pack from an older release can leave the Language row ineffective.
 
 ## Install an external language
 
 1. Download the [matching language ZIP](https://nathanneurotic.github.io/Simple-Media-System/releases.html#whats-in-a-release). It contains 19 named variants (including an English variant), the base English template and translator guide.
 2. Choose a variant such as `SMS.lng_ES` and rename it `SMS.lng`. Copy it beside the ELF, or to `mc?:/SMS/SMS.lng`. A boot-folder copy has priority.
-3. Alternatively highlight a language file in the browser and use its import/update action. Enable the external language with **Browser settings → Language**; choosing English uses the built-in strings.
+3. Alternatively highlight a language file in the browser and use its import/update action. Enable the external language with **Display settings → Language**; choosing English uses the built-in strings.
 4. Select the matching **Character set**, save settings and check the UI after relaunch.
 
-Spanish was updated with [Nacheras](https://github.com/Nacheras)'s submitted strings in the October work. Other variants can retain English placeholders for newer entries. Integrated strings and host checks do not establish that every glyph or long label fits on a console.
+Spanish was updated with [Nacheras](https://github.com/Nacheras)'s submitted strings in the October work. In the other variants, the entries that were still English were machine-translated on 12 November 2026; the [translator reference](https://github.com/NathanNeurotic/Simple-Media-System/blob/master/docs/translation/TRANSLATING.txt) lists them so native speakers can check and correct them. Integrated strings and host checks do not establish that every glyph or long label fits on a console.
 
 ## Encoding matters
 
@@ -19,7 +19,7 @@ Subtitle encoding is different: the subtitle reader recognizes UTF-8 with a BOM 
 
 ## Translate safely
 
-- Start with the [current English template](https://github.com/NathanNeurotic/Simple-Media-System/blob/master/docs/translation/SMS.lng). Keep all 311 entries in order and do not leave blank entries.
+- Start with the [current English template](https://github.com/NathanNeurotic/Simple-Media-System/blob/master/docs/translation/SMS.lng). Keep all 342 entries in order and do not leave blank entries.
 - Preserve every printf placeholder, including its type, order, width and precision. The loader does not validate all formatting mistakes for you.
 - Keep zero-based entries 166 and 167 as boot paths. Device/protocol names such as MX4SIO, MMCE and UDPFS should remain recognizable.
 - Keep labels short enough for the fixed menu boxes. Check real glyph rendering and clipping after import.

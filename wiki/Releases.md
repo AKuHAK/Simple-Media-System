@@ -7,10 +7,13 @@ Choose a build deliberately. Rolling follows development; version tags preserve 
 | Channel | Use it for | Identity |
 | --- | --- | --- |
 | [Rolling development](https://github.com/NathanNeurotic/Simple-Media-System/releases/tag/rolling) | Current fixes, features and issue retests. Updated by successful master publication. | The release notes' commit and the tester bundle's `build-info.json`. |
-| [v3.0.0-rev1 stable tag](https://github.com/NathanNeurotic/Simple-Media-System/releases/tag/v3.0.0-rev1) | The fixed July 2026 release. It predates the October fixes and converter additions. | Tag/source `95b803ba07d1c55aa644acbd633936eb0a1e6ad6`; published 2026-07-26 UTC. |
+| [v3.0.0-rev4 stable tag](https://github.com/NathanNeurotic/Simple-Media-System/releases/tag/v3.0.0-rev4) | The current stable release, shown in the app as Version 3.0 (Rev.4). Adds the Date, time and updates menu: setting the clock by hand or from the Internet, a time zone and summer time setting, and Check for updates. | The tag; the About screen ends with `Build <commit>`. |
+| [v3.0.0-rev3 stable tag](https://github.com/NathanNeurotic/Simple-Media-System/releases/tag/v3.0.0-rev3) | Archived 12 November 2026 release, kept for history. | Tag/source `675a7f716060c077b39947321b94ad1755e61c67`; published 2026-11-12 UTC. |
+| [v3.0.0-rev2 stable tag](https://github.com/NathanNeurotic/Simple-Media-System/releases/tag/v3.0.0-rev2) | Archived 12 November 2026 release, kept for history. | Tag/source `c936bc1863fa394280770511aad851e3dcd1bf4e`; published 2026-11-12 UTC. |
+| [v3.0.0-rev1 stable tag](https://github.com/NathanNeurotic/Simple-Media-System/releases/tag/v3.0.0-rev1) | Archived July 2026 release, kept for history. | Tag/source `95b803ba07d1c55aa644acbd633936eb0a1e6ad6`; published 2026-07-26 UTC. |
 | [Actions / PR artifacts](https://github.com/NathanNeurotic/Simple-Media-System/actions) | Testing a particular unmerged candidate. | Exact run, artifact and manifest head/source SHA. A rolling download cannot test an unmerged PR. |
 
-The [latest stable release link](https://github.com/NathanNeurotic/Simple-Media-System/releases/latest) excludes prereleases, so it can still lead to July while rolling contains much newer work.
+The [latest stable release link](https://github.com/NathanNeurotic/Simple-Media-System/releases/latest) excludes prereleases and leads to the newest stable tag; rolling can still contain newer work.
 
 ## Rolling download contents
 
@@ -21,9 +24,11 @@ The [latest stable release link](https://github.com/NathanNeurotic/Simple-Media-
 | `Simple-Media-System-packed.elf` | The same player in a self-extracting executable. Use the standard ELF if your loader has trouble with packed files. |
 | `Simple-Media-System-DIAG.elf` | On-screen startup/probe labels for reporting freezes. Record the number *and* label. |
 | [Simple-Media-System-languages.zip](https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/Simple-Media-System-languages.zip) | Language variants matching this build's string table, including Spanish. See [installation](https://nathanneurotic.github.io/Simple-Media-System/languages.html). |
+| [Simple-Media-System-kit.zip](https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/Simple-Media-System-kit.zip) | Copy to a device root: `APPS/APP_SMS3/` for app lists, `APP_SMS3.psu`, the language packs and the SMB module notices. Icons by Berion. See [installation](https://nathanneurotic.github.io/Simple-Media-System/install.html#getting-sms). |
+| `APP_SMS3.zip` / `APP_SMS3.psu` | The same app folder (packed ELF, `title.cfg`, icons) as a ZIP, or as a memory-card save for PSU paste. |
 | [SMS-Media-Converter.exe](https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/SMS-Media-Converter.exe) | Windows 10/11 converter. |
 | [SMS-Media-Converter-Win7.exe](https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/SMS-Media-Converter-Win7.exe) | Python 3.8 / Qt5 build for Windows 7. Packaging CI runs on a current Windows runner; it is not live Win7 acceptance. |
-| [SMS-Media-Converter-Linux.zip](https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/SMS-Media-Converter-Linux.zip) | Linux source/application package; follow the included Python/PySide instructions. FFmpeg/FFprobe are separate tools. |
+| [SMS-Media-Converter-Linux.zip](https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/SMS-Media-Converter-Linux.zip) | Linux source package. It needs Python 3 with PySide6 (`pip install PySide6`); run `python3 main.py` in the extracted folder. FFmpeg/FFprobe are separate tools. |
 
 Embedded IOP modules are carried inside the player ELF; normal installation does not require copying loose IRX files. Keep matching translations with each build you compare.
 
@@ -74,7 +79,7 @@ SMS has a long history. It was created by **Eugene Plotnikov** as, in his own wo
 
 <details><summary>Why does this fork jump to version 3.0?</summary>
 
-SMS versioning has never been a single tidy line — the original author noted early on that different "distributors" would put their own signature on their builds. This documentation set describes the build labelled **v3.0.0-rev1**, displayed by SMS as **Version 3.0 (Rev.1)**: a storage-focused fork that keeps SMS's decades-old playback while adding the devices, MP4 path and on-screen setup covered throughout this site. The version shows on-screen during startup, so you can always confirm what you are running.
+SMS versioning has never been a single tidy line — the original author noted early on that different "distributors" would put their own signature on their builds. This documentation set describes the build labelled **v3.0.0-rev4**, displayed by SMS as **Version 3.0 (Rev.4)**: a storage-focused fork that keeps SMS's decades-old playback while adding the devices, MP4 path and on-screen setup covered throughout this site. The version shows on-screen during startup, so you can always confirm what you are running.
 
 </details>
 

@@ -54,6 +54,13 @@ MAX_SMS_STREAMS = 8
 MAX_CONVERTER_STREAMS = MAX_SMS_STREAMS - 1
 MULTI_AUDIO_CONTAINERS = {".avi", ".mpg", ".mpeg", ".mp4"}
 
+# Frame rate setting that follows the source: a standard rate of 30 or less is kept, a faster
+# source is halved until it is 30 or less so frames drop evenly (48, 50, 59.94, 60 -> 24, 25,
+# 29.97, 30; 96, 100, 120 -> 24, 25, 30), anything else becomes 30. Every preset forced 30
+# before, which repeated every fifth frame of a 25 fps source (uneven motion) and spent bits on
+# frames that were only copies.
+FPS_SOURCE = "Source (up to 30)"
+
 # Allowed Frame Rates for MPEG-1 and MPEG-2
 MPEG_ALLOWED_FPS_MAP: Dict[str, str] = {
     "23.976": "24000/1001",
@@ -98,7 +105,7 @@ PRESETS: Dict[str, Preset] = {
         vtag="XVID",
         width=640,
         height=480,
-        fps="30",
+        fps=FPS_SOURCE,
         vbitrate_kbps=1500,
         acodec="libmp3lame",
         abitrate_kbps=128,
@@ -113,7 +120,7 @@ PRESETS: Dict[str, Preset] = {
         vtag=None,
         width=640,
         height=480,
-        fps="30",
+        fps=FPS_SOURCE,
         vbitrate_kbps=2500,
         acodec="mp2",
         abitrate_kbps=192,
@@ -129,7 +136,7 @@ PRESETS: Dict[str, Preset] = {
         vtag=None,
         width=640,
         height=480,
-        fps="30",
+        fps=FPS_SOURCE,
         vbitrate_kbps=1150,
         acodec="mp2",
         abitrate_kbps=192,
@@ -145,7 +152,7 @@ PRESETS: Dict[str, Preset] = {
         vtag=None,
         width=640,
         height=480,
-        fps="30",
+        fps=FPS_SOURCE,
         vbitrate_kbps=1500,
         acodec="aac",
         abitrate_kbps=128,
@@ -160,7 +167,7 @@ PRESETS: Dict[str, Preset] = {
         vtag=None,
         width=320,
         height=240,
-        fps="30",
+        fps=FPS_SOURCE,
         vbitrate_kbps=600,
         acodec="aac",
         abitrate_kbps=128,
@@ -171,11 +178,11 @@ PRESETS: Dict[str, Preset] = {
     ),
     "Xvid-Compatible AVI [High Quality - Fast Storage]": Preset(
         name="Xvid-Compatible AVI [High Quality - Fast Storage]",
-        vcodec="mpeg4", vtag="XVID", width=640, height=480, fps="30",
+        vcodec="mpeg4", vtag="XVID", width=640, height=480, fps=FPS_SOURCE,
         vbitrate_kbps=10000, acodec="pcm_s16le", abitrate_kbps=0,
         sample_rate=48000, channels=2, ext=".avi", gop=6,
         keep_sd_resolution=True,
-        description="10 Mbps Xvid, uncompressed 16-bit stereo PCM at 48 kHz and keyframes every 6 frames. Keeps source SD resolution. Requires fast storage; smooth playback is content and transport dependent."
+        description="10 Mbps Xvid, uncompressed 16-bit stereo PCM at 48 kHz and keyframes every 6 frames. Keeps source SD resolution. About 1.4 MB a second, more than the PS2's USB port reads (under 1 MB a second), so it stutters from USB and needs faster storage such as the internal hard drive. Smooth playback still depends on the content."
     ),
     # ----------------------------------------------------------------------------------
     # AUDIO-ONLY targets.
@@ -222,7 +229,7 @@ PRESETS: Dict[str, Preset] = {
         sample_rate=None,
         channels=None,
         ext=".flac",
-        description="Keeps every bit of the original - no quality is thrown away. Files are roughly 4x an MP3, so use it when you have the space and care about the difference."
+        description="Keeps every bit of a 16-bit mono or stereo original. Surround and 24-bit sources are reduced to 16-bit stereo, which is all SMS plays. Files are roughly 4x an MP3, so use it when you have the space and care about the difference."
     ),
     "Ogg Vorbis Audio [Open format]": Preset(
         name="Ogg Vorbis Audio [Open format]",
@@ -287,7 +294,10 @@ AUDIO_CODECS_MAP = {
 #            Video is MPEG-4 Part 2 and MS-MPEG4v3 ONLY -- there is no MPEG-1 or MPEG-2
 #            FourCC. AAC's 0x00FF tag and WAVE extra data reach SMS's AAC config decoder.
 #            FFmpeg Vorbis uses 0x566F, which does not match SMS's legacy 0x674F entry.
-#   MP4/M4A  SMS-v1/src/SMS_ContainerMOV.c:346-356, by MPEG-4 object type id.
+#   MP4/M4A  src/SMS_ContainerMOV.c, by the audio esds object type id. FFmpeg writes AC-3 as
+#            an 'ac-3' sample entry with no esds, which SMS maps to no codec, and FFmpeg 9
+#            fails to mux Vorbis. SMS never reads the video esds, so MPEG-1/2 video (tagged
+#            'mp4v' like MPEG-4) reaches the MPEG-4 decoder.
 #   MPEG-PS  SMS-v1/src/SMS_ContainerMPEG_PS.c:673-718, by stream id.
 #
 # Used two ways: Advanced Settings will not OFFER a combination that lands outside this, and
@@ -309,12 +319,12 @@ SMS_CONTAINER_CODECS = {
         "audio": {"mp2", "mp3", "ac3", "dts", "pcm_s16be"},
     },
     ".mp4": {
-        "video": {"mpeg4", "mpeg1video", "mpeg2video"},
-        "audio": {"aac", "mp3", "ac3", "vorbis"},
+        "video": {"mpeg4"},
+        "audio": {"aac", "mp3"},
     },
     ".m4a": {
         "video": set(),
-        "audio": {"aac", "mp3", "ac3", "vorbis"},
+        "audio": {"aac", "mp3"},
     },
     # Audio-only containers, each with its own reader in SMS.
     ".mp3":  {"video": set(), "audio": {"mp3"}},

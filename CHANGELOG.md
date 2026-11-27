@@ -6,6 +6,115 @@ preserved in full below the marked boundary, unmodified.
 
 ---
 
+## v3.0.0-rev4 (Version 3.0 Rev.4)
+
+Shown in the app as Version 3.0 (Rev.4); the About screen ends with `Build <commit>`. Includes everything in rolling
+up to this point, listed below. `v3.0.0-rev3` stays as an archived release. A Rev.4 build's Check for updates
+follows the latest stable release.
+
+- **Time zone** and **Summer time** rows in **Date, time and updates** (after FifthFox's report against
+  RiptOPL of a time 14 hours ahead after an Internet sync). The clock was always shown in the zone set in
+  the console's own system configuration, with nothing in SMS to see or change it; a console whose zone
+  does not match where it is shows a correctly synced clock hours off. **Console**, the default, behaves
+  as before and shows the console's zone; any of 38 other zones can be picked instead, and it also
+  applies to the clock on the main screen. Kept by **Save settings** in a spare byte of the settings
+  file, so older settings files load unchanged. The two row names are English only. Host-tested; not
+  tested on a PS2.
+- New **Date, time and updates** menu in the SMS menu.
+  - **Year / Month / Day / Hour / Minute** and **Set the clock** set the console clock by hand, in your
+    own time zone.
+  - **Set the clock from the Internet** (standard build) reads the time from a web server. It works with a
+    clock that is wrong or was never set.
+  - **Check for updates** (standard build) compares this build with the one on GitHub and installs a newer
+    one over the file SMS was started from: memory card, USB, MX4SIO, i.LINK, BDM hard disk or MMCE. The
+    download goes to memory over a verified HTTPS connection and is checked against the SHA-256 published
+    with the release before anything is written. A rolling build follows the rolling build; a tagged
+    release follows the latest release.
+  - Both Internet rows start the network themselves from the saved IP settings.
+  - A time from the Internet outside the years 2025 to 2060 is not written, and the secure connection
+    refuses a console clock outside them. If UDPFS holds the
+    adapter they ask, then take it with an in-place IOP reset instead of asking for a restart.
+- Releases now publish `SHA256SUMS.txt`, which is what Check for updates reads.
+- Under the hood: a small socket module for the IOP (`iop/smsnet`, name lookup included) on the existing
+  SMSTCPIP stack, and mbedTLS 3.6.7 as a TLS 1.2 client with GitHub's four certificate roots. The standard
+  ELF grows by about 205 KB (about 78 KB packed). 31 new strings: language packs now have 342 lines, and
+  the new lines are in English in every pack until translated.
+- Not yet run on a console or in an emulator.
+
+---
+
+## v3.0.0-rev3 (Version 3.0 Rev.3)
+
+Shown in the app as Version 3.0 (Rev.3); the About screen ends with `Build <commit>`. Includes everything in rolling
+up to this point: the fixes below and the psx-place forum fixes in the next section. `v3.0.0-rev2` stays as an
+archived release.
+
+- Accented file names on USB, MX4SIO, HDD and i.LINK now list with their real names. The stock PS2SDK
+  `bdmfs_fatfs` driver turns long names into the Greek codepage 869, which has no Spanish letters, so any
+  name with an accent fell back to its 8.3 alias on FAT32 (`01TRAT~1.AVI`) or to `?` on exFAT, where the
+  file could not even be opened. SMS now embeds the same driver built with UTF-8 names, room for
+  accented 8.3-only names, and Windows' Western European codepage for those 8.3 names
+  (`tools/build_bdmfs_fatfs.sh`); plain ASCII names are unchanged.
+- Device settings: after a Start row or Refresh connections, the cursor stays where you pressed instead of
+  landing on another row. A Start row goes away once its device is running, so the row below it moves up
+  under the cursor. A drive mounting while a menu is open also no longer moves that menu's cursor down a row.
+
+---
+
+## Rolling development — 2026-11-12
+
+From the psx-place forum feedback on rev2.
+
+- HD movie picture: in 720p and 1080i a movie frame is sized in whole video-memory pages, and
+  Color resolution **Auto** stores it in 16-bit colour whenever 32-bit would not fit beside the screen
+  image (a video with DivX picture subtitles stays 32-bit, which those subtitles need). Before, it
+  could overlap the bottom of the screen image and corrupt the lower right.
+- 1080i: the picture is centred instead of leaving an unpainted band at the right and bottom.
+- Settings pointer: a one-line `SMSPATH.TXT` beside the ELF names the folder for `SMS.cfg` and
+  `SMS.smb` (wLaunchELF style; `mc:` means the card SMS started from). The folder must be on a memory
+  card or the kind of device SMS started from; any other line is ignored. SMS creates the folder on
+  the first save and, on a memory card, adds the SMS icon.
+- SAS app packages, with icons by Berion: `APP_SMS3.psu`, `APP_SMS3.zip` and
+  `Simple-Media-System-kit.zip` (APPS/APP_SMS3/, the PSU, language packs and SMB module notices),
+  built and checked in CI for rolling and stable releases.
+- Converter: video presets keep the source frame rate up to 30 fps (a 25 fps film no longer repeats
+  every fifth frame); the 10 Mbps preset says it is too much data for USB.
+- Device settings: related rows are grouped. The six storage Autostart toggles come first, then
+  Network settings with the HOST, SMB and UDPFS Autostart rows, then the two CD/DVD rows, then
+  Controller port 2 and Directional buttons; the Start rows are unchanged. Every row's on/off is
+  written through the row's name, and `tools/check_devmenu.py` fails CI if a label, its action, its
+  setting and its repaint stop matching.
+- Language packs: the lines that were still English (or marked `?`) are machine translations,
+  listed in `TRANSLATING.txt` so native speakers can correct them, and the HDD rows say HDD APA and
+  HDD BDM in every pack.
+
+**NOT TESTED on a PS2.**
+
+---
+
+## v3.0.0-rev2 (Version 3.0 Rev.2)
+
+First stable release since July. Shown in the app as Version 3.0 (Rev.2); the About screen ends with `Build <commit>`.
+Includes everything in rolling up to this point, notably accented / UTF-8 file names (n-tilde, a-acute, ...) drawing as
+one glyph everywhere instead of two wrong ones. `v3.0.0-rev1` stays as an archived release.
+
+Changes since the 2026-10-31 rolling section below:
+
+- Fixes from the open-issues triage ([#55](https://github.com/NathanNeurotic/Simple-Media-System/pull/55)): seeks past 2 GiB on BDM drives, MP4 sample-entry,
+  edit-list, B-frame and pulldown timing, Rewind and scrollbar seeks, shuffle hangs, the saved skin and display
+  mode on HDD and memory-card-fallback boots, artwork-view navigation, and the converter's MP4 and FLAC presets.
+  Every finding and its status is in `docs/investigations/2026-11-11-open-issues-triage.md`.
+- Confirmed-USB files are read ahead on a helper thread ([#49](https://github.com/NathanNeurotic/Simple-Media-System/pull/49)); the 720p Display width reaches its 1216
+  default again ([#50](https://github.com/NathanNeurotic/Simple-Media-System/pull/50)); playback workers stop before a scrollbar seek ([#51](https://github.com/NathanNeurotic/Simple-Media-System/pull/51)).
+- Video browser, by alekszverr-jpg: a video's same-name JPEG is hidden from the list ([#52](https://github.com/NathanNeurotic/Simple-Media-System/pull/52)), and R2 cycles
+  the list, grid and a selected-poster view ([#53](https://github.com/NathanNeurotic/Simple-Media-System/pull/53)).
+- Accented / UTF-8 file names draw in the font codepage outside the browser too ([#56](https://github.com/NathanNeurotic/Simple-Media-System/pull/56)); the About screen
+  ends with the build's commit id ([#57](https://github.com/NathanNeurotic/Simple-Media-System/pull/57)).
+
+**NOT TESTED on a PS2.**
+
+---
+
 ## Rolling development — 2026-10-31
 
 Merged after PR #30, through [PR #46](https://github.com/NathanNeurotic/Simple-Media-System/pull/46) at `4147f0a`. Rolling was

@@ -56,6 +56,7 @@ int SMS_IOPNetSwitch ( unsigned int );
 #define SMS_SIF_CMD_POWEROFF       5
 
 extern unsigned int g_IOPFlags;
+extern int          g_CfgLate;
 extern unsigned int g_Mx4sioMask;
 extern unsigned int g_AtaMask;
 extern unsigned int g_IlinkMask;
@@ -74,6 +75,9 @@ void SMS_ExitCrumb           ( int, const char*                       );
 void SMS_IOPInit             ( void                                   );
 void SMS_IOPSetSifCmdHandler (  void ( *apFunc ) ( void* ), int aCmd  );
 int  SMS_IOPStartNet         ( int                                    );
+#ifdef BDM
+int  SMS_IOPStartInet        ( void                                   );
+#endif
 int  SMS_IOPStartUSB         ( int                                    );
 int  SMS_IOPStartMX4SIO      ( int                                    );
 int  SMS_IOPStartATA         ( int                                    );

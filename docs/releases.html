@@ -26,10 +26,13 @@
 <h2 id="getting-a-build">Choose your build</h2>
 <table><thead><tr><th>Channel</th><th>Use it for</th><th>Identity</th></tr></thead><tbody>
 <tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/tag/rolling">Rolling development</a></td><td>Current fixes, features and issue retests. Updated by successful master publication.</td><td>The release notes' commit and the tester bundle's <code>build-info.json</code>.</td></tr>
-<tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/tag/v3.0.0-rev1">v3.0.0-rev1 stable tag</a></td><td>The fixed July 2026 release. It predates the October fixes and converter additions.</td><td>Tag/source <code>95b803ba07d1c55aa644acbd633936eb0a1e6ad6</code>; published 2026-07-26 UTC.</td></tr>
+<tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/tag/v3.0.0-rev4">v3.0.0-rev4 stable tag</a></td><td>The current stable release, shown in the app as Version 3.0 (Rev.4). Adds the Date, time and updates menu: setting the clock by hand or from the Internet, a time zone and summer time setting, and Check for updates.</td><td>The tag; the About screen ends with <code>Build &lt;commit&gt;</code>.</td></tr>
+<tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/tag/v3.0.0-rev3">v3.0.0-rev3 stable tag</a></td><td>Archived 12 November 2026 release, kept for history.</td><td>Tag/source <code>675a7f716060c077b39947321b94ad1755e61c67</code>; published 2026-11-12 UTC.</td></tr>
+<tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/tag/v3.0.0-rev2">v3.0.0-rev2 stable tag</a></td><td>Archived 12 November 2026 release, kept for history.</td><td>Tag/source <code>c936bc1863fa394280770511aad851e3dcd1bf4e</code>; published 2026-11-12 UTC.</td></tr>
+<tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/tag/v3.0.0-rev1">v3.0.0-rev1 stable tag</a></td><td>Archived July 2026 release, kept for history.</td><td>Tag/source <code>95b803ba07d1c55aa644acbd633936eb0a1e6ad6</code>; published 2026-07-26 UTC.</td></tr>
 <tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/actions">Actions / PR artifacts</a></td><td>Testing a particular unmerged candidate.</td><td>Exact run, artifact and manifest head/source SHA. A rolling download cannot test an unmerged PR.</td></tr>
 </tbody></table>
-<p>The <a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/latest">latest stable release link</a> excludes prereleases, so it can still lead to July while rolling contains much newer work.</p>
+<p>The <a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/latest">latest stable release link</a> excludes prereleases and leads to the newest stable tag; rolling can still contain newer work.</p>
 <h2 id="whats-in-a-release">Rolling download contents</h2>
 <table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody>
 <tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/Simple-Media-System.zip">Simple-Media-System.zip</a></td><td>Standard, packed and DIAG ELFs, build manifest and SMB component notices.</td></tr>
@@ -37,9 +40,11 @@
 <tr><td><code>Simple-Media-System-packed.elf</code></td><td>The same player in a self-extracting executable. Use the standard ELF if your loader has trouble with packed files.</td></tr>
 <tr><td><code>Simple-Media-System-DIAG.elf</code></td><td>On-screen startup/probe labels for reporting freezes. Record the number <em>and</em> label.</td></tr>
 <tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/Simple-Media-System-languages.zip">Simple-Media-System-languages.zip</a></td><td>Language variants matching this build's string table, including Spanish. See <a href="languages.html">installation</a>.</td></tr>
+<tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/Simple-Media-System-kit.zip">Simple-Media-System-kit.zip</a></td><td>Copy to a device root: <code>APPS/APP_SMS3/</code> for app lists, <code>APP_SMS3.psu</code>, the language packs and the SMB module notices. Icons by Berion. See <a href="install.html#getting-sms">installation</a>.</td></tr>
+<tr><td><code>APP_SMS3.zip</code> / <code>APP_SMS3.psu</code></td><td>The same app folder (packed ELF, <code>title.cfg</code>, icons) as a ZIP, or as a memory-card save for PSU paste.</td></tr>
 <tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/SMS-Media-Converter.exe">SMS-Media-Converter.exe</a></td><td>Windows 10/11 converter.</td></tr>
 <tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/SMS-Media-Converter-Win7.exe">SMS-Media-Converter-Win7.exe</a></td><td>Python 3.8 / Qt5 build for Windows 7. Packaging CI runs on a current Windows runner; it is not live Win7 acceptance.</td></tr>
-<tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/SMS-Media-Converter-Linux.zip">SMS-Media-Converter-Linux.zip</a></td><td>Linux source/application package; follow the included Python/PySide instructions. FFmpeg/FFprobe are separate tools.</td></tr>
+<tr><td><a href="https://github.com/NathanNeurotic/Simple-Media-System/releases/download/rolling/SMS-Media-Converter-Linux.zip">SMS-Media-Converter-Linux.zip</a></td><td>Linux source package. It needs Python 3 with PySide6 (<code>pip install PySide6</code>); run <code>python3 main.py</code> in the extracted folder. FFmpeg/FFprobe are separate tools.</td></tr>
 </tbody></table>
 <p>Embedded IOP modules are carried inside the player ELF; normal installation does not require copying loose IRX files. Keep matching translations with each build you compare.</p>
 <h2 id="this-build">What the current development line contains</h2>
@@ -102,7 +107,7 @@ repository as <code>CHANGELOG.md</code>; open it there if you want the exact ent
 <details class="deep"><summary>Why does this fork jump to version 3.0?</summary>
 <p>SMS versioning has never been a single tidy line — the original author noted early on that different
 "distributors" would put their own signature on their builds. This documentation set describes the build labelled
-<b>v3.0.0-rev1</b>, displayed by SMS as <b>Version 3.0 (Rev.1)</b>: a storage-focused fork that keeps SMS's
+<b>v3.0.0-rev4</b>, displayed by SMS as <b>Version 3.0 (Rev.4)</b>: a storage-focused fork that keeps SMS's
 decades-old playback while adding the devices, MP4 path and on-screen setup covered throughout this site. The
 version shows on-screen during startup, so you can always confirm what you are running.</p></details>
 
@@ -162,6 +167,6 @@ Credit belongs to their original authors. Some archives are <code>.rar</code> (o
 </div>
 </main><aside class="toc" aria-label="On this page"><div class="toc-h">On this page</div><nav id="toc-nav" aria-label="Page sections"></nav></aside></div>
 <footer><p><b>SMS Documentation</b> — Simple Media System for PlayStation 2. Created by Eugene Plotnikov; this community fork is maintained by NathanNeurotic and contributors. <a href="credits.html">Credits &amp; licenses</a>.</p>
-<p class="prov-inline">Documentation reviewed 2026-10-27. See <a href="known-issues.html">known issues and validation limits</a>. Sister projects: <a href="https://nathanneurotic.github.io/Launchstation/">Launchstation</a> · <a href="https://nathanneurotic.github.io/POPSLoader/">POPSLoader</a> · <a href="https://nathanneurotic.github.io/Open-PS2-Loader/">RiptOPL</a>.</p></footer>
+<p class="prov-inline">Documentation reviewed 2026-10-27. See <a href="known-issues.html">known issues and validation limits</a>. Sister projects: <a href="https://nathanneurotic.github.io/Launchstation/">Launchstation</a> · <a href="https://nathanneurotic.github.io/POPSLoader/">POPSLoader</a> · <a href="https://nathanneurotic.github.io/RiptOPL/">RiptOPL</a>.</p></footer>
 <script src="data/search-index.js"></script><script src="assets/app.js"></script><script src="assets/orbs.js"></script>
 </body></html>

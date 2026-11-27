@@ -10,7 +10,7 @@ from qt_compat import (
 )
 
 from config import (
-    VIDEO_CODECS_MAP, AUDIO_CODECS_MAP, MPEG_ALLOWED_FPS_MAP,
+    VIDEO_CODECS_MAP, AUDIO_CODECS_MAP, FPS_SOURCE, MPEG_ALLOWED_FPS_MAP,
     MAX_WIDTH, MAX_HEIGHT, WARNING_RESOLUTION_MSG, Preset, sms_supports, MULTI_AUDIO_CONTAINERS
 )
 
@@ -19,7 +19,6 @@ class AdvancedSettingsWidget(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.is_custom_mode = False
 
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(0, 5, 0, 5)
@@ -137,10 +136,15 @@ class AdvancedSettingsWidget(QWidget):
         self.chk_keep_sd.stateChanged.connect(self._on_control_changed)
 
         self.combo_fps = QComboBox()
-        self.combo_fps.setToolTip("Target video frame rate. 30 FPS or 24 FPS recommended for PS2 hardware. Restricted for MPEG-1/2.")
+        self.combo_fps.setToolTip(
+            "Target video frame rate. Source (up to 30) keeps a standard rate of 30 or less "
+            "(23.976, 24, 25, 29.97, 30), halves a 50 or 60 fps source, and uses 30 for "
+            "anything else. More than 30 fps may drop frames on a PS2. Restricted for MPEG-1/2."
+        )
+        self.combo_fps.addItem(FPS_SOURCE)
         for fps_val in MPEG_ALLOWED_FPS_MAP.keys():
             self.combo_fps.addItem(fps_val)
-        self.combo_fps.setCurrentText("30")
+        self.combo_fps.setCurrentText(FPS_SOURCE)
         self.combo_fps.currentIndexChanged.connect(self._on_control_changed)
 
         self.spin_vbitrate = QSpinBox()
@@ -213,26 +217,7 @@ class AdvancedSettingsWidget(QWidget):
             "On a PS2 an overshoot is not just a larger file: it is dropped frames over USB or "
             "a network share. Cost is roughly double the conversion time."
         )
-        self.chk_two_pass.stateChanged.connect(self._on_two_pass_toggled)
-
-        self.spin_passes = QSpinBox()
-        self.spin_passes.setRange(2, 2)
-        self.spin_passes.setValue(2)
-        self.spin_passes.setEnabled(False)
-        self.spin_passes.setToolTip(
-            "Number of passes.\n\n"
-            "Fixed at 2 -- a limitation of FFMPEG, not of the codec.\n\n"
-            "MPEG-4 Part 2 (DivX / Xvid) itself supports as many passes as you like, and the "
-            "commercial DivX encoder does exactly that. But this app encodes through ffmpeg, "
-            "and ffmpeg's pass 2 never writes back to the statistics log -- verified: the log "
-            "is byte-for-byte identical before and after it runs. With nothing new written, a "
-            "third pass has nothing to refine.\n\n"
-            "Worse, ffmpeg treats -pass as a bitmask, so asking for 3 means pass 1 AND pass 2 "
-            "together and the encoder falls back to first-pass behaviour. Measured at a 700 "
-            "kbps target: pass 1 gave 5022 kbps, pass 2 gave 712, pass 3 gave 5022 again -- "
-            "seven times over target, which on a PS2 means dropped frames.\n\n"
-            "So 2 is what is achievable here, not what the format is capable of."
-        )
+        self.chk_two_pass.stateChanged.connect(self._on_control_changed)
 
         self.chk_gmc = QCheckBox("GMC (Global Motion Comp, default off)")
         self.chk_gmc.setChecked(False)
@@ -250,7 +235,6 @@ class AdvancedSettingsWidget(QWidget):
         v_layout.addRow("Keyframe interval:", self.spin_gop)
         v_layout.addRow("B-Frames (not keyframes):", self.spin_bframes)
         v_layout.addRow("", self.chk_two_pass)
-        v_layout.addRow("Passes:", self.spin_passes)
         v_layout.addRow("", self.chk_qpel)
         v_layout.addRow("", self.chk_gmc)
 
@@ -571,7 +555,6 @@ class AdvancedSettingsWidget(QWidget):
             "bframes": self.spin_bframes.value(),
             "gop": self.spin_gop.value(),
             "two_pass": self.chk_two_pass.isChecked(),
-            "passes": self.spin_passes.value() if self.chk_two_pass.isChecked() else 1,
             "qpel": self.chk_qpel.isChecked(),
             "gmc": self.chk_gmc.isChecked(),
             "acodec": ff_acodec,
@@ -612,11 +595,6 @@ class AdvancedSettingsWidget(QWidget):
             self.subtitle_path = path
             self.lbl_subtitle.setText(Path(path).name)
             self._on_control_changed()
-
-    def _on_two_pass_toggled(self):
-        """The pass count is only meaningful when multi-pass is on."""
-        self.spin_passes.setEnabled(self.chk_two_pass.isChecked())
-        self._on_control_changed()
 
     def _toggle_collapse(self):
         # Toggle the SCROLL AREA, not the container: the container now lives inside it, so
