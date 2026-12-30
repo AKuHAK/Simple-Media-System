@@ -1581,7 +1581,10 @@ void SMS_IOPInit ( void ) {
  * recoverable from a "pfs0:" path. So config-on-pfs cannot LOAD here. Probe it and, on
  * the expected miss, degrade to the memory card exactly like the mass / udpfs / SMB
  * paths -- the user's real card settings beat silent defaults. */
-   SMS_IOPStartHDD ( 1 );                        /* internal HDD ( PFS ) -- loads the driver, does NOT mount the boot partition */
+/* -file on the exFAT partition of this same disk ( PSBBN movie channel ) needs ata_bd, which
+ * cannot start once ps2atad owns the bus. */
+   if (  !SMS_ArgsNeedATA ()  )
+    SMS_IOPStartHDD ( 1 );                       /* internal HDD ( PFS ) -- loads the driver, does NOT mount the boot partition */
 
    lHddFD = fioOpen ( lpCfg, O_RDONLY );
    if ( lHddFD >= 0 ) fioClose ( lHddFD );        /* partition somehow mounted + cfg present -> keep */

@@ -50,6 +50,8 @@ extern "C" {
 int  SMS_ArgsPresent     ( int, char**   );
 /* -file as given ( normalized ), NULL when absent. */
 const char* SMS_ArgsFile ( void          );
+/* Returns 1 when -file is on the internal disk as a BDM device ( -mode=ata ). */
+int  SMS_ArgsNeedATA     ( void          );
 void SMS_ArgsParse       ( int, char**   );
 /* Called from SMS_IOPInit ahead of the AUTO_* device starts, so the device holding -file
  * gets the ATA bus before a saved autostart can claim it. */

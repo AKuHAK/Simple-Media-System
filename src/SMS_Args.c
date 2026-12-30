@@ -107,6 +107,12 @@ const char* SMS_ArgsFile ( void ) {
 
 }  /* end SMS_ArgsFile */
 
+int SMS_ArgsNeedATA ( void ) {
+
+ return s_Args.m_pFile && ( s_Args.m_Mode & SMS_ARGS_MODE_ATA ) && !( s_Args.m_Mode & SMS_ARGS_MODE_HDD );
+
+}  /* end SMS_ArgsNeedATA */
+
 int SMS_ArgsPresent ( int argc, char** argv ) {
 
  return ( argc > 0 && argv[ 0 ] && argv[ 0 ][ 0 ] == '-' ) ||
