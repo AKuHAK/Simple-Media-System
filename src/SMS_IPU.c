@@ -442,6 +442,9 @@ static void _ipu_compute_fields ( unsigned int anIdx, unsigned int aWidth ) {
   lTop    = ( g_GSCtx.m_Height > lH ? g_GSCtx.m_Height - lH : lH - g_GSCtx.m_Height ) >> 1;
   lBottom = lTop + lH;
 
+  do {  /* the code changes its inputs */
+  __typeof__(  ( lTop ) + 0  ) lAsm0 = lTop;
+  __typeof__(  ( lBottom ) + 0  ) lAsm1 = lBottom;
   __asm__ __volatile__(
    ".set noreorder\n\t"
    "pcpyld  $ra, $ra, $ra\n\t"
@@ -455,10 +458,11 @@ static void _ipu_compute_fields ( unsigned int anIdx, unsigned int aWidth ) {
    "dsrl32  %1, $a1, 16\n\t"
    "pcpyud  $ra, $ra, $ra\n\t"
    ".set reorder\n\t"
-   : "=r"( lTop ), "=r"( lBottom )
-   :  "r"( lTop ),  "r"( lBottom )
-   : "a0", "a1", "a2", "v0", "v1"
+   : "=&r"( lTop ), "=&r"( lBottom ), "+r"( lAsm0 ), "+r"( lAsm1 )
+  : 
+  : "a0", "a1", "a2", "v0", "v1", "memory"
   );
+ } while ( 0 );
 
   g_IPUCtx.m_ImgLeft  [ anIdx ] = 0;
   g_IPUCtx.m_ImgRight [ anIdx ] = (  ( g_GSCtx.m_Width << 4 ) >> lShift  ) - 6;
@@ -851,9 +855,9 @@ retry:
 
   __asm__ __volatile__(
    ".set noat\n\t"
-   "nor     " ASM_REG_T0 ", $zero, $zero\n\t"
-   "mtc0    $a1, $11\n\t"
+   "mtc0    %0, $11\n\t"
    ".set at\n\t"
+   :: "r"( IPU_DummyVBlankStartHandler )  /* what SMS_SetAlarm left in $a1 */
   );
 
   GIFHandler = IPU_GIFHandlerDummyDraw;

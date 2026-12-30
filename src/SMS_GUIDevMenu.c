@@ -320,7 +320,7 @@ static int GUIDevMenu_HandleMount ( GUIDevMenu* apMenu, unsigned int aMount, u64
   if ( lDevID == 0 || lDevID == 7 ) {   /* mass ( massN: ) or MMCE ( mmceN: ) -- both carry a unit digit */
    unsigned char lUnitID = ( aMsg >> 56 ) & 15;
 #ifdef BDM
-   lDevName[ 4 ]      = lUnitID + '0';
+   if ( lDevID ) lDevName[ 4 ] = lUnitID + '0'; else strcpy ( lDevName, g_BDMDev[ lUnitID & 3 ] );
 #else
    lDevName[ 3 ]      = lUnitID + '0';
 #endif

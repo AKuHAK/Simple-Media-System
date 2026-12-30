@@ -90,6 +90,10 @@ int  SMS_IOPNetOwnedBySMB    ( void                                   );
 int  SMS_IOPNetOwnedByUDPFS  ( void                                   );
 unsigned int SMS_IOPNetLiveMode ( void                             );
 int  SMS_IOPStartHDD         ( int                                    );
+#define SMS_BDM_SLOTS 4
+
+extern char g_BDMDev[ SMS_BDM_SLOTS ][ 12 ];          /* the block drives found: "usb0", "ata0", ... */
+int  SMS_IsBDMPath           ( const char*                            );
 void SMS_IOPRefreshMass      ( void                                   );
 void SMS_IOPSetXLT           ( void                                   );
 int  SMS_IOCtl               ( const char*, int, void*                );

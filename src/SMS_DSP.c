@@ -355,6 +355,7 @@ void IDCT_ClrBlocks ( void ) {
   ".set macro\n\t"
   ".set novolatile\n\t"
   ".set reorder\n\t"
+  ::: "at", "v1", "a0", "a1", "memory"
  );
 
 }  /* end IDCT_ClrBlocks */

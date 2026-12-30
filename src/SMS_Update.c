@@ -148,7 +148,7 @@ void SMS_UpdateSetBootPath ( const char* apPath ) {
 /* -------------------------------------------------------------------------------------
  * What mbedTLS asks of the platform ( third_party/mbedtls-port/sms_mbedtls_config.h ).
  * ----------------------------------------------------------------------------------- */
-mbedtls_ms_time_t mbedtls_ms_time ( void ) { return ( mbedtls_ms_time_t )g_Timer; }
+mbedtls_ms_time_t mbedtls_ms_time ( void ) { return ( mbedtls_ms_time_t )g_SMSTimer; }
 
 struct tm* mbedtls_platform_gmtime_r ( const mbedtls_time_t* apTime, struct tm* apTM ) {
 
@@ -187,7 +187,7 @@ static unsigned int _count ( void ) {
 
  unsigned int retVal;
 
- __asm__ volatile ( "mfc0 %0, $9" : "=r"( retVal ) );
+ __asm__ volatile ( "mfc0 %0, $9" : "=&r"( retVal ) );
 
  return retVal;
 
@@ -217,7 +217,7 @@ int mbedtls_hardware_poll ( void* apData, unsigned char* apOut, size_t aLen, siz
 
   }  /* end for */
 
-  apOut[ i ] = lByte ^ ( unsigned char )g_Timer;
+  apOut[ i ] = lByte ^ ( unsigned char )g_SMSTimer;
 
  }  /* end for */
 
@@ -492,7 +492,7 @@ static int _fetch ( const char* apURL, int aMaxBody, UpdBody* apBody ) {
  * a memory card, or a FAT drive ( USB, MX4SIO, i.LINK, MMCE ). */
 static int _boot_ok ( void ) {
 
- return !strncmp ( s_BootPath, "mc", 2 ) || !strncmp ( s_BootPath, "mass", 4 ) || !strncmp ( s_BootPath, "mmce", 4 );
+ return !strncmp ( s_BootPath, "mc", 2 ) || SMS_IsBDMPath ( s_BootPath ) || !strncmp ( s_BootPath, "mmce", 4 );
 
 }  /* end _boot_ok */
 

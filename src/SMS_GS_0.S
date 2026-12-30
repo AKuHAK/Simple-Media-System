@@ -120,22 +120,22 @@ GS_Reset:
     lw      $v1, s_PAR_720P
     lw      $v1, s_PAR_576P
 2:
-    li      $t0, 1
+    li      $8, 1
     sll     $v0, $a2, 1
     or      $v0, $v0, $a0
-    beql    $v0, $t0, 3f
+    beql    $v0, $8, 3f
     sw      $v1, s_GSParams + 16
     lwc1    $f1, s_Half
     mtc1    $v1, $f0
     mul.s   $f0, $f0, $f1
     swc1    $f0, s_GSParams + 16
 3:
-    la      $t0, s_GSParams + 16
+    la      $8, s_GSParams + 16
     lw      $v1, s_GSParams + 16
     sw      $v1, s_GSParams + 20
     sw      $v1, s_GSParams + 24
     sw      $v1, s_GSParams + 28
-    lqc2    $vf31, 0($t0)
+    lqc2    $vf31, 0($8)
     j       SetGsCrtEx
     addu    $sp, $sp, 16
 .end GS_Reset
@@ -264,27 +264,27 @@ GS_InitDC:
     li      $v1, 1280
     li      $v1, 0x1A
     beql    $v0, $v1, 4f        #  case VESA640x480@60: goto 4f
-    addiu   $t0, $t0, 276 
+    addiu   $8, $8, 276 
     li      $v1, 0x1C
     beql    $v0, $v1, 5f        #  case VESA640x480@75: goto 5f
-    addiu   $t0, $t0, 356
+    addiu   $8, $8, 356
     break   7                   #  default: exception
 4:                              # VESA640x480@60
     beql    $zero, $zero, 6f
-    addiu   $t1, $t1, 34
+    addiu   $9, $9, 34
 5:                              # VESA640x480@75
-    addiu   $t1, $t1, 18
+    addiu   $9, $9, 18
 6:                              # VESA common
     lui     $v1, 0x0080 
-    lui     $t6, 0x001D
-    li      $t3, 0xF4FF
-    dsll32  $t6, $t6, 0
-    dsll32  $t3, $t3, 0  
-    sll     $t1, $t1, 12  
-    or      $t6, $t6, $t3
-    or      $t6, $t6, $v1
-    or      $t6, $t6, $t1
-    or      $t6, $t6, $t0
+    lui     $14, 0x001D
+    li      $11, 0xF4FF
+    dsll32  $14, $14, 0
+    dsll32  $11, $11, 0  
+    sll     $9, $9, 12  
+    or      $14, $14, $11
+    or      $14, $14, $v1
+    or      $14, $14, $9
+    or      $14, $14, $8
     beq     $zero, $zero, 3f
     li      $v1, 640
 2:                              # DTV_720x480P
@@ -292,85 +292,85 @@ GS_InitDC:
     mflo    $v0
     subu    $v0, 1
     sll     $v0, 23             # MAGH
-    addiu   $t0, $t0, 232       # DX = OffsetX + DX
-    or      $v0, $t0, $v0
-    sll     $t2, $a2, 1         # DW * 2
-    subu    $t2, $t2, 1         # DW * 2 - 1
-    subu    $t6, $a3, 1         # DH - 1
-    dsll32  $t2, $t2, 0     
-    dsll32  $t6, $t6, 12  
-    addiu   $t1, $t1, 35        # OffsetY = OffsetY + DY
-    or      $t6, $t6, $t2       # DW_DH
-    sll     $t1, $t1, 12        # DY = OffsetY + 35
-    or      $t6, $t6, $t1       # DW_DH_DY_DX
+    addiu   $8, $8, 232       # DX = OffsetX + DX
+    or      $v0, $8, $v0
+    sll     $10, $a2, 1         # DW * 2
+    subu    $10, $10, 1         # DW * 2 - 1
+    subu    $14, $a3, 1         # DH - 1
+    dsll32  $10, $10, 0     
+    dsll32  $14, $14, 12  
+    addiu   $9, $9, 35        # OffsetY = OffsetY + DY
+    or      $14, $14, $10       # DW_DH
+    sll     $9, $9, 12        # DY = OffsetY + 35
+    or      $14, $14, $9       # DW_DH_DY_DX
     beq     $zero, $zero, 3f 
-    or      $t6, $t6, $v0       # DW_DH_ MAGV_MAGH_DY_DX
+    or      $14, $14, $v0       # DW_DH_ MAGV_MAGH_DY_DX
 8:                              # DTV_1920x1080I
     div     $v1, $a2
     mflo    $v0
     subu    $v0, 1
     sw      $v0, g_XShift
-    sllv    $t2, $a2, $v0
+    sllv    $10, $a2, $v0
     sll     $v0, 23
-    addiu   $t0, $t0, 238       # DX = OffsetX + DX
-    or      $v0, $t0, $v0
-    subu    $t2, $t2, 1
-    subu    $t6, $a3, 2
-    dsll32  $t2, $t2, 0    
-    dsll32  $t6, $t6, 12 
-    addiu   $t1, $t1, 40        # OffsetY = OffsetY + DY
-    or      $t6, $t6, $t2       # DW_DH
-    sll     $t1, $t1, 12        # DY = OffsetY + 35
-    or      $t6, $t6, $t1       # DW_DH_DY_DX
+    addiu   $8, $8, 238       # DX = OffsetX + DX
+    or      $v0, $8, $v0
+    subu    $10, $10, 1
+    subu    $14, $a3, 2
+    dsll32  $10, $10, 0    
+    dsll32  $14, $14, 12 
+    addiu   $9, $9, 40        # OffsetY = OffsetY + DY
+    or      $14, $14, $10       # DW_DH
+    sll     $9, $9, 12        # DY = OffsetY + 35
+    or      $14, $14, $9       # DW_DH_DY_DX
     li      $t8, 1              # interlacing
     beq     $zero, $zero, 3f
-    or      $t6, $t6, $v0       # DW_DH_ MAGV_MAGH_DY_DX
+    or      $14, $14, $v0       # DW_DH_ MAGV_MAGH_DY_DX
 9:                              # DTV_1280x720p
-    addiu   $t0, $t0, 302       # DX = OffsetX + DX
-    subu    $t2, $a2, 1  
-    subu    $t6, $a3, 1
-    dsll32  $t2, $t2, 0
-    dsll32  $t6, $t6, 12
-    addiu   $t1, $t1, 24        # OffsetY = OffsetY + DY
-    or      $t6, $t6, $t2       # DW_DH
-    sll     $t1, $t1, 12        # DY = OffsetY + 35
-    or      $t6, $t6, $t1       # DW_DH_DY_DX
+    addiu   $8, $8, 302       # DX = OffsetX + DX
+    subu    $10, $a2, 1  
+    subu    $14, $a3, 1
+    dsll32  $10, $10, 0
+    dsll32  $14, $14, 12
+    addiu   $9, $9, 24        # OffsetY = OffsetY + DY
+    or      $14, $14, $10       # DW_DH
+    sll     $9, $9, 12        # DY = OffsetY + 35
+    or      $14, $14, $9       # DW_DH_DY_DX
     beq     $zero, $zero, 3f
-    or      $t6, $t6, $t0
+    or      $14, $14, $8
 1:                              # PAL/NTSC
-    addiu   $t2, $a2, 2559
+    addiu   $10, $a2, 2559
     subu    $v0, $v0, 2
-    div     $t2, $a2
+    div     $10, $a2
     sll     $v0, $v0, 2
-    la      $t4, s_OffsetX
-    addu    $t4, $t4, $v0
+    la      $12, s_OffsetX
+    addu    $12, $12, $v0
     sll     $v0, $v0, 1
-    sll     $t3, $t8, 2
-    la      $t5, s_OffsetY
-    addu    $t5, $t5, $t3
+    sll     $11, $t8, 2
+    la      $13, s_OffsetY
+    addu    $13, $13, $11
     lhu     $t9, s_GSParams + 4
     addiu   $a3, $a3, -1
-    addu    $t5, $t5, $v0
+    addu    $13, $13, $v0
     and     $v0, $t8, $t9
     sllv    $a3, $a3, $v0
-    lw      $t6, 0($t5)
+    lw      $14, 0($13)
     subu    $a3, $a3,  1
-    addu    $t6, $t6, $t1
+    addu    $14, $14, $9
     dsll32  $a3, $a3, 12
-    dsll    $t6, $t6, 12
-    or      $t6, $t6, $a3
-    lw      $t7, 0($t4)
-    mflo    $t5
-    mult    $a3, $t5, $a2
-    mult1   $v1, $t5, $t0
-    subu    $t5, $t5, 1
-    dsll    $t5, $t5, 23
-    or      $t6, $t6, $t5
+    dsll    $14, $14, 12
+    or      $14, $14, $a3
+    lw      $15, 0($12)
+    mflo    $13
+    mult    $a3, $13, $a2
+    mult1   $v1, $13, $8
+    subu    $13, $13, 1
+    dsll    $13, $13, 23
+    or      $14, $14, $13
     subu    $a3, $a3, 1
     dsll32  $a3, $a3, 0
-    addu    $v1, $v1, $t7
-    or      $t6, $t6, $a3
-    or      $t6, $t6, $v1
+    addu    $v1, $v1, $15
+    or      $14, $14, $a3
+    or      $14, $14, $v1
 3:                              # Common for all
     addiu   $v0, $zero, 0x66
     addiu   $a2, $a2, 63
@@ -386,7 +386,7 @@ GS_InitDC:
     sd      $t8,  8($a0)        # store m_SMODE2
     sd      $a1, 16($a0)        # store m_DISPFB
     jr      $ra 
-    sd      $t6, 24($a0)        # store m_DISPLAY
+    sd      $14, 24($a0)        # store m_DISPLAY
 .end GS_InitDC
 
 .ent GS_SetDC
@@ -395,23 +395,23 @@ GS_SetDC:
     ld      $v1,  0($a0)
     ld      $a2,  8($a0)
     ld      $a3, 16($a0)
-    ld      $t0, 24($a0)
+    ld      $8, 24($a0)
     sd      $a2,  32($v0)
     sd      $a3, 144($v0)
     beq     $a1, $zero, 1f
-    sd      $t0, 160($v0)
+    sd      $8, 160($v0)
     li      $v1, 0x7027
-    li      $t2, 1
-    addiu   $t3, $zero, 0xFFFF
-    dsll32  $t2, 11
-    dsrl    $t3, $t3, 20
-    dsrl32  $t4, $t0, 12
-    or      $a3, $a3, $t2
-    and     $t0, $t0, $t3
+    li      $10, 1
+    addiu   $11, $zero, 0xFFFF
+    dsll32  $10, 11
+    dsrl    $11, $11, 20
+    dsrl32  $12, $8, 12
+    or      $a3, $a3, $10
+    and     $8, $8, $11
     sd      $a3, 112($v0)
-    dsll32  $t4, $t4, 12
-    or      $t0, $t0, $t4
-    sd      $t0, 128($v0)
+    dsll32  $12, $12, 12
+    or      $8, $8, $12
+    sd      $8, 128($v0)
 1:
     jr      $ra
     sd      $v1, 0($v0)
@@ -447,10 +447,10 @@ _gs_xyz:
 
 .ent GS_XYZF
 GS_XYZF:
-    move    $t0, $ra
+    move    $8, $ra
     bgezal  $zero, _gs_xyz
     dsll32  $a3, $a3, 24
-    move    $ra, $t0
+    move    $ra, $8
     jr      $ra
     or      $v0, $v0, $a3
 .end GS_XYZF
@@ -458,23 +458,23 @@ GS_XYZF:
 .ent GS_XYZv
 GS_XYZv:
     .set noat
-    lw      $t1, 0($a3)
-    lw      $t2, 4($a3)
-    lw      $t3, 8($a3)
+    lw      $9, 0($a3)
+    lw      $10, 4($a3)
+    lw      $11, 8($a3)
     sll     $v1, $a2, 2
-    pextlw  $t1, $t1, $t1
-    pextlw  $t2, $t2, $t2
-    pextlw  $t3, $t3, $t3
-    pextlw  $t1, $t1, $t1
-    pextlw  $t2, $t2, $t2
-    pextlw  $t3, $t3, $t3
+    pextlw  $9, $9, $9
+    pextlw  $10, $10, $10
+    pextlw  $11, $11, $11
+    pextlw  $9, $9, $9
+    pextlw  $10, $10, $10
+    pextlw  $11, $11, $11
     lw      $at, g_XShift
-    qmtc2   $t1, $vf1
-    qmtc2   $t2, $vf2
-    qmtc2   $t3, $vf3
-    dsll32  $t0, $t0, 0
+    qmtc2   $9, $vf1
+    qmtc2   $10, $vf2
+    qmtc2   $11, $vf3
+    dsll32  $8, $8, 0
     addu    $a3, $a1, $v1
-    pcpyld  $t0, $t0, $t0
+    pcpyld  $8, $8, $8
 1:
     lqc2    $vf4, 0($a1)
     lqc2    $vf5, 0($a3)
@@ -484,23 +484,23 @@ GS_XYZv:
     vadd.xyzw   $vf5, $vf5, $vf3
     vftoi4.xyzw $vf4, $vf4
     vmul.xyzw   $vf5, $vf5, $vf31
-    qmfc2   $t1, $vf4
+    qmfc2   $9, $vf4
     vftoi4.xyzw $vf5, $vf5
     addu    $a2, $a2, -4
     addu    $a1, $a1, 16
-    qmfc2   $t2, $vf5
+    qmfc2   $10, $vf5
     addu    $a3, $a3, 16
-    pinteh  $t2, $t2, $zero
+    pinteh  $10, $10, $zero
     bgtzl   $at, 2f
-    psrah   $t1, $t1, 1
+    psrah   $9, $9, 1
 2:
-    por     $t1, $t1, $t2
-    pextlw  $t3, $zero, $t1
-    pextuw  $t1, $zero, $t1
-    por     $t3, $t3, $t0
-    por     $t1, $t1, $t0
-    sq      $t3,  0($a0)
-    sq      $t1, 16($a0)
+    por     $9, $9, $10
+    pextlw  $11, $zero, $9
+    pextuw  $9, $zero, $9
+    por     $11, $11, $8
+    por     $9, $9, $8
+    sq      $11,  0($a0)
+    sq      $9, 16($a0)
     bgtz    $a2, 1b
     addu    $a0, $a0, 32
     jr      $ra
@@ -509,72 +509,72 @@ GS_XYZv:
 
 .ent GS_InitGC
 GS_InitGC:
-    addiu   $t3, $a3, 63
+    addiu   $11, $a3, 63
     addiu   $v0, $a3, 126
-    slti    $v1, $t3, 0
-    movz    $v0, $t3, $v1
-    sra     $t3, $v0, 6
+    slti    $v1, $11, 0
+    movz    $v0, $11, $v1
+    sra     $11, $v0, 6
     andi    $v0, $a2, 2
-    srl     $t6, $v0, 1
-    sll     $t7, $v0, 26
-    nor     $t7, $t7, $t7
+    srl     $14, $v0, 1
+    sll     $15, $v0, 26
+    nor     $15, $15, $15
     beqz    $v0, 1f
-    move    $t4, $a0
-    addiu   $t2, $t0, 63
-    addiu   $v0, $t0, 126
-    slti    $v1, $t2, 0
-    movz    $v0, $t2, $v1
+    move    $12, $a0
+    addiu   $10, $8, 63
+    addiu   $v0, $8, 126
+    slti    $v1, $10, 0
+    movz    $v0, $10, $v1
     b       2f
-    sra     $t2, $v0, 6
+    sra     $10, $v0, 6
 1:
-    addiu   $t2, $t0, 31
-    addiu   $v0, $t0, 62
-    slti    $v1, $t2, 0
-    movz    $v0, $t2, $v1
-    sra     $t2, $v0, 5
+    addiu   $10, $8, 31
+    addiu   $v0, $8, 62
+    slti    $v1, $10, 0
+    movz    $v0, $10, $v1
+    sra     $10, $v0, 5
 2:
-    addiu   $a0, $t0, 63
-    addiu   $v0, $t0, 126
+    addiu   $a0, $8, 63
+    addiu   $v0, $8, 126
     slti    $v1, $a0, 0
     movz    $v0, $a0, $v1
     sra     $v0, $v0, 6
-    mult    $t5, $t3, $v0
+    mult    $13, $11, $v0
     lui     $v0, 0x1000
     dsll32  $v0, $v0, 0
     ori     $v0, $v0, 0x800C
     sd      $v0, 0($a1)
     li      $v0, 0x000E
     sd      $v0, 8($a1)
-    move    $v1, $t3
+    move    $v1, $11
     dsll    $v1, $v1, 16
     dsll32  $v0, $a2, 0
     dsrl    $v0, $v0, 8
     or      $v1, $v1, $v0
     sd      $v1, 16($a1)
-    addiu   $v0, $t4, 0x004C
+    addiu   $v0, $12, 0x004C
     sd      $v0, 24($a1)
-    mult    $v0, $t3, $t2
+    mult    $v0, $11, $10
     lui     $v1, 0x0A00
     or      $v0, $v0, $v1
-    bnez    $t1, 3f
+    bnez    $9, 3f
     move    $v1, $v0
     li      $v0, 0x8000
     dsll    $v0, $v0, 17
     or      $v1, $v1, $v0
 3:
-    and     $v1, $v1, $t7
+    and     $v1, $v1, $15
     sd      $v1, 32($a1)
-    addiu   $v0, $t4, 0x004E
+    addiu   $v0, $12, 0x004E
     sd      $v0, 40($a1)
     sd      $zero, 48($a1)
-    addiu   $v0, $t4, 0x0018
+    addiu   $v0, $12, 0x0018
     sd      $v0, 56($a1)
     subu    $v1, $a3, 1
     dsll    $v1, $v1, 16
-    subu    $v0, $t0, 1
+    subu    $v0, $8, 1
     dsll32  $v0, $v0, 16
     or      $v1, $v1, $v0
-    addiu   $v0, $t4, 0x0040
+    addiu   $v0, $12, 0x0040
     sd      $v1, 64($a1)
     li      $a0, 1
     sd      $v0, 72($a1)
@@ -585,25 +585,25 @@ GS_InitGC:
     sd      $a0, 96($a1)
     sd      $v0, 104($a1)
     li      $v0, 0x0045
-    sd      $t6, 112($a1)
+    sd      $14, 112($a1)
     sd      $v0, 120($a1)
-    dsll32  $v0, $t1, 0
+    dsll32  $v0, $9, 0
     dsrl    $v0, $v0, 16
     lui     $v1, 4
     ori     $v1, $v1, 0x0802
     or      $v0, $v0, $v1
-    addiu   $v1, $t4, 0x0047
+    addiu   $v1, $12, 0x0047
     sd      $v0, 128($a1)
     li      $v0, 0x0044
     sd      $v1, 136($a1)
-    addiu   $v1, $t4, 0x0042
+    addiu   $v1, $12, 0x0042
     sd      $v0, 144($a1)
     sd      $v1, 152($a1)
     li      $v0, 0x0049
     sd      $zero, 160($a1)
     sd      $v0, 168($a1)
     li      $v1, 0x0060
-    addiu   $v0, $t4, 0x0014
+    addiu   $v0, $12, 0x0014
     sd      $v1, 176($a1)
     sd      $v0, 184($a1)
     lui     $v0, 0x4071
@@ -615,7 +615,7 @@ GS_InitGC:
     sd      $v1, 192($a1)
     sd      $v0, 200($a1)
     jr      $ra
-    move    $v0, $t5
+    move    $v0, $13
 .end GS_InitGC
 
 .ent GS_SetGC
@@ -661,52 +661,52 @@ _gs_send_chain:
 
 .ent GS_InitClear
 GS_InitClear:
-    dsll32  $t2, $t2, 0
-    move    $t5, $a0
-    move    $t7, $ra
-    dsrl    $t2, $t2, 16
-    sd      $zero, 0($t5)
+    dsll32  $10, $10, 0
+    move    $13, $a0
+    move    $15, $ra
+    dsrl    $10, $10, 16
+    sd      $zero, 0($13)
     lui     $v0, 0x5000
     ori     $v0, $v0, 7
     dsll32  $v0, $v0, 0
-    sd      $v0, 8($t5)
+    sd      $v0, 8($13)
     lui     $v0, 0x1000
     dsll32  $v0, $v0, 0
     ori     $v0, $v0, 0x8006
-    sd      $v0, 16($t5)
+    sd      $v0, 16($13)
     li      $v0, 0x000E
-    sd      $v0, 24($t5)
-    lui     $t3, 0x0002
-    ori     $t3, $t3, 0x0802
-    or      $t3, $t3, $t2
-    sd      $t3, 32($t5)
-    li      $t4, 0x0047
-    sd      $t4, 40($t5)
+    sd      $v0, 24($13)
+    lui     $11, 0x0002
+    ori     $11, $11, 0x0802
+    or      $11, $11, $10
+    sd      $11, 32($13)
+    li      $12, 0x0047
+    sd      $12, 40($13)
     li      $v0, 0x0006
-    sd      $v0, 48($t5)
-    sd      $zero, 56($t5)
-    sd      $t1, 64($t5)
+    sd      $v0, 48($13)
+    sd      $zero, 56($13)
+    sd      $9, 64($13)
     li      $v0, 0x0001
     move    $a0, $a1
-    sd      $v0, 72($t5)
+    sd      $v0, 72($13)
     move    $a1, $a2
     bgezal  $zero, _gs_xyz  
     move    $a2, $zero
-    sd      $v0, 80($t5)
-    li      $t6, 0x0005
+    sd      $v0, 80($13)
+    li      $14, 0x0005
     move    $a0, $a3
-    sd      $t6, 88($t5)
+    sd      $14, 88($13)
     bgezal  $zero, _gs_xyz
-    move    $a1, $t0
-    sd      $v0, 96($t5)
-    sd      $t6, 104($t5)
-    lui     $t3, 0x0004
-    ori     $t3, $t3, 0x0802
-    or      $t2, $t2, $t3
-    move    $ra, $t7
-    sd      $t2, 112($t5)
+    move    $a1, $8
+    sd      $v0, 96($13)
+    sd      $14, 104($13)
+    lui     $11, 0x0004
+    ori     $11, $11, 0x0802
+    or      $10, $10, $11
+    move    $ra, $15
+    sd      $10, 112($13)
     jr      $ra
-    sd      $t4, 120($t5)
+    sd      $12, 120($13)
 .end GS_InitClear
 
 .ent GS_Clear
@@ -719,7 +719,7 @@ GS_Clear:
 .ent GS_InitLoadImage
 GS_InitLoadImage:
     beqz    $a3, 1f
-    mult    $t4, $t2, $t3
+    mult    $12, $10, $11
     li      $v0, 0x0030
     beq     $a3, $v0, 1f
     li      $v0, 0x0001
@@ -728,13 +728,13 @@ GS_InitLoadImage:
     bne     $a3, $v0, 3f
     li      $v0, 0x0002
 2:
-    sll     $v0, $t4, 1
-    addu    $t4, $t4, $v0
+    sll     $v0, $12, 1
+    addu    $12, $12, $v0
     beq     $zero, $zero, 4f
-    srl     $t4, $t4, 4
+    srl     $12, $12, 4
 1:
     b       4f
-    srl     $t4, $t4, 2
+    srl     $12, $12, 2
 3:
     beq     $a3, $v0, 5f
     li      $v0, 0x000A
@@ -746,14 +746,14 @@ GS_InitLoadImage:
     li      $v0, 0x0013
 5:
     b       4f
-    srl     $t4, $t4, 3
+    srl     $12, $12, 3
 6:
     beq     $a3, $v0, 7f
     li      $v0, 0x001B
     bnel    $a3, $v0, 4f
-    srl     $t4, $t4, 5
+    srl     $12, $12, 5
 7:
-    srl     $t4, $t4, 4
+    srl     $12, $12, 4
 4:
     lui     $v0, 0x1000
     ori     $v0, $v0, 0x0007
@@ -779,21 +779,21 @@ GS_InitLoadImage:
     sd      $v0, 48($a0)
     li      $v0, 0x0050
     sd      $v0, 56($a0)
-    dsll32  $v0, $t0, 0
-    dsll32  $v1, $t1, 16
+    dsll32  $v0, $8, 0
+    dsll32  $v1, $9, 16
     or      $v0, $v0, $v1
     sd      $v0, 64($a0)
     li      $v0, 0x0051
     sd      $v0, 72($a0)
-    dsll32  $v0, $t3, 0
-    or      $v0, $t2, $v0
+    dsll32  $v0, $11, 0
+    or      $v0, $10, $v0
     sd      $v0, 80($a0)
     li      $v0, 0x0052
     sd      $v0, 88($a0)
     sd      $zero, 96($a0)
     li      $v0, 0x0053
     sd      $v0, 104($a0)
-    ori     $v0, $t4, 0x8000
+    ori     $v0, $12, 0x8000
     dsll32  $v0, $v0, 0
     dsrl32  $v0, $v0, 0
     li      $v1, 0xC000
@@ -802,10 +802,10 @@ GS_InitLoadImage:
     sd      $v0, 112($a0)
     sd      $zero, 120($a0)
     lui     $v0, 0x3000
-    or      $v0, $v0, $t4
+    or      $v0, $v0, $12
     sd      $v0, 128($a0)       # m_DMATag2[ 0 ] = DMA_TAG( lQWC, 0, DMATAG_ID_REF, 0, 0, 0 )
     lui     $v0, 0x5000
-    or      $v0, $v0, $t4
+    or      $v0, $v0, $12
     dsll32  $v0, $v0, 0
     sd      $v0, 136($a0)       # m_DMATag2[ 1 ] = VIF_DIRECT( lQWC )
     lui     $v0, 0x6000
@@ -828,23 +828,23 @@ GS_LoadImage:
 GS_RRV :
 _gs_rrv:
     sub     $sp, $sp, 24
-    mtc1    $t1, $f0
+    mtc1    $9, $f0
     mtc1    $a1, $f1
     mtc1    $a2, $f2
     mtc1    $a3, $f3
-    mtc1    $t0, $f4
+    mtc1    $8, $f4
     cvt.s.w $f0, $f0
     cvt.s.w $f1, $f1
     cvt.s.w $f2, $f2
     cvt.s.w $f3, $f3
     cvt.s.w $f4, $f4
-    move    $t2, $a0
-    move    $t3, $a1
+    move    $10, $a0
+    move    $11, $a1
     move    $a0, $sp
     move    $t9, $ra
     la      $a1, s_SinCos
     li      $v0, 6
-    move    $t4, $a2
+    move    $12, $a2
 1:
     lwc1    $f5, 0($a1)
     addu    $a1, $a1, 4
@@ -856,28 +856,28 @@ _gs_rrv:
     add.s   $f5, $f1, $f0
     add.s   $f6, $f2, $f0
     sra     $a0, $a3, 1
-    sra     $a1, $t0, 1
-    addu    $a0, $a0, $t3
-    addu    $a1, $a1, $t4
+    sra     $a1, $8, 1
+    addu    $a0, $a0, $11
+    addu    $a1, $a1, $12
     bgezal  $zero, _gs_xyz
     move    $a2, $zero
-    sd      $v0, 0($t2)
-    move    $a0, $t3
-    addu    $a1, $t4, $t1
+    sd      $v0, 0($10)
+    move    $a0, $11
+    addu    $a1, $12, $9
     bgezal  $zero, _gs_xyz
     move    $a2, $zero
-    sd      $v0, 8($t2)
-    addu    $t2, $t2, 16
-    lui     $t6, 0x3F00
+    sd      $v0, 8($10)
+    addu    $10, $10, 16
+    lui     $14, 0x3F00
     li      $t8, 6
-    mtc1    $t6, $f7
-    move    $t5, $sp
-    addu    $t6, $sp, 20
+    mtc1    $14, $f7
+    move    $13, $sp
+    addu    $14, $sp, 20
 2:
-    lwc1    $f8, 0($t6)
-    subu    $t6, $t6, 4
-    lwc1    $f9, 0($t5)
-    addu    $t5, $t5, 4
+    lwc1    $f8, 0($14)
+    subu    $14, $14, 4
+    lwc1    $f9, 0($13)
+    addu    $13, $13, 4
     neg.s   $f8, $f8
     neg.s   $f9, $f9
     subu    $t8, $t8, 1
@@ -891,26 +891,26 @@ _gs_rrv:
     mfc1    $a1, $f9
     bgezal  $zero, _gs_xyz
     move    $a2, $zero
-    sd      $v0, 0($t2)
+    sd      $v0, 0($10)
     bgtz    $t8, 2b
-    addu    $t2, $t2, 8
+    addu    $10, $10, 8
     add.s   $f5, $f1, $f3
-    addu    $a0, $t3, $a3
-    move    $a1, $t4
+    addu    $a0, $11, $a3
+    move    $a1, $12
     move    $a2, $zero
-    subu    $a0, $a0, $t1
+    subu    $a0, $a0, $9
     bgezal  $zero, _gs_xyz
     sub.s   $f5, $f5, $f0
-    sd      $v0, 0($t2)
-    addu    $t2, $t2, 8
-    addu    $t5, $sp, 4
-    addu    $t6, $sp, 16
+    sd      $v0, 0($10)
+    addu    $10, $10, 8
+    addu    $13, $sp, 4
+    addu    $14, $sp, 16
     li      $t8, 5
 3:
-    lwc1    $f9, 0($t6)
-    subu    $t6, $t6, 4
-    lwc1    $f8, 0($t5)
-    addu    $t5, $t5, 4
+    lwc1    $f9, 0($14)
+    subu    $14, $14, 4
+    lwc1    $f8, 0($13)
+    addu    $13, $13, 4
     neg.s   $f9, $f9
     subu    $t8, $t8, 1
     add.s   $f8, $f8, $f5
@@ -923,26 +923,26 @@ _gs_rrv:
     mfc1    $a1, $f9
     bgezal  $zero, _gs_xyz
     move    $a2, $zero
-    sd      $v0, 0($t2)
+    sd      $v0, 0($10)
     bgtz    $t8, 3b
-    addu    $t2, $t2, 8
+    addu    $10, $10, 8
     add.s   $f6, $f2, $f4
-    addu    $a0, $t3, $a3
-    addu    $a1, $t4, $t0
+    addu    $a0, $11, $a3
+    addu    $a1, $12, $8
     sub.s   $f6, $f6, $f0
     move    $a2, $zero
     bgezal  $zero, _gs_xyz
-    subu    $a1, $a1, $t1
-    sd      $v0, 0($t2)
-    addu    $t2, $t2, 8
-    addu    $t5, $sp, 20
-    move    $t6, $sp
+    subu    $a1, $a1, $9
+    sd      $v0, 0($10)
+    addu    $10, $10, 8
+    addu    $13, $sp, 20
+    move    $14, $sp
     li      $t8, 6
 4:
-    lwc1    $f8, 0($t5)
-    subu    $t5, $t5, 4
-    lwc1    $f9, 0($t6)
-    addu    $t6, $t6, 4
+    lwc1    $f8, 0($13)
+    subu    $13, $13, 4
+    lwc1    $f9, 0($14)
+    addu    $14, $14, 4
     subu    $t8, $t8, 1
     add.s   $f8, $f8, $f5
     add.s   $f9, $f9, $f6
@@ -954,24 +954,24 @@ _gs_rrv:
     mfc1    $a1, $f9
     bgezal  $zero, _gs_xyz
     move    $a2, $zero
-    sd      $v0, 0($t2)
+    sd      $v0, 0($10)
     bgtz    $t8, 4b
-    addu    $t2, $t2, 8
+    addu    $10, $10, 8
     add.s   $f5, $f1, $f0
-    addu    $a0, $t3, $t1
-    addu    $a1, $t4, $t0
+    addu    $a0, $11, $9
+    addu    $a1, $12, $8
     bgezal  $zero, _gs_xyz
     move    $a2, $zero
-    sd      $v0, 0($t2)
-    addu    $t2, $t2, 8
-    addu    $t5, $sp, 4
-    addu    $t6, $sp, 16
+    sd      $v0, 0($10)
+    addu    $10, $10, 8
+    addu    $13, $sp, 4
+    addu    $14, $sp, 16
     li      $t8, 5
 5:
-    lwc1    $f8, 0($t5)
-    addu    $t5, $t5, 4
-    lwc1    $f9, 0($t6)
-    subu    $t6, $t6, 4
+    lwc1    $f8, 0($13)
+    addu    $13, $13, 4
+    lwc1    $f9, 0($14)
+    subu    $14, $14, 4
     neg.s   $f8, $f8
     subu    $t8, $t8, 1
     add.s   $f9, $f9, $f6
@@ -984,15 +984,15 @@ _gs_rrv:
     mfc1    $a0, $f8
     bgezal  $zero, _gs_xyz
     move    $a2, $zero
-    sd      $v0, 0($t2)
+    sd      $v0, 0($10)
     bgtz    $t8, 5b
-    addu    $t2, $t2, 8
-    addu    $a1, $t4, $t1
-    move    $a0, $t3
+    addu    $10, $10, 8
+    addu    $a1, $12, $9
+    move    $a0, $11
     bgezal  $zero, _gs_xyz
     move    $a2, $zero
     move    $ra, $t9
-    sd      $v0, 0($t2)
+    sd      $v0, 0($10)
     jr      $ra
     add     $sp, $sp, 24
 .end GS_RRV
@@ -1002,18 +1002,18 @@ GS_RenderRoundRect_asm:
     subu    $sp, $sp, 160
     sd      $fp, 144($sp)
     sd      $s7, 128($sp)
-    move    $s7, $t2
+    move    $s7, $10
     sd      $a1, 112($sp)
     sd      $a2, 96($sp)
     sd      $a3, 80($sp)
-    sd      $t0, 64($sp)
+    sd      $8, 64($sp)
     sd      $s2, 48($sp)
-    move    $s2, $t1
+    move    $s2, $9
     sd      $s1, 32($sp)
     move    $s1, $a0
-    bgez    $t1, 1f
+    bgez    $9, 1f
     sd      $s0, 16($sp)
-    negu    $s2, $t1
+    negu    $s2, $9
     li      $v0, 2
     sw      $v0, 0($sp)
     addiu   $fp, $zero, 1
@@ -1028,15 +1028,15 @@ GS_RenderRoundRect_asm:
     li      $v0, 28
 2:
     sw      $v0, 4($sp)
-    move    $t7, $ra
+    move    $15, $ra
     move    $a0, $s0
-    lw      $t0,  64($sp)
+    lw      $8,  64($sp)
     lw      $a3,  80($sp)
     lw      $a2,  96($sp)
     lw      $a1, 112($sp)
     bgezal  $zero, _gs_rrv
-    move    $t1, $s2
-    move    $ra, $t7
+    move    $9, $s2
+    move    $ra, $15
     sd      $zero, 0($s1)
     lui     $v0, 0x5000
     ori     $v0, $v0, 17
@@ -1148,28 +1148,28 @@ GS_VSync2:
 .ent GS_VMode2Index
 GS_VMode2Index:
     .set noat
-    ori     $t0, $zero, 0x0002  # GSVideoMode_NTSC           - 0
-    ori     $t1, $zero, 0x0003  # GSVideoMode_PAL            - 1
-    ori     $t2, $zero, 0x0050  # GSVideoMode_DTV_720x480P   - 2
-    ori     $t3, $zero, 0x0051  # GSVideoMode_DTV_1920x1080I - 5
-    ori     $t4, $zero, 0x0052  # GSVideoMode_DTV_1280x720P  - 4
-    ori     $t5, $zero, 0x001A  # GSVideoMode_VESA_60Hz      - 6
-    ori     $t6, $zero, 0x001C  # GSVideoMode_VESA_75Hz      - 7
+    ori     $8, $zero, 0x0002  # GSVideoMode_NTSC           - 0
+    ori     $9, $zero, 0x0003  # GSVideoMode_PAL            - 1
+    ori     $10, $zero, 0x0050  # GSVideoMode_DTV_720x480P   - 2
+    ori     $11, $zero, 0x0051  # GSVideoMode_DTV_1920x1080I - 5
+    ori     $12, $zero, 0x0052  # GSVideoMode_DTV_1280x720P  - 4
+    ori     $13, $zero, 0x001A  # GSVideoMode_VESA_60Hz      - 6
+    ori     $14, $zero, 0x001C  # GSVideoMode_VESA_75Hz      - 7
     ori     $v0, $zero, 0x0008  # GSVideoMode_Default        - 8
     ori     $at, $zero, 0x0053  # GSVideoMode_DTV_640x576P   - 3
-    beql    $a0, $t0, 1f
+    beql    $a0, $8, 1f
     ori     $v0, $zero, 0       # NTSC
-    beql    $a0, $t1, 1f
+    beql    $a0, $9, 1f
     ori     $v0, $zero, 1       # PAL
-    beql    $a0, $t2, 1f
+    beql    $a0, $10, 1f
     ori     $v0, $zero, 2       # 480p
-    beql    $a0, $t3, 1f
+    beql    $a0, $11, 1f
     ori     $v0, $zero, 5       # 1080i
-    beql    $a0, $t4, 1f
+    beql    $a0, $12, 1f
     ori     $v0, $zero, 4       # 720p
-    beql    $a0, $t5, 1f
+    beql    $a0, $13, 1f
     ori     $v0, $zero, 6       # VESA60Hz
-    beql    $a0, $t6, 1f
+    beql    $a0, $14, 1f
     ori     $v0, $zero, 7       # VESA75Hz
     beql    $a0, $at, 1f
     ori     $v0, $zero, 3       # 576p

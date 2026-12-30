@@ -237,7 +237,10 @@ void PlayerControl_Init ( void ) {
  int   lH = 288;
  float lScaleOffset[ 3 ] = { 52.0F, 60.0F };
 
- __asm__ __volatile__(
+ do {  /* the code changes its inputs */
+  __typeof__(  ( lY ) + 0  ) lAsm0 = lY;
+  __typeof__(  ( lH ) + 0  ) lAsm1 = lH;
+  __asm__ __volatile__(
   ".set noreorder\n\t"
   "li       $v0, 6\n\t"
   "pxor     $a0, $a0, $a0\n\t"
@@ -255,10 +258,11 @@ void PlayerControl_Init ( void ) {
   "dsrl32   %1, $a1, 16\n\t"
   "sw       $v1, %4\n\t"
   ".set reorder\n\t"
-  : "=r"( lY ), "=r"( lH )
-  :  "r"( lY ),  "r"( lH ), "m"( s_VCDY )
-  : "a0", "a1", "a2", "v0", "v1"
- );
+  : "=&r"( lY ), "=&r"( lH ), "+r"( lAsm0 ), "+r"( lAsm1 ), "=m"( s_VCDY )
+  : 
+  : "a0", "a1", "a2", "v0", "v1", "memory"
+  );
+ } while ( 0 );
 
  lpPaint[ 0 ] = 0;
  lpPaint[ 1 ] = VIF_DIRECT( 27 );
@@ -665,7 +669,7 @@ static int PlayerControl_Scroll ( int aDir ) {
 
  while ( 1 ) {
 
-  uint64_t lDisplayTime = g_Timer;
+  uint64_t lDisplayTime = g_SMSTimer;
   int64_t  lPos         = SMS_Rescale (  lTime - lpCont -> m_StartTime, lpStm -> m_TimeBase.m_Den, SMS_TIME_BASE * ( int64_t )lpStm -> m_TimeBase.m_Num  );
   int      lSize        = lpCont -> Seek ( lpCont, s_Player.m_VideoIdx, aDir, lPos );
 
@@ -708,9 +712,9 @@ static int PlayerControl_Scroll ( int aDir ) {
 
     uint32_t lButtons = GUI_ReadButtons ();
 
-    if ( lButtons && g_Timer > lNextTime ) {
+    if ( lButtons && g_SMSTimer > lNextTime ) {
 
-     lNextTime = g_Timer + 300;
+     lNextTime = g_SMSTimer + 300;
 
      if ( lButtons == SMS_PAD_TRIANGLE || lButtons == RC_RESET || lButtons == RC_RETURN || lButtons == RC_STOP ) {
 
@@ -763,7 +767,7 @@ static int PlayerControl_Scroll ( int aDir ) {
 
     }  /* end if */
 
-    lDiff = 300LL - ( g_Timer - lDisplayTime );
+    lDiff = 300LL - ( g_SMSTimer - lDisplayTime );
 
    } while ( lDiff > 0 );
 
@@ -1091,7 +1095,7 @@ unsigned int PlayerControl_GSPacket ( int anY, SMS_List* apList, uint64_t* apDMA
     "move     %1, $a1\n\t"
     "pcpyud   $ra, $ra, $ra\n\t"
     ".set reorder\n\t"
-    : "=r"( lY1 ), "=r"( lY2 ) : "r"( lY ), "r"( lH ) : "a0", "a1", "a2", "v0", "v1"
+    : "=&r"( lY1 ), "=&r"( lY2 ) : "r"( lY ), "r"( lH ) : "a0", "a1", "a2", "v0", "v1"
    );
 
    for ( j = 0; j < lLen; ++j, k += 4 ) {
@@ -1275,9 +1279,9 @@ begin:
   }  /* end if */
   lButtons  = GUI_ReadButtons ();
 
-  if ( lButtons && g_Timer > lNextTime ) {
+  if ( lButtons && g_SMSTimer > lNextTime ) {
 
-   lNextTime = g_Timer + 200;
+   lNextTime = g_SMSTimer + 200;
 
    if ( lButtons == SMS_PAD_START || lButtons == SMS_PAD_CROSS || lButtons == RC_ENTER || lButtons == RC_PLAY ) {
 
@@ -1404,7 +1408,7 @@ void PlayerControl_UpdateDuration ( unsigned int anIdx, int64_t aDuration ) {
   aDuration %= 60;
   lM        %= 60;
 
-  sprintf ( lBuff, "%1d:%02d:%02ld", lH, lM, aDuration );
+  sprintf ( lBuff, "%1d:%02d:%02d", lH, lM, ( int )aDuration );
 
  } else {
 

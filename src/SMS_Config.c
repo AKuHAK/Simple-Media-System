@@ -147,7 +147,7 @@ void SMS_ConfigSetCWD ( const char* apELFPath ) {
  *   udpfs differs from SMB on every count that excluded SMB: SMS ships the
  *   driver, the server needs no credentials, and writability is PROBED at config
  *   time with a card fallback if the server turns out read-only. ) */
- if (  strncmp ( apELFPath, "mass", 4 ) != 0 && strncmp ( apELFPath, "mmce",  4 ) != 0 &&
+ if (  !SMS_IsBDMPath ( apELFPath ) && strncmp ( apELFPath, "mmce",  4 ) != 0 &&
        strncmp ( apELFPath, "pfs",  3 ) != 0 && strncmp ( apELFPath, "hdd",   3 ) != 0 &&
        strncmp ( apELFPath, "udpfs", 5 ) != 0 && strncmp ( apELFPath, "mc",   2 ) != 0  ) { s_CfgFallback = 1; return; }
 /* "mc" is re-mountable ( mcman/mcserv reload on every boot ), so an mc-launched ELF keeps
@@ -909,9 +909,13 @@ int SMS_SaveConfig ( void ) {
  * ( written on an earlier save ) and retry there, updating the unit so later
  * saves self-heal too. The probe is READ-ONLY, so we never create a stray
  * SMS.cfg on the wrong drive. */
-  if (  lFD < 0 && strncmp ( s_pMC0SMC, "mass", 4 ) == 0 && s_pMC0SMC[ 4 ] >= '0' && s_pMC0SMC[ 4 ] <= '9'  ) {
+  char* lpUnit = SMS_IsBDMPath ( s_pMC0SMC ) ? strchr ( s_pMC0SMC, ':' ) : NULL;   /* the digit of "usb0:/..." */
 
-   char lUnit, lOrig = s_pMC0SMC[ 4 ];
+ if (  lpUnit && ( lpUnit == s_pMC0SMC || *--lpUnit < '0' || *lpUnit > '9' )  ) lpUnit = NULL;
+
+ if (  lFD < 0 && lpUnit  ) {
+
+   char lUnit, lOrig = *lpUnit;
 
    for ( lUnit = '0'; lUnit <= '3'; ++lUnit ) {
 
@@ -919,7 +923,7 @@ int SMS_SaveConfig ( void ) {
 
     if ( lUnit == lOrig ) continue;
 
-    s_pMC0SMC[ 4 ] = lUnit;
+    *lpUnit = lUnit;
     lProbe = fioOpen ( s_pMC0SMC, O_RDONLY );   /* does our cfg live on this unit now? */
 
     if ( lProbe >= 0 ) {
@@ -933,7 +937,7 @@ int SMS_SaveConfig ( void ) {
 
    }  /* end for */
 
-   if ( lFD < 0 ) s_pMC0SMC[ 4 ] = lOrig;   /* boot drive not found -> leave the path unchanged */
+   if ( lFD < 0 ) *lpUnit = lOrig;   /* boot drive not found -> leave the path unchanged */
 
   }  /* end if */
 

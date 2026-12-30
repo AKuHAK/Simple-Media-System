@@ -202,73 +202,73 @@ MP123_IMDCT36:
     pref    0, 0($a0)
     la      $at, s_Cos36
     pref    0, 0($at)
-    ld      $t1,  0($a0)
-    ld      $t2,  8($a0)
-    ld      $t3, 16($a0)
-    ld      $t4, 24($a0)
-    pcpyld  $t1, $t2, $t1
-    pcpyld  $t3, $t4, $t3
-    ld      $t2, 32($a0)
-    ld      $t4, 40($a0)
-    ld      $t5, 48($a0)
-    ld      $t6, 56($a0)
-    pcpyld  $t2, $t4, $t2
-    pcpyld  $t5, $t6, $t5
-    qmtc2   $t1, $vf1
-    ld      $t1, 64($a0)
-    qmtc2   $t3, $vf2
-    ld      $t3, 72($a0)
-    qmtc2   $t2, $vf3
-    qmtc2   $t5, $vf4
-    pcpyld  $t1, $t3, $t1
+    ld      $9,  0($a0)
+    ld      $10,  8($a0)
+    ld      $11, 16($a0)
+    ld      $12, 24($a0)
+    pcpyld  $9, $10, $9
+    pcpyld  $11, $12, $11
+    ld      $10, 32($a0)
+    ld      $12, 40($a0)
+    ld      $13, 48($a0)
+    ld      $14, 56($a0)
+    pcpyld  $10, $12, $10
+    pcpyld  $13, $14, $13
+    qmtc2   $9, $vf1
+    ld      $9, 64($a0)
+    qmtc2   $11, $vf2
+    ld      $11, 72($a0)
+    qmtc2   $10, $vf3
+    qmtc2   $13, $vf4
+    pcpyld  $9, $11, $9
     lqc2    $vf29,  0($at)
     lqc2    $vf30, 16($at)
     lqc2    $vf26, 32($at)
     lqc2    $vf27, 48($at)
     lqc2    $vf28, 64($at)
-    qmtc2   $t1, $vf5
+    qmtc2   $9, $vf5
     .word   0x4A004B38
-    ldl     $t1,   7($a3)
-    ldr     $t1,   0($a3)
-    ldl     $t2,  15($a3)
-    ldr     $t2,   8($a3)
-    ldl     $t3,  23($a3)
-    ldr     $t3,  16($a3)
-    ldl     $t4,  31($a3)
-    ldr     $t4,  24($a3)
-    pcpyld  $t1, $t2, $t1
-    pcpyld  $t3, $t4, $t3
-    ldl     $t2,  39($a3)
-    ldr     $t2,  32($a3)
-    ldl     $t4,  47($a3)
-    ldr     $t4,  40($a3)
-    ldl     $t5,  55($a3)
-    ldr     $t5,  48($a3)
-    ldl     $t6,  63($a3)
-    ldr     $t6,  56($a3)
-    pcpyld  $t2, $t4, $t2
-    pcpyld  $t5, $t6, $t5
-    ldl     $t4,  71($a3)
-    ldr     $t4,  64($a3)
-    ldl     $t6,  79($a3)
-    ldr     $t6,  72($a3)
-    ldl     $t7,  87($a3)
-    ldr     $t7,  80($a3)
+    ldl     $9,   7($a3)
+    ldr     $9,   0($a3)
+    ldl     $10,  15($a3)
+    ldr     $10,   8($a3)
+    ldl     $11,  23($a3)
+    ldr     $11,  16($a3)
+    ldl     $12,  31($a3)
+    ldr     $12,  24($a3)
+    pcpyld  $9, $10, $9
+    pcpyld  $11, $12, $11
+    ldl     $10,  39($a3)
+    ldr     $10,  32($a3)
+    ldl     $12,  47($a3)
+    ldr     $12,  40($a3)
+    ldl     $13,  55($a3)
+    ldr     $13,  48($a3)
+    ldl     $14,  63($a3)
+    ldr     $14,  56($a3)
+    pcpyld  $10, $12, $10
+    pcpyld  $13, $14, $13
+    ldl     $12,  71($a3)
+    ldr     $12,  64($a3)
+    ldl     $14,  79($a3)
+    ldr     $14,  72($a3)
+    ldl     $15,  87($a3)
+    ldr     $15,  80($a3)
     ldl     $t8,  95($a3)
     ldr     $t8,  88($a3)
     ldl     $t9, 103($a3)
     ldr     $t9,  96($a3)
-    pcpyld  $t6, $t7, $t6
+    pcpyld  $14, $15, $14
     pcpyld  $t8, $t9, $t8
-    ldl     $t7, 111($a3)
-    ldr     $t7, 104($a3)
+    ldl     $15, 111($a3)
+    ldr     $15, 104($a3)
     ldl     $t9, 119($a3)
     ldr     $t9, 112($a3)
     ldl     $v0, 127($a3)
     ldr     $v0, 120($a3)
     ldl     $v1, 135($a3)
     ldr     $v1, 128($a3)
-    pcpyld  $t7, $t9, $t7
+    pcpyld  $15, $t9, $15
     pcpyld  $v0, $v1, $v0
     ldl     $t9, 143($a3)
     ldr     $t9, 136($a3)
@@ -294,15 +294,15 @@ MP123_IMDCT36:
     pcpyld  $s0, $s1, $s0
     ldl     $a0, 71($a1)
     ldr     $a0, 64($a1)
-    qmtc2.i $t6, $vf15
+    qmtc2.i $14, $vf15
     qmtc2   $t8, $vf16
-    qmtc2   $t7, $vf17
+    qmtc2   $15, $vf17
     qmtc2   $v0, $vf18
-    qmtc2   $t1, $vf1
-    qmtc2   $t3, $vf2
-    qmtc2   $t2, $vf3
-    qmtc2   $t5, $vf4
-    qmtc2   $t4, $vf5
+    qmtc2   $9, $vf1
+    qmtc2   $11, $vf2
+    qmtc2   $10, $vf3
+    qmtc2   $13, $vf4
+    qmtc2   $12, $vf5
     qmtc2   $t9, $vf19
     qmtc2   $v1, $vf26
     qmtc2   $a3, $vf27
@@ -324,69 +324,69 @@ MP123_IMDCT36:
     vadd.xyzw   $vf23, $vf23, $vf28
     vadd.xyzw   $vf24, $vf24, $vf29
     vadd.xyzw   $vf25, $vf25, $vf30
-    qmfc2   $t1, $vf10
-    qmfc2   $t3, $vf11
-    pcpyud  $t2, $t1, $zero
-    pcpyud  $t4, $t3, $zero
-    qmfc2   $t5, $vf12
-    qmfc2   $t7, $vf13
-    pcpyud  $t6, $t5, $zero
-    pcpyud  $t8, $t7, $zero
-    sdl     $t1,  7($a2)
-    sdr     $t1,  0($a2)
-    sdl     $t2, 15($a2)
-    sdr     $t2,  8($a2)
-    qmfc2   $t1, $vf14
-    sdl     $t3, 23($a2)
-    sdr     $t3, 16($a2)
-    sdl     $t4, 31($a2)
-    sdr     $t4, 24($a2)
-    sdl     $t5, 39($a2)
-    sdr     $t5, 32($a2)
-    sdl     $t6, 47($a2)
-    sdr     $t6, 40($a2)
-    sdl     $t7, 55($a2)
-    sdr     $t7, 48($a2)
+    qmfc2   $9, $vf10
+    qmfc2   $11, $vf11
+    pcpyud  $10, $9, $zero
+    pcpyud  $12, $11, $zero
+    qmfc2   $13, $vf12
+    qmfc2   $15, $vf13
+    pcpyud  $14, $13, $zero
+    pcpyud  $t8, $15, $zero
+    sdl     $9,  7($a2)
+    sdr     $9,  0($a2)
+    sdl     $10, 15($a2)
+    sdr     $10,  8($a2)
+    qmfc2   $9, $vf14
+    sdl     $11, 23($a2)
+    sdr     $11, 16($a2)
+    sdl     $12, 31($a2)
+    sdr     $12, 24($a2)
+    sdl     $13, 39($a2)
+    sdr     $13, 32($a2)
+    sdl     $14, 47($a2)
+    sdr     $14, 40($a2)
+    sdl     $15, 55($a2)
+    sdr     $15, 48($a2)
     sdl     $t8, 63($a2)
     sdr     $t8, 56($a2)
-    sdl     $t1, 71($a2)
-    sdr     $t1, 64($a2)
-    qmfc2   $t1, $vf21
-    qmfc2   $t3, $vf22
-    pcpyud  $t2, $t1, $zero
-    pcpyud  $t4, $t3, $zero
-    qmfc2   $t5, $vf23
-    qmfc2   $t7, $vf24
-    pcpyud  $t6, $t5, $zero
-    pcpyud  $t8, $t7, $zero
-    sw      $t1,    0($t0)
-    dsrl32  $t1, $t1, 0
-    sw      $t2,  256($t0)
-    dsrl32  $t2, $t2, 0
-    sw      $t1,  128($t0)
-    sw      $t2,  384($t0)
-    qmfc2   $t1, $vf25
-    sw      $t3,  512($t0)
-    dsrl32  $t3, $t3, 0
-    dsrl32  $t2, $t1, 0
-    sw      $t4,  768($t0)
-    dsrl32  $t4, $t4, 0
-    sw      $t3,  640($t0)
-    sw      $t4,  896($t0)
-    sw      $t5, 1024($t0)
-    dsrl32  $t5, $t5, 0
-    sw      $t6, 1280($t0)
-    dsrl32  $t6, $t6, 0
-    sw      $t5, 1152($t0)
-    sw      $t6, 1408($t0)
-    sw      $t7, 1536($t0)
-    dsrl32  $t7, $t7, 0
-    sw      $t8, 1792($t0)
+    sdl     $9, 71($a2)
+    sdr     $9, 64($a2)
+    qmfc2   $9, $vf21
+    qmfc2   $11, $vf22
+    pcpyud  $10, $9, $zero
+    pcpyud  $12, $11, $zero
+    qmfc2   $13, $vf23
+    qmfc2   $15, $vf24
+    pcpyud  $14, $13, $zero
+    pcpyud  $t8, $15, $zero
+    sw      $9,    0($8)
+    dsrl32  $9, $9, 0
+    sw      $10,  256($8)
+    dsrl32  $10, $10, 0
+    sw      $9,  128($8)
+    sw      $10,  384($8)
+    qmfc2   $9, $vf25
+    sw      $11,  512($8)
+    dsrl32  $11, $11, 0
+    dsrl32  $10, $9, 0
+    sw      $12,  768($8)
+    dsrl32  $12, $12, 0
+    sw      $11,  640($8)
+    sw      $12,  896($8)
+    sw      $13, 1024($8)
+    dsrl32  $13, $13, 0
+    sw      $14, 1280($8)
+    dsrl32  $14, $14, 0
+    sw      $13, 1152($8)
+    sw      $14, 1408($8)
+    sw      $15, 1536($8)
+    dsrl32  $15, $15, 0
+    sw      $t8, 1792($8)
     dsrl32  $t8, $t8, 0
-    sw      $t7, 1664($t0)
-    sw      $t8, 1920($t0)
-    sw      $t1, 2048($t0)
-    sw      $t2, 2176($t0)
+    sw      $15, 1664($8)
+    sw      $t8, 1920($8)
+    sw      $9, 2048($8)
+    sw      $10, 2176($8)
     ld      $s0, 0($sp)
     ld      $s1, 8($sp)
     jr      $ra
@@ -395,143 +395,143 @@ MP123_IMDCT36:
 MP123_IMDCT12:
     la      $at, s_Cos12
     pref    0, 0($at)
-    ldl     $t1,  7($a0)
-    ldr     $t1,  0($a0)
-    lw      $t2,  8($a0)
-    ldl     $t3, 19($a0)
-    ldr     $t3, 12($a0)
-    lw      $t4, 20($a0)
-    ldl     $t5, 31($a0)
-    ldr     $t5, 24($a0)
-    lw      $t6, 32($a0)
-    pcpyld  $t1, $t2, $t1
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
-    qmtc2   $t1, $vf6
-    qmtc2   $t3, $vf7
-    qmtc2   $t5, $vf8
-    ldl     $t1, 43($a0)
-    ldr     $t1, 36($a0)
-    lw      $t2, 44($a0)
-    ldl     $t3, 55($a0)
-    ldr     $t3, 48($a0)
-    lw      $t4, 56($a0)
-    ldl     $t5, 67($a0)
-    ldr     $t5, 60($a0)
-    lw      $t6, 68($a0)
-    pcpyld  $t1, $t2, $t1
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
-    qmtc2   $t1, $vf9
-    qmtc2   $t3, $vf10
-    qmtc2   $t5, $vf11
+    ldl     $9,  7($a0)
+    ldr     $9,  0($a0)
+    lw      $10,  8($a0)
+    ldl     $11, 19($a0)
+    ldr     $11, 12($a0)
+    lw      $12, 20($a0)
+    ldl     $13, 31($a0)
+    ldr     $13, 24($a0)
+    lw      $14, 32($a0)
+    pcpyld  $9, $10, $9
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
+    qmtc2   $9, $vf6
+    qmtc2   $11, $vf7
+    qmtc2   $13, $vf8
+    ldl     $9, 43($a0)
+    ldr     $9, 36($a0)
+    lw      $10, 44($a0)
+    ldl     $11, 55($a0)
+    ldr     $11, 48($a0)
+    lw      $12, 56($a0)
+    ldl     $13, 67($a0)
+    ldr     $13, 60($a0)
+    lw      $14, 68($a0)
+    pcpyld  $9, $10, $9
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
+    qmtc2   $9, $vf9
+    qmtc2   $11, $vf10
+    qmtc2   $13, $vf11
     lqc2    $vf1,  0($at)
     lqc2    $vf2, 16($at)
     lqc2    $vf3, 32($at)
     lqc2    $vf4, 48($at)
     lqc2    $vf5, 64($at)
-    ldl     $t1,  7($a3)
-    ldr     $t1,  0($a3)
-    lw      $t2,  8($a3)
-    ldl     $t3, 19($a3)
-    ldr     $t3, 12($a3)
-    lw      $t4, 20($a3)
-    ldl     $t5, 31($a3)
-    ldr     $t5, 24($a3)
-    lw      $t6, 32($a3)
-    ldl     $t7, 43($a3)
-    ldr     $t7, 36($a3)
+    ldl     $9,  7($a3)
+    ldr     $9,  0($a3)
+    lw      $10,  8($a3)
+    ldl     $11, 19($a3)
+    ldr     $11, 12($a3)
+    lw      $12, 20($a3)
+    ldl     $13, 31($a3)
+    ldr     $13, 24($a3)
+    lw      $14, 32($a3)
+    ldl     $15, 43($a3)
+    ldr     $15, 36($a3)
     lw      $t8, 44($a3)
-    pcpyld  $t1, $t2, $t1
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
-    pcpyld  $t7, $t8, $t7
-    qmtc2   $t1, $vf12
-    qmtc2   $t3, $vf13
-    qmtc2   $t5, $vf14
-    qmtc2   $t7, $vf15
-    ldl     $t1, 31($a1)
-    ldr     $t1, 24($a1)
-    lw      $t2, 32($a1)
-    ldl     $t3, 43($a1)
-    ldr     $t3, 36($a1)
-    lw      $t4, 44($a1)
-    ldl     $t5, 55($a1)
-    ldr     $t5, 48($a1)
-    lw      $t6, 56($a1)
-    ldl     $t7, 67($a1)
-    ldr     $t7, 60($a1)
+    pcpyld  $9, $10, $9
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
+    pcpyld  $15, $t8, $15
+    qmtc2   $9, $vf12
+    qmtc2   $11, $vf13
+    qmtc2   $13, $vf14
+    qmtc2   $15, $vf15
+    ldl     $9, 31($a1)
+    ldr     $9, 24($a1)
+    lw      $10, 32($a1)
+    ldl     $11, 43($a1)
+    ldr     $11, 36($a1)
+    lw      $12, 44($a1)
+    ldl     $13, 55($a1)
+    ldr     $13, 48($a1)
+    lw      $14, 56($a1)
+    ldl     $15, 67($a1)
+    ldr     $15, 60($a1)
     lw      $t8, 68($a1)
-    pcpyld  $t1, $t2, $t1
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
-    pcpyld  $t7, $t8, $t7
-    qmtc2   $t1, $vf16
-    qmtc2   $t3, $vf17
-    qmtc2   $t5, $vf18
-    qmtc2   $t7, $vf19
+    pcpyld  $9, $10, $9
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
+    pcpyld  $15, $t8, $15
+    qmtc2   $9, $vf16
+    qmtc2   $11, $vf17
+    qmtc2   $13, $vf18
+    qmtc2   $15, $vf19
     .word   0x4A003638
-    lw      $t1,  0($a1)
-    lw      $t2,  4($a1)
-    lw      $t3,  8($a1)
-    lw      $t4, 12($a1)
-    lw      $t5, 16($a1)
-    lw      $t6, 20($a1)
-    sw      $t1,   0($t0)
-    sw      $t2, 128($t0)
-    sw      $t3, 256($t0)
-    sw      $t4, 384($t0)
-    sw      $t5, 512($t0)
-    sw      $t6, 640($t0)
+    lw      $9,  0($a1)
+    lw      $10,  4($a1)
+    lw      $11,  8($a1)
+    lw      $12, 12($a1)
+    lw      $13, 16($a1)
+    lw      $14, 20($a1)
+    sw      $9,   0($8)
+    sw      $10, 128($8)
+    sw      $11, 256($8)
+    sw      $12, 384($8)
+    sw      $13, 512($8)
+    sw      $14, 640($8)
     sw      $zero, 48($a2)
     sw      $zero, 52($a2)
     sw      $zero, 56($a2)
     sw      $zero, 60($a2)
     sw      $zero, 64($a2)
     sw      $zero, 68($a2)
-    qmfc2.i $t1, $vf16
-    qmfc2   $t3, $vf17
-    qmfc2   $t5, $vf18
-    qmfc2   $t7, $vf19
-    pcpyud  $t2, $t1, $zero
-    pcpyud  $t4, $t3, $zero
-    pcpyud  $t6, $t5, $zero
-    pcpyud  $t8, $t7, $zero
-    sw      $t1,  768($t0)
-    dsrl32  $t1, $t1, 0
-    sw      $t2, 1024($t0)
-    sw      $t1,  896($t0)
-    sw      $t3, 1152($t0)
-    dsrl32  $t3, $t3, 0
-    sw      $t4, 1408($t0)
-    sw      $t3, 1280($t0)
-    sw      $t5, 1536($t0)
-    dsrl32  $t5, $t5, 0
-    sw      $t6, 1792($t0)
-    sw      $t5, 1664($t0)
-    sw      $t7, 1920($t0)
-    dsrl32  $t7, $t7, 0
-    sw      $t8, 2176($t0)
-    sw      $t7, 2048($t0)
-    qmfc2   $t1, $vf23
-    qmfc2   $t3, $vf24
-    qmfc2   $t5, $vf25
-    qmfc2   $t7, $vf26
-    pcpyud  $t2, $t1, $zero
-    pcpyud  $t4, $t3, $zero
-    pcpyud  $t6, $t5, $zero
-    pcpyud  $t8, $t7, $zero
-    sdl     $t1,  7($a2)
-    sdr     $t1,  0($a2)
-    sw      $t2,  8($a2)
-    sdl     $t3, 19($a2)
-    sdr     $t3, 12($a2)
-    sw      $t4, 20($a2)
-    sdl     $t5, 31($a2)
-    sdr     $t5, 24($a2)
-    sw      $t6, 32($a2)
-    sdl     $t7, 43($a2)
-    sdr     $t7, 36($a2)
+    qmfc2.i $9, $vf16
+    qmfc2   $11, $vf17
+    qmfc2   $13, $vf18
+    qmfc2   $15, $vf19
+    pcpyud  $10, $9, $zero
+    pcpyud  $12, $11, $zero
+    pcpyud  $14, $13, $zero
+    pcpyud  $t8, $15, $zero
+    sw      $9,  768($8)
+    dsrl32  $9, $9, 0
+    sw      $10, 1024($8)
+    sw      $9,  896($8)
+    sw      $11, 1152($8)
+    dsrl32  $11, $11, 0
+    sw      $12, 1408($8)
+    sw      $11, 1280($8)
+    sw      $13, 1536($8)
+    dsrl32  $13, $13, 0
+    sw      $14, 1792($8)
+    sw      $13, 1664($8)
+    sw      $15, 1920($8)
+    dsrl32  $15, $15, 0
+    sw      $t8, 2176($8)
+    sw      $15, 2048($8)
+    qmfc2   $9, $vf23
+    qmfc2   $11, $vf24
+    qmfc2   $13, $vf25
+    qmfc2   $15, $vf26
+    pcpyud  $10, $9, $zero
+    pcpyud  $12, $11, $zero
+    pcpyud  $14, $13, $zero
+    pcpyud  $t8, $15, $zero
+    sdl     $9,  7($a2)
+    sdr     $9,  0($a2)
+    sw      $10,  8($a2)
+    sdl     $11, 19($a2)
+    sdr     $11, 12($a2)
+    sw      $12, 20($a2)
+    sdl     $13, 31($a2)
+    sdr     $13, 24($a2)
+    sw      $14, 32($a2)
+    sdl     $15, 43($a2)
+    sdr     $15, 36($a2)
     jr      $ra
     sw      $t8, 44($a2)
 
@@ -544,58 +544,58 @@ MP123_Synth:
     bnel    $a1, $zero, 1f
     addu    $t8, $t8, 2
     addu    $v1, $v1, -1
-    addu    $t4, $zero, $ra
+    addu    $12, $zero, $ra
     andi    $v1, $v1, 0x000F
     beq     $zero, $zero, 2f
 .set at
     sw      $v1, s_Offset
 .set noat
 1:
-    addiu   $t4, $ra, 2176
+    addiu   $12, $ra, 2176
 2:
-    andi    $t5, $v1, 0x0001
-    beql    $t5, $zero, 1f
-    addiu   $t9, $t4, 1088
-    addu    $t9, $zero, $t4
-    addu    $t6, $zero, $v1
-    addiu   $t5, $v1, 1
-    addiu   $a0, $t4, 1088
-    andi    $t5, $t5, 0x000F
-    addu    $a1, $zero, $t4
+    andi    $13, $v1, 0x0001
+    beql    $13, $zero, 1f
+    addiu   $t9, $12, 1088
+    addu    $t9, $zero, $12
+    addu    $14, $zero, $v1
+    addiu   $13, $v1, 1
+    addiu   $a0, $12, 1088
+    andi    $13, $13, 0x000F
+    addu    $a1, $zero, $12
     sll     $v1, $v1, 2
-    sll     $t5, $t5, 2
+    sll     $13, $13, 2
     addu    $a1, $a1, $v1
-    addu    $a0, $a0, $t5
+    addu    $a0, $a0, $13
     beq     $zero, $zero, 2f
-    sll     $t6, $t6, 2
+    sll     $14, $14, 2
 1:
-    addiu   $t6, $v1, 1
+    addiu   $14, $v1, 1
     sll     $v1, $v1, 2
-    sll     $t6, $t6, 2
-    addu    $a0, $t4, $v1
-    addu    $a1, $t9, $t6
+    sll     $14, $14, 2
+    addu    $a0, $12, $v1
+    addu    $a1, $t9, $14
 2:
     mtsah   $zero, 6
     lqc2    $vf1,  0($a2)
     lqc2    $vf2, 16($a2)
     lqc2    $vf3, 32($a2)
     lqc2    $vf4, 48($a2)
-    lq      $t3,   64($a2)
-    lq      $t2,   80($a2)
-    lq      $t1,   96($a2)
-    lq      $t0,  112($a2)
-    pexew   $t3, $t3
-    pexew   $t2, $t2
-    pexew   $t1, $t1
-    pexew   $t0, $t0
-    qfsrv   $t3, $t3, $t3
-    qfsrv   $t2, $t2, $t2
-    qfsrv   $t1, $t1, $t1
-    qfsrv   $t0, $t0, $t0
-    qmtc2   $t3, $vf8
-    qmtc2   $t2, $vf7
-    qmtc2   $t1, $vf6
-    qmtc2   $t0, $vf5
+    lq      $11,   64($a2)
+    lq      $10,   80($a2)
+    lq      $9,   96($a2)
+    lq      $8,  112($a2)
+    pexew   $11, $11
+    pexew   $10, $10
+    pexew   $9, $9
+    pexew   $8, $8
+    qfsrv   $11, $11, $11
+    qfsrv   $10, $10, $10
+    qfsrv   $9, $9, $9
+    qfsrv   $8, $8, $8
+    qmtc2   $11, $vf8
+    qmtc2   $10, $vf7
+    qmtc2   $9, $vf6
+    qmtc2   $8, $vf5
     la      $at, s_Cos64
     vadd.xyzw   $vf12, $vf4, $vf8
     vadd.xyzw   $vf11, $vf3, $vf7
@@ -614,52 +614,52 @@ MP123_Synth:
     vmul.xyzw   $vf2, $vf2, $vf14
     vmul.xyzw   $vf3, $vf3, $vf15
     vmul.xyzw   $vf4, $vf4, $vf16
-    qmfc2   $t0, $vf12
-    qmfc2   $t1, $vf11
-    pexew   $t0, $t0
-    pexew   $t1, $t1
-    qfsrv   $t0, $t0, $t0
-    qfsrv   $t1, $t1, $t1
-    qmtc2   $t0, $vf5
-    qmtc2   $t1, $vf6
+    qmfc2   $8, $vf12
+    qmfc2   $9, $vf11
+    pexew   $8, $8
+    pexew   $9, $9
+    qfsrv   $8, $8, $8
+    qfsrv   $9, $9, $9
+    qmtc2   $8, $vf5
+    qmtc2   $9, $vf6
     vadd.xyzw   $vf13, $vf9, $vf5
     vadd.xyzw   $vf14, $vf10, $vf6
     vsub.xyzw   $vf15, $vf9, $vf5
     vsub.xyzw   $vf16, $vf10, $vf6
     lqc2    $vf5, 64($at)
     lqc2    $vf6, 80($at)
-    qmfc2   $t0, $vf4
-    qmfc2   $t1, $vf3
-    pexew   $t0, $t0
-    pexew   $t1, $t1
+    qmfc2   $8, $vf4
+    qmfc2   $9, $vf3
+    pexew   $8, $8
+    pexew   $9, $9
     vmul.xyzw   $vf15, $vf15, $vf5
     vmul.xyzw   $vf16, $vf16, $vf6
-    qfsrv   $t0, $t0, $t0
-    qfsrv   $t1, $t1, $t1
-    qmtc2   $t0, $vf4
-    qmtc2   $t1, $vf3
+    qfsrv   $8, $8, $8
+    qfsrv   $9, $9, $9
+    qmtc2   $8, $vf4
+    qmtc2   $9, $vf3
     vsub.xyzw   $vf19, $vf1, $vf4
     vsub.xyzw   $vf20, $vf2, $vf3
     vadd.xyzw   $vf17, $vf1, $vf4
     vadd.xyzw   $vf18, $vf2, $vf3
     vmul.xyzw   $vf19, $vf19, $vf5
     vmul.xyzw   $vf20, $vf20, $vf6
-    qmfc2   $t0, $vf14
-    qmfc2   $t1, $vf16
-    qmfc2   $t2, $vf18
-    qmfc2   $t3, $vf20
-    pexew   $t0, $t0
-    pexew   $t1, $t1
-    pexew   $t2, $t2
-    pexew   $t3, $t3
-    qfsrv   $t0, $t0, $t0
-    qfsrv   $t1, $t1, $t1
-    qfsrv   $t2, $t2, $t2
-    qfsrv   $t3, $t3, $t3
-    qmtc2   $t0, $vf14
-    qmtc2   $t1, $vf16
-    qmtc2   $t2, $vf18
-    qmtc2   $t3, $vf20
+    qmfc2   $8, $vf14
+    qmfc2   $9, $vf16
+    qmfc2   $10, $vf18
+    qmfc2   $11, $vf20
+    pexew   $8, $8
+    pexew   $9, $9
+    pexew   $10, $10
+    pexew   $11, $11
+    qfsrv   $8, $8, $8
+    qfsrv   $9, $9, $9
+    qfsrv   $10, $10, $10
+    qfsrv   $11, $11, $11
+    qmtc2   $8, $vf14
+    qmtc2   $9, $vf16
+    qmtc2   $10, $vf18
+    qmtc2   $11, $vf20
     vsub.xyzw   $vf10, $vf13, $vf14
     vsub.xyzw   $vf12, $vf15, $vf16
     vsub.xyzw   $vf3, $vf17, $vf18
@@ -674,128 +674,128 @@ MP123_Synth:
     vmul.xyzw   $vf3, $vf3, $vf5
     vmul.xyzw   $vf1, $vf1, $vf5
     mtsah   $zero, 2
-    qmfc2   $t0, $vf9
-    qmfc2   $t1, $vf10
+    qmfc2   $8, $vf9
+    qmfc2   $9, $vf10
     ld      $v0, 112($at)
-    pcpyld  $t2, $t0, $t1
-    pcpyud  $t0, $t1, $t0
-    pexew   $t0, $t0
+    pcpyld  $10, $8, $9
+    pcpyud  $8, $9, $8
+    pexew   $8, $8
     pcpyld  $v0, $v0, $v0
-    qfsrv   $t0, $t0, $t0
-    qmtc2   $t2, $vf9
-    qmtc2   $t0, $vf10
+    qfsrv   $8, $8, $8
+    qmtc2   $10, $vf9
+    qmtc2   $8, $vf10
     qmtc2   $v0, $vf5
     vsub.xyzw   $vf14, $vf9, $vf10
     vadd.xyzw   $vf13, $vf9, $vf10
     vmul.xyzw   $vf14, $vf14, $vf5
-    qmfc2   $t0, $vf11
-    qmfc2   $t1, $vf12
-    pcpyld  $t2, $t0, $t1
-    pcpyud  $t0, $t1, $t0
-    pexew   $t0, $t0
-    qfsrv   $t0, $t0, $t0
-    qmtc2   $t2, $vf11
-    qmtc2   $t0, $vf12
+    qmfc2   $8, $vf11
+    qmfc2   $9, $vf12
+    pcpyld  $10, $8, $9
+    pcpyud  $8, $9, $8
+    pexew   $8, $8
+    qfsrv   $8, $8, $8
+    qmtc2   $10, $vf11
+    qmtc2   $8, $vf12
     vsub.xyzw   $vf15, $vf11, $vf12
     vadd.xyzw   $vf16, $vf11, $vf12
     vmul.xyzw   $vf15, $vf15, $vf5
-    qmfc2   $t0, $vf4
-    qmfc2   $t1, $vf3
-    pcpyld  $t2, $t0, $t1
-    pcpyud  $t0, $t1, $t0
-    pexew   $t0, $t0
-    qfsrv   $t0, $t0, $t0
-    qmtc2   $t2, $vf4
-    qmtc2   $t0, $vf3
+    qmfc2   $8, $vf4
+    qmfc2   $9, $vf3
+    pcpyld  $10, $8, $9
+    pcpyud  $8, $9, $8
+    pexew   $8, $8
+    qfsrv   $8, $8, $8
+    qmtc2   $10, $vf4
+    qmtc2   $8, $vf3
     vsub.xyzw   $vf18, $vf4, $vf3
     vadd.xyzw   $vf17, $vf4, $vf3
     vmul.xyzw   $vf18, $vf18, $vf5
-    qmfc2   $t0, $vf2
-    qmfc2   $t1, $vf1
-    pcpyld  $t2, $t0, $t1
-    pcpyud  $t0, $t1, $t0
-    pexew   $t0, $t0
-    qfsrv   $t0, $t0, $t0
-    qmtc2   $t2, $vf2
-    qmtc2   $t0, $vf1
+    qmfc2   $8, $vf2
+    qmfc2   $9, $vf1
+    pcpyld  $10, $8, $9
+    pcpyud  $8, $9, $8
+    pexew   $8, $8
+    qfsrv   $8, $8, $8
+    qmtc2   $10, $vf2
+    qmtc2   $8, $vf1
     vsub.xyzw   $vf19, $vf2, $vf1
     vadd.xyzw   $vf20, $vf2, $vf1
     vmul.xyzw   $vf19, $vf19, $vf5
-    qmfc2   $t0, $vf13
-    qmfc2   $t1, $vf14
+    qmfc2   $8, $vf13
+    qmfc2   $9, $vf14
     lw      $at, 120($at)
-    pextlw  $t2, $t0, $t1
-    pextuw  $t0, $t0, $t1
+    pextlw  $10, $8, $9
+    pextuw  $8, $8, $9
     pextlw  $at, $at, $at
-    pcpyld  $t1, $t0, $t2
-    pcpyud  $t0, $t2, $t0
+    pcpyld  $9, $8, $10
+    pcpyud  $8, $10, $8
     pcpyld  $at, $at, $at
-    qmtc2   $t0, $vf13
-    qmtc2   $t1, $vf14
+    qmtc2   $8, $vf13
+    qmtc2   $9, $vf14
     qmtc2   $at, $vf5
     vsub.xyzw   $vf10, $vf14, $vf13
     vadd.xyzw   $vf9, $vf14, $vf13
     vmul.xyzw   $vf10, $vf10, $vf5
-    qmfc2   $t0, $vf16
-    qmfc2   $t1, $vf15
-    pextlw  $t2, $t0, $t1
-    pextuw  $t0, $t0, $t1
-    pcpyld  $t1, $t0, $t2
-    pcpyud  $t0, $t2, $t0
-    qmtc2   $t0, $vf16
-    qmtc2   $t1, $vf15
+    qmfc2   $8, $vf16
+    qmfc2   $9, $vf15
+    pextlw  $10, $8, $9
+    pextuw  $8, $8, $9
+    pcpyld  $9, $8, $10
+    pcpyud  $8, $10, $8
+    qmtc2   $8, $vf16
+    qmtc2   $9, $vf15
     vsub.xyzw   $vf12, $vf15, $vf16
     vadd.xyzw   $vf11, $vf15, $vf16
     vmul.xyzw   $vf12, $vf12, $vf5
-    qmfc2   $t0, $vf17
-    qmfc2   $t1, $vf18
-    pextlw  $t2, $t0, $t1
-    pextuw  $t0, $t0, $t1
-    pcpyld  $t1, $t0, $t2
-    pcpyud  $t0, $t2, $t0
-    qmtc2   $t0, $vf17
-    qmtc2   $t1, $vf18
+    qmfc2   $8, $vf17
+    qmfc2   $9, $vf18
+    pextlw  $10, $8, $9
+    pextuw  $8, $8, $9
+    pcpyld  $9, $8, $10
+    pcpyud  $8, $10, $8
+    qmtc2   $8, $vf17
+    qmtc2   $9, $vf18
     vsub.xyzw   $vf3, $vf18, $vf17
     vadd.xyzw   $vf4, $vf18, $vf17
     vmul.xyzw   $vf3, $vf3, $vf5
-    qmfc2   $t0, $vf20
-    qmfc2   $t1, $vf19
-    pextlw  $t2, $t0, $t1
-    pextuw  $t0, $t0, $t1
-    pcpyld  $t1, $t0, $t2
-    pcpyud  $t0, $t2, $t0
-    qmtc2   $t0, $vf20
-    qmtc2   $t1, $vf19
+    qmfc2   $8, $vf20
+    qmfc2   $9, $vf19
+    pextlw  $10, $8, $9
+    pextuw  $8, $8, $9
+    pcpyld  $9, $8, $10
+    pcpyud  $8, $10, $8
+    qmtc2   $8, $vf20
+    qmtc2   $9, $vf19
     .word   0x4A002B38
     la      $v1, s_DecWin
-    subu    $v1, $v1, $t6
-    lui     $t7, 0x46FF
+    subu    $v1, $v1, $14
+    lui     $15, 0x46FF
     lui     $at, 0xC700
     addiu   $v1, $v1, 64
-    ori     $t7, $t7, 0xFE00
+    ori     $15, $15, 0xFE00
     mtc1    $at, $f19
-    mtc1    $t7, $f18
+    mtc1    $15, $f18
     mtc1    $zero, $f0
-    addiu   $t7, $zero, 16
+    addiu   $15, $zero, 16
     sll     $a3, $a3, 1
-    qmfc2.i $t0, $vf5
-    qmfc2   $t1, $vf9
-    qmfc2   $t2, $vf7
-    qmfc2   $t3, $vf8
+    qmfc2.i $8, $vf5
+    qmfc2   $9, $vf9
+    qmfc2   $10, $vf7
+    qmfc2   $11, $vf8
     qmfc2   $at, $vf13
-    sw      $t0,    0($a0)
-    sw      $t1,  256($a0)
-    sw      $t2,  512($a0)
-    sw      $t3,  768($a0)
+    sw      $8,    0($a0)
+    sw      $9,  256($a0)
+    sw      $10,  512($a0)
+    sw      $11,  768($a0)
     sw      $at, 1024($a0)
-    qmfc2   $t0, $vf14
-    qmfc2   $t1, $vf15
-    qmfc2   $t2, $vf16
-    qmfc2   $t3, $vf10
-    sw      $t0,   0($a1)
-    sw      $t1, 256($a1)
-    sw      $t2, 512($a1)
-    sw      $t3, 768($a1)
+    qmfc2   $8, $vf14
+    qmfc2   $9, $vf15
+    qmfc2   $10, $vf16
+    qmfc2   $11, $vf10
+    sw      $8,   0($a1)
+    sw      $9, 256($a1)
+    sw      $10, 512($a1)
+    sw      $11, 768($a1)
     vaddw.x     $vf5, $vf2, $vf3
     vaddz.x     $vf6, $vf4, $vf2
     vaddz.y     $vf7, $vf2, $vf4
@@ -804,50 +804,50 @@ MP123_Synth:
     vaddy.y     $vf14, $vf1, $vf3
     vaddz.z     $vf15, $vf1, $vf3
     vaddx.x     $vf16, $vf3, $vf1
-    qmfc2   $t0, $vf5
-    qmfc2   $t1, $vf6
-    qmfc2   $t2, $vf7
-    qmfc2   $t3, $vf8
-    dsrl32  $t2, $t2, 0
-    dsrl32  $t3, $t3, 0
-    sw      $t0,  64($a0)
-    sw      $t1, 320($a0)
-    sw      $t2, 576($a0)
-    sw      $t3, 832($a0)
-    qmfc2   $t0, $vf13
-    qmfc2   $t1, $vf14
-    qmfc2   $t2, $vf15
-    qmfc2   $t3, $vf16
-    pcpyud  $t0, $t0, $t0
-    dsrl32  $t1, $t1, 0
-    dsrl32  $t0, $t0, 0
-    pcpyud  $t2, $t2, $t2
-    sw      $t0,  64($a1)
-    sw      $t1, 320($a1)
-    sw      $t2, 576($a1)
-    sw      $t3, 832($a1)
+    qmfc2   $8, $vf5
+    qmfc2   $9, $vf6
+    qmfc2   $10, $vf7
+    qmfc2   $11, $vf8
+    dsrl32  $10, $10, 0
+    dsrl32  $11, $11, 0
+    sw      $8,  64($a0)
+    sw      $9, 320($a0)
+    sw      $10, 576($a0)
+    sw      $11, 832($a0)
+    qmfc2   $8, $vf13
+    qmfc2   $9, $vf14
+    qmfc2   $10, $vf15
+    qmfc2   $11, $vf16
+    pcpyud  $8, $8, $8
+    dsrl32  $9, $9, 0
+    dsrl32  $8, $8, 0
+    pcpyud  $10, $10, $10
+    sw      $8,  64($a1)
+    sw      $9, 320($a1)
+    sw      $10, 576($a1)
+    sw      $11, 832($a1)
     vaddz.x     $vf6, $vf0, $vf11
     vaddy.x     $vf7, $vf0, $vf11
     vaddw.x     $vf8, $vf0, $vf11
     vaddw.x     $vf13, $vf0, $vf12
     vaddy.x     $vf14, $vf0, $vf12
     vaddz.x     $vf15, $vf0, $vf12
-    qmfc2   $t0, $vf11
-    qmfc2   $t1, $vf6
-    qmfc2   $t2, $vf7
-    qmfc2   $t3, $vf8
-    sw      $t0, 128($a0)
-    sw      $t1, 384($a0)
-    sw      $t2, 640($a0)
-    sw      $t3, 896($a0)
-    qmfc2   $t0, $vf13
-    qmfc2   $t1, $vf14
-    qmfc2   $t2, $vf15
-    qmfc2   $t3, $vf12
-    sw      $t0, 128($a1)
-    sw      $t1, 384($a1)
-    sw      $t2, 640($a1)
-    sw      $t3, 896($a1)
+    qmfc2   $8, $vf11
+    qmfc2   $9, $vf6
+    qmfc2   $10, $vf7
+    qmfc2   $11, $vf8
+    sw      $8, 128($a0)
+    sw      $9, 384($a0)
+    sw      $10, 640($a0)
+    sw      $11, 896($a0)
+    qmfc2   $8, $vf13
+    qmfc2   $9, $vf14
+    qmfc2   $10, $vf15
+    qmfc2   $11, $vf12
+    sw      $8, 128($a1)
+    sw      $9, 384($a1)
+    sw      $10, 640($a1)
+    sw      $11, 896($a1)
     vaddx.x     $vf5, $vf4, $vf2
     vaddz.z     $vf6, $vf4, $vf2
     vaddy.y     $vf7, $vf4, $vf2
@@ -855,28 +855,28 @@ MP123_Synth:
     vaddw.y     $vf13, $vf3, $vf1
     vaddz.y     $vf14, $vf1, $vf3
     vaddz.x     $vf15, $vf3, $vf1
-    qmfc2   $t0, $vf5
-    qmfc2   $t1, $vf6
-    qmfc2   $t2, $vf7
-    qmfc2   $t3, $vf8
-    pcpyud  $t1, $t1, $t1
-    dsrl32  $t2, $t2, 0
-    pcpyud  $t3, $t3, $t3
-    sw      $t0, 192($a0)
-    dsrl32  $t3, $t3, 0
-    sw      $t1, 448($a0)
-    sw      $t2, 704($a0)
-    sw      $t3, 960($a0)
-    qmfc2   $t0, $vf13
-    qmfc2   $t1, $vf14
-    qmfc2   $t2, $vf15
-    qmfc2   $t3, $vf1
-    dsrl32  $t0, $t0, 0
-    dsrl32  $t1, $t1, 0
-    sw      $t0, 192($a1)
-    sw      $t1, 448($a1)
-    sw      $t2, 704($a1)
-    sw      $t3, 960($a1)
+    qmfc2   $8, $vf5
+    qmfc2   $9, $vf6
+    qmfc2   $10, $vf7
+    qmfc2   $11, $vf8
+    pcpyud  $9, $9, $9
+    dsrl32  $10, $10, 0
+    pcpyud  $11, $11, $11
+    sw      $8, 192($a0)
+    dsrl32  $11, $11, 0
+    sw      $9, 448($a0)
+    sw      $10, 704($a0)
+    sw      $11, 960($a0)
+    qmfc2   $8, $vf13
+    qmfc2   $9, $vf14
+    qmfc2   $10, $vf15
+    qmfc2   $11, $vf1
+    dsrl32  $8, $8, 0
+    dsrl32  $9, $9, 0
+    sw      $8, 192($a1)
+    sw      $9, 448($a1)
+    sw      $10, 704($a1)
+    sw      $11, 960($a1)
 1:
     lwc1    $f1,  0($v1)
     lwc1    $f2,  0($t9)
@@ -934,11 +934,11 @@ MP123_Synth:
     max.s   $f1, $f1, $f19
     pref    0, 0($v1)
     pref    0, 0($t9)
-    addiu   $t7, $t7, -1
+    addiu   $15, $15, -1
     cvt.w.s $f1, $f1
-    mfc1    $t4, $f1
-    sh      $t4, 0($t8)
-    bgtz    $t7, 1b
+    mfc1    $12, $f1
+    sh      $12, 0($t8)
+    bgtz    $15, 1b
     addu    $t8, $t8, $a3
     lwc1    $f1,  0($v1)
     lwc1    $f2,  0($t9)
@@ -965,17 +965,17 @@ MP123_Synth:
     lwc1    $f8, 56($t9)
     madda.s $f5, $f6
     madda.s $f7, $f8
-    sll     $t6, $t6, 1
+    sll     $14, $14, 1
     madd.s  $f1, $f0, $f0
     min.s   $f1, $f1, $f18
     addiu   $t9, $t9, -64
-    addiu   $t7, $zero, 15
+    addiu   $15, $zero, 15
     max.s   $f1, $f1, $f19
     addiu   $v1, $v1, -128
     cvt.w.s $f1, $f1
-    addu    $v1, $v1, $t6
-    mfc1    $t4, $f1
-    sh      $t4, 0($t8)
+    addu    $v1, $v1, $14
+    mfc1    $12, $f1
+    sh      $12, 0($t8)
     addu    $t8, $t8, $a3
 1:
     lwc1    $f1,  -4($v1)
@@ -1032,11 +1032,11 @@ MP123_Synth:
     min.s   $f1, $f1, $f18
     addiu   $t9, $t9, -64
     max.s   $f1, $f1, $f19
-    addiu   $t7, $t7, -1
+    addiu   $15, $15, -1
     cvt.w.s $f1, $f1
-    mfc1    $t4, $f1
-    sh      $t4, 0($t8)
-    bgtz    $t7, 1b
+    mfc1    $12, $f1
+    sh      $12, 0($t8)
+    bgtz    $15, 1b
     addu    $t8, $t8, $a3
     pcpyud  $ra, $ra, $ra
     addiu   $v0, $zero, 16

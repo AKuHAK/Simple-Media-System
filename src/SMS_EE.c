@@ -36,7 +36,7 @@
 #include <fileio.h>
 
 unsigned char* g_pSPRTop;
-void*          g_pSynthBuffer;
+void*          g_pSynthBuffer __attribute__(  ( section( ".sdata" ) )  );  /* SMS_MP123Core.S reads it relative to $gp */
 int            g_MCSlot;
 int            g_RandSeed = 1;
 
@@ -638,7 +638,7 @@ void SMS_EExec ( char* apPath ) {
   "xor      $a0, $a0, $a0\n\t"
   "jal      FlushCache\n\t"
   "addiu    $a0, $zero, 2\n\t"
-  "jal      SifExitRpc\n\t"
+  "jal      sceSifExitRpc\n\t"
   "nop\n\t"
   ".set reorder\n\t"
   ".set macro\n\t"

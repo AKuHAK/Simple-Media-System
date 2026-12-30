@@ -239,28 +239,28 @@ DSP_FFTInit:
     addiu   $a2, $a2, %lo( s_BitRev )
     addiu   $v1, $zero, 128
 1:
-    lh      $t0, 0($a2)
-    lh      $t1, 2($a2)
-    lh      $t2, 4($a2)
-    lh      $t3, 6($a2)
+    lh      $8, 0($a2)
+    lh      $9, 2($a2)
+    lh      $10, 4($a2)
+    lh      $11, 6($a2)
     addiu   $a2, $a2, 8
     addiu   $v1, $v1, -1
-    sll     $t0, $t0, 1
-    sll     $t1, $t1, 1
-    sll     $t2, $t2, 1
-    sll     $t3, $t3, 1
-    addu    $t0, $t0, $a0
-    addu    $t1, $t1, $a0
-    addu    $t2, $t2, $a0
-    addu    $t3, $t3, $a0
-    lh      $t0, 0($t0)
-    lh      $t1, 0($t1)
-    lh      $t2, 0($t2)
-    lh      $t3, 0($t3)
-    mtc1    $t0, $f0
-    mtc1    $t1, $f1
-    mtc1    $t2, $f2
-    mtc1    $t3, $f3
+    sll     $8, $8, 1
+    sll     $9, $9, 1
+    sll     $10, $10, 1
+    sll     $11, $11, 1
+    addu    $8, $8, $a0
+    addu    $9, $9, $a0
+    addu    $10, $10, $a0
+    addu    $11, $11, $a0
+    lh      $8, 0($8)
+    lh      $9, 0($9)
+    lh      $10, 0($10)
+    lh      $11, 0($11)
+    mtc1    $8, $f0
+    mtc1    $9, $f1
+    mtc1    $10, $f2
+    mtc1    $11, $f3
     cvt.s.w $f0, $f0
     cvt.s.w $f1, $f1
     cvt.s.w $f2, $f2
@@ -278,21 +278,21 @@ DSP_FFTInit:
     jr      $ra
 
 DSP_FFTRun:
-    lui     $t4, %hi( s_SinCos )
-    addiu   $t4, $t4, %lo( s_SinCos )
+    lui     $12, %hi( s_SinCos )
+    addiu   $12, $12, %lo( s_SinCos )
     addiu   $a3, $zero,   1
-    addiu   $t2, $zero, 256
-    addu    $t5, $zero, $zero
-    addiu   $t3, $t4, 1024
+    addiu   $10, $zero, 256
+    addu    $13, $zero, $zero
+    addiu   $11, $12, 1024
 1:
-    addu    $t1, $zero, $zero
+    addu    $9, $zero, $zero
     sll     $a2, $a3, 1
-    mult    $v0, $t1, $t2
+    mult    $v0, $9, $10
 2:
-    addu    $a1, $zero, $t1
+    addu    $a1, $zero, $9
     sll     $v0, $v0, 2
-    addu    $v1, $v0, $t3
-    addu    $v0, $v0, $t4
+    addu    $v1, $v0, $11
+    addu    $v0, $v0, $12
     lwc1    $f14, 0($v0)
     lwc1    $f12, 0($v1)
 3:
@@ -316,21 +316,21 @@ DSP_FFTRun:
     add.s   $f4, $f8, $f0
     addu    $a1, $a1, $a2
     sub.s   $f8, $f8, $f0
-    sltiu   $t0, $a1, 512
+    sltiu   $8, $a1, 512
     swc1    $f6, 4($v0)
     swc1    $f8, 0($v0)
     swc1    $f10, 4($v1)
-    bne     $t0, $zero, 3b
+    bne     $8, $zero, 3b
     swc1    $f4, 0($v1)
-    addiu   $t1, $t1, 1
-    sltu    $v0, $t1, $a3
+    addiu   $9, $9, 1
+    sltu    $v0, $9, $a3
     bne     $v0, $zero, 2b
-    mult    $v0, $t1, $t2
-    addiu   $t5, $t5, 1
+    mult    $v0, $9, $10
+    addiu   $13, $13, 1
     addu    $a3, $zero, $a2
-    sltiu   $v0, $t5, 9
+    sltiu   $v0, $13, 9
     bne     $v0, $zero, 1b
-    srl     $t2, $t2, 1
+    srl     $10, $10, 1
     jr      $ra
     nop
 
@@ -520,8 +520,8 @@ DSP_FFTGet:
     qmtc2       $v1, $vf10
     lui         $a2, 0x7000
     addiu       $a3, $zero, 2
-    lui         $t0, %hi( s_Scale )
-    addiu       $t0, $t0, %lo( s_Scale )
+    lui         $8, %hi( s_Scale )
+    addiu       $8, $8, %lo( s_Scale )
 3:
     addiu       $v0, $zero, 8
 2:
@@ -559,12 +559,12 @@ DSP_FFTGet:
     bgtzl       $a3, 3b
     addiu       $a1, $a1, 512
     lui         $a1, 0x7000
-    lqc2        $vf1,  0($t0)
-    lqc2        $vf2, 16($t0)
-    lqc2        $vf3, 32($t0)
-    lqc2        $vf4, 48($t0)
-    lqc2        $vf5, 64($t0)
-    lqc2        $vf6, 80($t0)
+    lqc2        $vf1,  0($8)
+    lqc2        $vf2, 16($8)
+    lqc2        $vf3, 32($8)
+    lqc2        $vf4, 48($8)
+    lqc2        $vf5, 64($8)
+    lqc2        $vf6, 80($8)
     lqc2        $vf7, 0x3800($a1)
     lqc2        $vf8, 0x3810($a1)
     lqc2        $vf9, 0x3820($a1)

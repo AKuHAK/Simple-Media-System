@@ -59,7 +59,7 @@ void SMS_GUIClockStart ( const GUIClockParam* apParam ) {
 
  if ( !s_HandlerID ) {
 
-  s_PrevTimer = g_Timer;
+  s_PrevTimer = g_SMSTimer;
   s_HandlerID = AddIntcHandler2 (  2, _vblnk_handler, 0, ( void* )s_ThreadID  );
 
   StartThread (  s_ThreadID, ( void* )apParam  );
@@ -122,8 +122,8 @@ void SMS_GUIClockRedraw ( void ) {
 
 static int _vblnk_handler ( int aCause, void* apArg, void* apAddr ) {
 
- if ( g_Timer - s_PrevTimer >= 500 ) {
-  s_PrevTimer = g_Timer;
+ if ( g_SMSTimer - s_PrevTimer >= 500 ) {
+  s_PrevTimer = g_SMSTimer;
   iWakeupThread (  ( int )apArg  );
  }  /* end if */
 
@@ -133,9 +133,9 @@ static int _vblnk_handler ( int aCause, void* apArg, void* apAddr ) {
 
 static void _clock_thread ( void* apParam ) {
 
- static const char s_lFmtAM[] __attribute__(   (  aligned( 1 ), section( ".rodata" )  )   ) = "%2ld:%02ld AM";
- static const char s_lFmtPM[] __attribute__(   (  aligned( 1 ), section( ".rodata" )  )   ) = "%2ld:%02ld PM";
- static const char s_lFmt24[] __attribute__(   (  aligned( 1 ), section( ".rodata" )  )   ) = "%2ld:%02ld";
+ static const char s_lFmtAM[] __attribute__(   (  aligned( 1 ), section( ".rodata" )  )   ) = "%2d:%02d AM";
+ static const char s_lFmtPM[] __attribute__(   (  aligned( 1 ), section( ".rodata" )  )   ) = "%2d:%02d PM";
+ static const char s_lFmt24[] __attribute__(   (  aligned( 1 ), section( ".rodata" )  )   ) = "%2d:%02d";
  static const char s_lFmUSA[] __attribute__(   (  aligned( 1 ), section( ".rodata" )  )   ) = "00:00 00";
  static const char s_lFmEUR[] __attribute__(   (  aligned( 1 ), section( ".rodata" )  )   ) = "00:00";
 
@@ -192,7 +192,7 @@ static void _clock_thread ( void* apParam ) {
  s_SendPkt[ 21 ] = GS_TEXFLUSH;
 
  lTime       = ( lRTC.m_Second + lRTC.m_Minute * 60 + lRTC.m_Hour * 3600 ) * 1000;
- lTimeBase   = g_Timer;
+ lTimeBase   = g_SMSTimer;
  lHalf       = 0;
  lMinutes    = -1;
  lTimeFormat = SMS_TimeFormat ();
@@ -254,8 +254,8 @@ static void _clock_thread ( void* apParam ) {
   SleepThread ();
 
   lHalf    ^= 1;
-  lTime    += g_Timer - lTimeBase;
-  lTimeBase = g_Timer;
+  lTime    += g_SMSTimer - lTimeBase;
+  lTimeBase = g_SMSTimer;
 
   if ( lTime > 86400000 ) lTime = lTime - 86400000;
 
@@ -274,7 +274,7 @@ static void _clock_thread ( void* apParam ) {
     } else lpFmt = s_lFmtAM;
    } else lpFmt = s_lFmt24;
 
-   sprintf ( lBuf, lpFmt, lHour, lMins );
+   sprintf ( lBuf, lpFmt, ( int )lHour, ( int )lMins );
 
   }  /* end if */
 

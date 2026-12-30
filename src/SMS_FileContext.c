@@ -9,6 +9,7 @@
 #
 */
 #include "SMS_FileContext.h"
+#include "SMS_IOP.h"
 #include "SMS_Sounds.h"
 #include "SMS_GUI.h"
 #if defined(SMS_DIAG) && !defined(_WIN32)
@@ -1283,7 +1284,7 @@ static void STIO_PfStop ( FileContext* apCtx );
 /* Milliseconds, quantized to the existing timer's 8 ms tick. Read once per
  * boundary, and report only on close so logging cannot slow a refill. */
 static unsigned int STIO_DiagNow ( void ) {
- return ( unsigned int )*( volatile u64* )&g_Timer;
+ return ( unsigned int )*( volatile u64* )&g_SMSTimer;
 }
 
 static void STIO_DiagRead ( STIOFilePrivate* apPriv, unsigned int aStart, int aBytes ) {
@@ -2020,7 +2021,7 @@ FileContext* STIO_InitFileContext ( const char* aFileName, void* apUnused ) {
 #else  /* PS2 */
 #ifdef BDM
  int lUdpfs = ( aFileName != NULL && strncmp ( aFileName, "udpfs", 5 ) == 0 );   /* the udpfs: network drive -- an iomanX device, read via fileXio like mass:/mmce: */
- int lXio = ( aFileName != NULL && ( strncmp ( aFileName, "mass", 4 ) == 0 || strncmp ( aFileName, "smb", 3 ) == 0 || strncmp ( aFileName, "mmce", 4 ) == 0 ) ) || lUdpfs;   /* mmce: read via fileXio + STIO_Fill 4KB chunks -- mmce_fs_read does the whole request in ONE SIO2 shot ( no driver chunking ), the same large-read stall that hit MX4SIO on this bus */
+ int lXio = ( aFileName != NULL && ( SMS_IsBDMPath ( aFileName ) || strncmp ( aFileName, "smb", 3 ) == 0 || strncmp ( aFileName, "mmce", 4 ) == 0 ) ) || lUdpfs;   /* mmce: read via fileXio + STIO_Fill 4KB chunks -- mmce_fs_read does the whole request in ONE SIO2 shot ( no driver chunking ), the same large-read stall that hit MX4SIO on this bus */
  int lRdChunk = lUdpfs ? UDPFS_RD_CHUNK : MX4SIO_RD_CHUNK;   /* per-device: udpfs must NOT inherit MX4SIO's 4 KiB SIO2 workaround ( see note at top ) */
  int lFillLimit = lXio && !lUdpfs ? 8 * MX4SIO_RD_CHUNK : 0;
  int lUSB = 0;
@@ -2032,7 +2033,7 @@ FileContext* STIO_InitFileContext ( const char* aFileName, void* apUnused ) {
  if ( lFD >= 0 ) {
 
 #ifdef BDM
-  if ( lXio && !lUdpfs && strncmp ( aFileName, "mass", 4 ) == 0 &&
+  if ( lXio && !lUdpfs && SMS_IsBDMPath ( aFileName ) &&
        fileXioIoctl2 ( lFD, BDM_IOCTL_GET_DRIVERNAME, NULL, 0, NULL, 0 ) == BDM_DRIVER_USB ) {
    lRdChunk = USB_RD_CHUNK;
    lFillLimit = USB_RD_CHUNK;

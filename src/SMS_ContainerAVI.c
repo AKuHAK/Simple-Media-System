@@ -763,6 +763,8 @@ static int _ReadPacket ( SMS_Container* apCont, int* apIdx ) {
 
   lSize = File_GetByte ( lpBuf );
 
+  do {  /* the code changes its inputs */
+  __typeof__(  ( lSize ) + 0  ) lAsm0 = lSize;
   __asm__(
    ".set noat\n\t"
    "ld      $at, %0\n\t"
@@ -772,8 +774,11 @@ static int _ReadPacket ( SMS_Container* apCont, int* apIdx ) {
    "sd      $at, %0\n\t"
    "dsra32  %1, $at, 0\n\t"
    ".set at\n\t"
-   : "=m"( lData ), "=r"( lSize ) : "r"( lSize ): "at"
+   : "+m"( lData ), "=&r"( lSize ), "+r"( lAsm0 )
+  : 
+  : "at", "memory"
   );
+ } while ( 0 );
 
   lCount = (  ( int )lData[ 2 ] - '0' ) * 10 + (  ( int )lData[ 3 ] - '0'  );
   lCond  = lSize >= 0 && i + lSize <= ( uint32_t )lpAVICont -> m_MoviEnd;

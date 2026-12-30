@@ -44,11 +44,11 @@ IPU_FDEC:
 
 IPU_IDEC:
     lui     $v1, 0x1000
-    sll     $t1, $t1, 27
-    sll     $t0, $t0, 26
-    or      $a0, $a0, $t1
+    sll     $9, $9, 27
+    sll     $8, $8, 26
+    or      $a0, $a0, $9
     sll     $a3, $a3, 25
-    or      $a0, $a0, $t0
+    or      $a0, $a0, $8
     sll     $a2, $a2, 24
     or      $a0, $a0, $a3
     sll     $a1, $a1, 16

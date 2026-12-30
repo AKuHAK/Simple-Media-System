@@ -85,6 +85,9 @@ int IPU_InitLoadImage ( IPULoadImage* apLoadImg, int aWidth, int aHeight ) {
 
 void _darken_image ( unsigned char* apBuf, unsigned int aQWC ) {
 
+ register unsigned char* lpBuf __asm__( "$4" ) = apBuf;
+ register unsigned int   lQWC  __asm__( "$5" ) = aQWC;
+
  __asm__ __volatile__ (
   ".set noreorder\n\t"
   "lui      " ASM_REG_T0 ", 0x00FF\n\t"
@@ -114,6 +117,8 @@ void _darken_image ( unsigned char* apBuf, unsigned int aQWC ) {
   "bgtz     $a1, 1b\n\t"
   "addiu    $a0, $a0, 32\n\t"
   ".set reorder\n\t"
+  :: "r"( lpBuf ), "r"( lQWC )
+  : "at", "v1", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "memory"
  );
 
 }  /* end _darken_image */
@@ -298,7 +303,7 @@ void IPU_UnpackImage ( void* apDst, void* apSrc, int aSize, int aWidth, int aHei
       "addiu   %0, %0, 64\n\t"
       ".set reorder\n\t"
       ".set at\n\t"
-      : "=r"( lpDst )
+      : "=&r"( lpDst )
       : "0"( lpDst ), "r"( lMBW ), "r"( afDarken )
       : "at", "v0", "v1", "a0", "a1", ASM_REG_T0, ASM_REG_T1, ASM_REG_T2, ASM_REG_T3, ASM_REG_T4, ASM_REG_T5, ASM_REG_T6
      );

@@ -11663,7 +11663,11 @@ static int _dts_spdif ( SMS_RingBuffer* apRB, int anChannels, int aLen ) {
  lpOutBuf[ 6 ] = ( lBurstLen      ) & 0xFF;   
  lpOutBuf[ 7 ] = ( lBurstLen >> 8 ) & 0xFF;
 
- __asm__ __volatile__(
+ do {  /* the code changes its inputs */
+  __typeof__(  ( lpOutBuf + 8 ) + 0  ) lAsm0 = lpOutBuf + 8;
+  __typeof__(  ( s_DTSCtx.m_InBuf ) + 0  ) lAsm1 = s_DTSCtx.m_InBuf;
+  __typeof__(  ( aLen + 31 ) + 0  ) lAsm2 = aLen + 31;
+  __asm__ __volatile__(
   ".set noreorder\n\t"
   "srl      " ASM_REG_T6 ", %2, 5\n\t"
   "1:\n\t"
@@ -11686,9 +11690,11 @@ static int _dts_spdif ( SMS_RingBuffer* apRB, int anChannels, int aLen ) {
   "bgtz     " ASM_REG_T6 ", 1b\n\t"
   "addiu    %0, %0, 32\n\t"
   ".set reorder\n\t"
-  :: "r"( lpOutBuf + 8 ), "r"( s_DTSCtx.m_InBuf ), "r"( aLen + 31 )
-   : "v1", ASM_REG_T6, ASM_REG_T7, ASM_REG_T8, ASM_REG_T9, "at"
- );
+  : "+r"( lAsm0 ), "+r"( lAsm1 ), "+r"( lAsm2 )
+  : 
+  : "v1", ASM_REG_T6, ASM_REG_T7, ASM_REG_T8, ASM_REG_T9, "at", "memory"
+  );
+ } while ( 0 );
 
  memset ( lpOutBuf + 8 + aLen, 0, retVal - 8 - aLen );
 

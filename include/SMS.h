@@ -124,10 +124,11 @@ typedef SMS_ALIGN( unsigned char SMS_GUID[ 16 ], 16 );
 static inline uint32_t SMS_bswap32 ( uint32_t aVal ) {
  uint32_t retVal;
  __asm__(
-  "pextlb   %1, $zero, %1\n\t"
-  "prevh    %1, %1\n\t"
-  "ppacb    %0, $zero, %1\n\t"
-  : "=r"( retVal ) : "r"( aVal )
+  "pextlb   %0, $zero, %1\n\t"
+  "prevh    %0, %0\n\t"
+  "ppacb    %0, $zero, %0\n\t"
+  "sll      %0, %0, 0\n\t"  /* the compiler expects a sign-extended word */
+  : "=&r"( retVal ) : "r"( aVal )
  );
  return retVal;
 }  /* end SMS_bswap32 */
@@ -135,11 +136,11 @@ static inline uint32_t SMS_bswap32 ( uint32_t aVal ) {
 static SMS_INLINE int SMS_log2 ( unsigned int aVal ) {
  int retVal;
  __asm__(
-  "srl      $t0, %1, 1\n\t"		
-  "addiu    $t1, $zero, 31\n\t"
-  "plzcw    $t0, $t0\n\t"
-  "subu     %0, $t1, $t0\n\t"
-  : "=r"( retVal ) : "r"( aVal ) : "t0", "t1"
+  "srl      $8, %1, 1\n\t"		
+  "addiu    $9, $zero, 31\n\t"
+  "plzcw    $8, $8\n\t"
+  "subu     %0, $9, $8\n\t"
+  : "=&r"( retVal ) : "r"( aVal ) : "$8", "$9"
  );
  return retVal;
 }  /* end SMS_log2 */
@@ -148,7 +149,7 @@ static SMS_INLINE float SMS_sqrtf ( float aVal ) {
  float retVal;
  __asm__(
   "sqrt.s %0, %1\n\t"
-  : "=f"( retVal ) : "f"( aVal )
+  : "=&f"( retVal ) : "f"( aVal )
  );
  return retVal;
 }  /* end SMS_sqrtf */
@@ -166,7 +167,7 @@ static inline int SMS_abs ( int aVal ) {
  __asm__(
   "pextlw  %0, $zero, %1\n\t" 
   "pabsw   %0, %0\n"
-  : "=r"( retVal ) : "r"( aVal )
+  : "=&r"( retVal ) : "r"( aVal )
  );
  return retVal;
 }  /* end SMS_abs */
@@ -256,7 +257,7 @@ static SMS_INLINE int SMS_clip ( int aVal, int aMin, int aMax ) {
   "pmaxw    %0, %1, %2\n\t"
   "pminw    %0, %0, %3\n\t"
   "sra      %0, %0, 0\n\t"
-  : "=r"( retVal ) : "r"( aVal ), "r"( aMin ), "r"( aMax )
+  : "=&r"( retVal ) : "r"( aVal ), "r"( aMin ), "r"( aMax )
  );
  return retVal;
 }  /* end SMS_clip */

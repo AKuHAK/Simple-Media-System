@@ -36,7 +36,7 @@
 /* Reuse exactly the SMB profile selected by the login path. */
 extern SMBLoginInfo* _lookup_login_info ( void );
 
-char g_pUSB   [] __attribute__(   (  aligned( 4 ), section( ".data" )  )   ) = "mass0";  /* [4]=digit placeholder: keeps the NUL at [5] the array's own, not a neighbour's */
+char g_pUSB   [ 12 ] __attribute__(   (  aligned( 4 ), section( ".data" )  )   ) = "usb0";  /* the name of the selected block drive, see g_BDMDev */
 char g_pCDROM [] __attribute__(   (  aligned( 4 ), section( ".data" )  )   ) = "cdfs";
 char g_pHDD0  [] __attribute__(   (  aligned( 4 ), section( ".data" )  )   ) = "hdd0";
 char g_pCDDA  [] __attribute__(   (  aligned( 4 ), section( ".data" )  )   ) = "cdda";
@@ -273,7 +273,7 @@ void SMS_FileDirInit ( char* apPath ) {
  SMS_ListNode* lpNode;
 
 #ifdef BDM
- if (  g_CMedia == 0  ) g_pUSB[ 4 ] = g_CUnit + '0';   /* massN: for EVERY BDM mass unit (USB/MX4SIO/ATA/iLink), not just UMS */
+ if ( g_CMedia == 0 && g_BDMDev[ g_CUnit & 3 ][ 0 ] ) strcpy ( g_pUSB, g_BDMDev[ g_CUnit & 3 ] );   /* every BDM drive ( USB/MX4SIO/ATA/iLink ) */
  if (  g_CMedia == 7  ) g_pMMCE[ 4 ] = g_CUnit + '0';   /* mmceN: */
 #else
  if (  g_CMedia == 0 && ( g_IOPFlags & SMS_IOPF_UMS )  ) g_pUSB[ 3 ] = g_CUnit + '0';

@@ -1472,7 +1472,11 @@ void GUI_DrawIcon ( unsigned int anIndex, int aX, int anY, GUIcon aType, u64*   
  u64           lXYZ0;
  u64           lXYZ1;
 
- __asm__ __volatile__(
+ do {  /* the code changes its inputs */
+  __typeof__(  ( aX ) + 0  ) lAsm0 = aX;
+  __typeof__(  ( anY ) + 0  ) lAsm1 = anY;
+  __typeof__(  ( lSize ) + 0  ) lAsm2 = lSize;
+  __asm__ __volatile__(
   ".set noreorder\n\t"
   ".set noat\n\t"
   "pcpyld   $ra, $ra, $ra\n\t"
@@ -1496,8 +1500,11 @@ void GUI_DrawIcon ( unsigned int anIndex, int aX, int anY, GUIcon aType, u64*   
   "pcpyud   $ra, $ra, $ra\n\t"
   ".set at\n\t"
   ".set reorder\n\t"
-  : "=r"( lXYZ0 ), "=r"( lXYZ1 ) : "r"( aX ), "r"( anY ), "r"( lSize ) : "a0", "a1", "a2", "v0", "v1"
- );
+  : "=&r"( lXYZ0 ), "=&r"( lXYZ1 ), "+r"( lAsm0 ), "+r"( lAsm1 ), "+r"( lAsm2 )
+  : 
+  : "a0", "a1", "a2", "v0", "v1", "memory"
+  );
+ } while ( 0 );
 
  apDMA[  0 ] = DMA_TAG( 6, 0, DMATAG_ID_CNT, 0, 0, 0 );
  apDMA[  1 ] = VIF_DIRECT( 6 );

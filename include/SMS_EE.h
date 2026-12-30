@@ -30,7 +30,7 @@ static unsigned int inline SMS_EECp0Wired ( void ) {
  unsigned int retVal;
  __asm__ __volatile__(
   "mfc0 %0, $6\n\t"
-  : "=r"( retVal )
+  : "=&r"( retVal )
  );
  return retVal;
 }  /* end SMS_EECp0Wired */

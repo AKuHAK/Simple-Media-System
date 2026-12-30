@@ -2019,7 +2019,7 @@ static int _msmpeg4_decode_mb ( SMS_DCTELEM aBlock[ 6 ][ 64 ] ) {
      "pnor  " ASM_REG_T0 ", $zero, $zero\n\t"
      "sd    " ASM_REG_T0 ", %0\n\t"
      "sw    " ASM_REG_T0 ", 8+%0\n\t"
-     :: "g"( g_MPEGCtx.m_BlockLastIdx ) : "t0"
+     :: "g"( g_MPEGCtx.m_BlockLastIdx ) : "$8"
     );
 
     g_MPEGCtx.m_MVDir    = SMS_MV_DIR_FORWARD;

@@ -59,6 +59,8 @@ static SMS_INLINE void _mpeg_alloc_picture ( SMS_Frame* apPic ) {
 }  /* end _mpeg_alloc_picture */
 
 void SMS_MPEG_SetQScale ( int aQScale ) {
+ register int lQScale __asm__( "$4" ) = aQScale;
+
  __asm__ __volatile__(
   ".set noreorder\n\t"
   ".set nomacro\n\t"
@@ -88,7 +90,8 @@ void SMS_MPEG_SetQScale ( int aQScale ) {
      "m"( g_MPEGCtx.m_pY_DCScaleTbl    ),
      "m"( g_MPEGCtx.m_C_DCScale        ),
      "m"( g_MPEGCtx.m_pC_DCScaleTbl    ),
-     "m"( g_MPEGCtx.m_MPEGQuant        )
+     "m"( g_MPEGCtx.m_MPEGQuant        ), "r"( lQScale )
+  : "v0", "v1", "a1", "memory"
  );
 }  /* end SMS_MPEG_SetQScale */
 
@@ -105,7 +108,14 @@ void SMS_MPEG_CleanIntraTblEntries ( void ) {
  g_MPEGCtx.m_pDCVal[ 1 ][ lXY1             ] = 1024;
  g_MPEGCtx.m_pDCVal[ 2 ][ lXY1             ] = 1024;
 
- __asm__(
+ do {  /* the code changes its inputs */
+  __typeof__(  ( g_MPEGCtx.m_pACVal[ 0 ][ lXY0 ] ) + 0  ) lAsm0 = g_MPEGCtx.m_pACVal[ 0 ][ lXY0 ];
+  __typeof__(  ( g_MPEGCtx.m_pACVal[ 0 ][ lXY0 + lWrap ] ) + 0  ) lAsm1 = g_MPEGCtx.m_pACVal[ 0 ][ lXY0 + lWrap ];
+  __typeof__(  ( g_MPEGCtx.m_pACVal[ 1 ][ lXY1 ] ) + 0  ) lAsm2 = g_MPEGCtx.m_pACVal[ 1 ][ lXY1 ];
+  __typeof__(  ( g_MPEGCtx.m_pACVal[ 2 ][ lXY1 ] ) + 0  ) lAsm3 = g_MPEGCtx.m_pACVal[ 2 ][ lXY1 ];
+  __typeof__(  ( g_MPEGCtx.m_pMBIntraTbl ) + 0  ) lAsm4 = g_MPEGCtx.m_pMBIntraTbl;
+  __typeof__(  ( lXY1 ) + 0  ) lAsm5 = lXY1;
+  __asm__(
   "sq   $zero,  0(%0)\n\t"
   "sq   $zero, 16(%0)\n\t"
   "sq   $zero, 32(%0)\n\t"
@@ -120,10 +130,11 @@ void SMS_MPEG_CleanIntraTblEntries ( void ) {
   "sq   $zero,  0(%3)\n\t"
   "sq   $zero, 16(%3)\n\t"
   "sb   $zero,  0(%4)\n\t"
-  :: "r"( g_MPEGCtx.m_pACVal[ 0 ][ lXY0 ] ), "r"( g_MPEGCtx.m_pACVal[ 0 ][ lXY0 + lWrap ] ),
-     "r"( g_MPEGCtx.m_pACVal[ 1 ][ lXY1 ] ), "r"( g_MPEGCtx.m_pACVal[ 2 ][ lXY1 ] ),
-     "r"( g_MPEGCtx.m_pMBIntraTbl ), "r"( lXY1 )
- );
+  : "+r"( lAsm0 ), "+r"( lAsm1 ), "+r"( lAsm2 ), "+r"( lAsm3 ), "+r"( lAsm4 ), "+r"( lAsm5 )
+  :
+  : "memory"
+  );
+ } while ( 0 );
 
 }  /* end SMS_MPEG_CleanIntraTblEntries */
 
@@ -825,7 +836,10 @@ void SMS_H263_DCTUnquantizeIntra ( SMS_DCTELEM* apBlock ) {
  int lLevel4 = apBlock[ 256 ] * g_MPEGCtx.m_C_DCScale;
  int lLevel5 = apBlock[ 320 ] * g_MPEGCtx.m_C_DCScale;
 
- __asm__ __volatile__ (
+ do {  /* the code changes its inputs */
+  __typeof__(  ( lQMul ) + 0  ) lAsm0 = lQMul;
+  __typeof__(  ( lQAdd ) + 0  ) lAsm1 = lQAdd;
+  __asm__ __volatile__ (
   ".set noreorder\n\t"
   ".set nomacro\n\t"
   ".set noat\n\t"
@@ -852,9 +866,11 @@ void SMS_H263_DCTUnquantizeIntra ( SMS_DCTELEM* apBlock ) {
   ".set at\n\t"
   ".set macro\n\t"
   ".set reorder\n\t"
-  :: "r"( lQMul ), "r"( lQAdd ), "r"( apBlock )
-   : ASM_REG_T0, ASM_REG_T1, ASM_REG_T2, "memory"
- );
+  : "+r"( lAsm0 ), "+r"( lAsm1 ), "+r"( apBlock )
+  : 
+  : ASM_REG_T0, ASM_REG_T1, ASM_REG_T2, "memory"
+  );
+ } while ( 0 );
 
  apBlock[ -256 ] = lLevel0;
  apBlock[ -192 ] = lLevel1;
@@ -864,7 +880,10 @@ void SMS_H263_DCTUnquantizeIntra ( SMS_DCTELEM* apBlock ) {
  lQMul = g_MPEGCtx.m_ChromaQScale << 1;
  lQAdd = ( g_MPEGCtx.m_ChromaQScale - 1 ) | 1;
 
- __asm__ __volatile__ (
+ do {  /* the code changes its inputs */
+  __typeof__(  ( lQMul ) + 0  ) lAsm0 = lQMul;
+  __typeof__(  ( lQAdd ) + 0  ) lAsm1 = lQAdd;
+  __asm__ __volatile__ (
 
   ".set noreorder\n\t"
   ".set nomacro\n\t"
@@ -892,9 +911,11 @@ void SMS_H263_DCTUnquantizeIntra ( SMS_DCTELEM* apBlock ) {
   ".set at\n\t"
   ".set macro\n\t"
   ".set reorder\n\t"
-  :: "r"( lQMul ), "r"( lQAdd ), "r"( apBlock )
-   : ASM_REG_T0, ASM_REG_T1, ASM_REG_T2, "memory"
- );
+  : "+r"( lAsm0 ), "+r"( lAsm1 ), "+r"( apBlock )
+  : 
+  : ASM_REG_T0, ASM_REG_T1, ASM_REG_T2, "memory"
+  );
+ } while ( 0 );
 
  apBlock[ -128 ] = lLevel4;
  apBlock[  -64 ] = lLevel5;
@@ -907,7 +928,11 @@ void SMS_H263_DCTUnquantizeInter ( SMS_DCTELEM* apBlock ) {
  const int lQMul    = aQScale << 1;
  const int lnCoeffs = g_MPEGCtx.m_InterScanTbl.m_RasterEnd[  g_MPEGCtx.m_BlockLastIdx[ aN ]  ];
 
- __asm__ __volatile__ (
+ do {  /* the code changes its inputs */
+  __typeof__(  ( lQMul ) + 0  ) lAsm0 = lQMul;
+  __typeof__(  ( lQAdd ) + 0  ) lAsm1 = lQAdd;
+  __typeof__(  ( lnCoeffs ) + 0  ) lAsm2 = lnCoeffs;
+  __asm__ __volatile__ (
 
   "pcpyld   %0, %0, %0\n\t"	
   "pcpyld   %1, %1, %1\n\t"
@@ -928,9 +953,11 @@ void SMS_H263_DCTUnquantizeInter ( SMS_DCTELEM* apBlock ) {
   "pand     " ASM_REG_T0 ", " ASM_REG_T0 ", " ASM_REG_T1 "\n\t"
   "sq       " ASM_REG_T0 ", -16(%3)\n\t"
   "bgez     %2, 1b\n\t"
-  :: "r"( lQMul ), "r"( lQAdd ), "r"( lnCoeffs ), "r"( apBlock )
-   : ASM_REG_T0, ASM_REG_T1, ASM_REG_T2, "memory"
- );
+  : "+r"( lAsm0 ), "+r"( lAsm1 ), "+r"( lAsm2 ), "+r"( apBlock )
+  : 
+  : ASM_REG_T0, ASM_REG_T1, ASM_REG_T2, "memory"
+  );
+ } while ( 0 );
 #endif
 }  /* end SMS_H263_DCTUnquantizeInter */
 
@@ -939,11 +966,13 @@ void SMS_MPEG2_DCTUnquantizeIntra ( short* apBlock ) {
  short lLevel0;
  short lLevel1;
 
+ register short* lpBlock __asm__( "$4" ) = apBlock;
+
  __asm__ __volatile__(
   ".set noreorder\n\t"
   ".set nomacro\n\t"
   ".set noat\n\t"
-  "lb       $v1, %2\n\t"
+  "lb       $v1, %3\n\t"
   "lui      $a3, 0x7000\n\t"
   "lh       " ASM_REG_T5 ",   0($a0)\n\t"
   "lh       " ASM_REG_T6 ", 128($a0)\n\t"
@@ -952,7 +981,7 @@ void SMS_MPEG2_DCTUnquantizeIntra ( short* apBlock ) {
   "mult     " ASM_REG_T7 ", " ASM_REG_T6 ", $v1\n\t"
   "lh       $a2, 384($a0)\n\t"
   "mult     $a1, $a1, $v1\n\t"
-  "lb       $v0, %4\n\t"
+  "lb       $v0, %5\n\t"
   "mult     $a2, $a2, $v1\n\t"
   "pcpyld   $v0, $v0, $v0\n\t"
   "pcpyh    $v0, $v0\n\t"
@@ -985,8 +1014,8 @@ void SMS_MPEG2_DCTUnquantizeIntra ( short* apBlock ) {
   "sh       " ASM_REG_T7 ", -384($a0)\n\t"
   "sh       $a1, -256($a0)\n\t"
   "sh       $a2, -128($a0)\n\t"
-  "lb       " ASM_REG_T0 ", %3\n\t"
-  "lb       " ASM_REG_T5 ", %5\n\t"
+  "lb       " ASM_REG_T0 ", %4\n\t"
+  "lb       " ASM_REG_T5 ", %6\n\t"
   "lh       " ASM_REG_T1 ",   0($a0)\n\t"
   "lh       " ASM_REG_T2 ", 128($a0)\n\t"
   "mult     %0, " ASM_REG_T1 ", " ASM_REG_T0 "\n\t"
@@ -1019,20 +1048,24 @@ void SMS_MPEG2_DCTUnquantizeIntra ( short* apBlock ) {
   ".set at\n\t"
   ".set macro\n\t"
   ".set reorder\n\t"
-  : "=r"( lLevel0 ),                    // 0
-    "=r"( lLevel1 )                     // 1
-  : "m"( g_MPEGCtx.m_Y_DCScale    ),    // 2
-    "m"( g_MPEGCtx.m_C_DCScale    ),    // 3
-    "m"( g_MPEGCtx.m_QScale       ),    // 4
+  : "=&r"( lLevel0 ),                   // 0
+    "=&r"( lLevel1 ),                   // 1
+    "+r"( lpBlock )                     // 2
+  : "m"( g_MPEGCtx.m_Y_DCScale    ),    // 3
+    "m"( g_MPEGCtx.m_C_DCScale    ),    // 4
+    "m"( g_MPEGCtx.m_QScale       ),    // 5
     "m"( g_MPEGCtx.m_ChromaQScale )     // 5
+  : "at", "v0", "v1", "a1", "a2", "a3", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "memory"
  );
 
- apBlock[  -64 ] = lLevel1;
- apBlock[ -128 ] = lLevel0;
+ lpBlock[  -64 ] = lLevel1;
+ lpBlock[ -128 ] = lLevel0;
 
 }  /* end SMS_MPEG2_DCTUnquantizeIntra */
 
 void SMS_MPEG2_DCTUnquantizeInter ( SMS_DCTELEM* apBlock ) {
+
+ register SMS_DCTELEM* lpBlock __asm__( "$4" ) = apBlock;
 
  __asm__ __volatile__(
   ".set noreorder\n\t"
@@ -1101,7 +1134,8 @@ void SMS_MPEG2_DCTUnquantizeInter ( SMS_DCTELEM* apBlock ) {
   ".set at\n\t"
   ".set macro\n\t"
   ".set reorder\n\t"
-  :: "m"( g_MPEGCtx.m_QScale ), "m"( g_MPEGCtx.m_ChromaQScale ), "g"( g_MPEGCtx.m_BlockLastIdx )
+  :: "m"( g_MPEGCtx.m_QScale ), "m"( g_MPEGCtx.m_ChromaQScale ), "g"( g_MPEGCtx.m_BlockLastIdx ), "r"( lpBlock )
+  : "at", "v0", "v1", "a1", "a2", "a3", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory"
  );
 
 }  /* end SMS_MPEG2_DCTUnquantizeInter */
@@ -1207,6 +1241,8 @@ void SMS_MPEG_DecodeMB ( SMS_DCTELEM aBlock[ 12 ][ 64 ] ) {
 void SMS_MPEG_DummyCB ( void* apMB ) {}
 
 void SMS_MPEG_MCB ( void* apParam ) {
+ register void* lpParam __asm__( "$4" ) = apParam;
+
  __asm__ __volatile__(
   ".set noreorder\n\t"
   "pcpyld   $ra, $ra, $ra\n\t"
@@ -1228,6 +1264,7 @@ void SMS_MPEG_MCB ( void* apParam ) {
   "pcpyud   $ra, $ra, $ra\n\t"
   "pcpyud   $s0, $s0, $s0\n\t"
   ".set reorder\n\t"
-  :: "g"( s_pDest ), "g"( g_MPEGCtx.m_MCBlkIdx )
+  :: "g"( s_pDest ), "g"( g_MPEGCtx.m_MCBlkIdx ), "r"( lpParam )
+  : "at", "v0", "v1", "a1", "a2", "a3", "s0", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "hi", "lo", "memory"
  );
 }  /* end SMS_MPEG_MCB */

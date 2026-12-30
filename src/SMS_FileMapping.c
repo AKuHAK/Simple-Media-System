@@ -219,7 +219,7 @@ void SMS_FileMappingInit ( void ) {
     "or      %0, %0, $at\n\t"
     "lw      %0, 8(%0)\n\t"
     ".set at\n\t"
-    : "=r"( lpVTLBRefillHandler ) :: "at"
+    : "=&r"( lpVTLBRefillHandler ) :: "at"
    );
   ee_kmode_exit  ();
  SMS_EEIntr ( lState );

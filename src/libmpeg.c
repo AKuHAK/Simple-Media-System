@@ -1036,7 +1036,7 @@ static void _mpeg12_get_ref (
   "dsrl32   %1, %0, 0\n\t"
   "sll      %0, %0, 0\n\t"
   ".set at\n\t"
-  : "=r"( lMBX ), "=r"( lMBY ) : "r"( lMBX ), "r"( lMBY ), "m"( s_MPEG12Ctx.m_MBWidth ) : "at", "v0"
+  : "=&r"( lMBX ), "=&r"( lMBY ) : "0"( lMBX ), "r"( lMBY ), "m"( s_MPEG12Ctx.m_MBWidth ) : "at", "v0"
  );
  
  lpMotion -> m_pSrc     = ( unsigned char* )(  apMBSrc + lMBX + lMBY * s_MPEG12Ctx.m_MBWidth  );

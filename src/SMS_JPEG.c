@@ -148,7 +148,7 @@ static int inline VU0Busy ( void ) {
   ".set at\n\t"
   ".set macro\n\t"
   ".set reorder\n\t"
-  : "=r"( retVal ) :: "at"
+  : "=&r"( retVal ) :: "at"
  );
  return retVal;
 }  /* end VU0Busy */
@@ -165,7 +165,7 @@ static int inline VU1Busy ( void ) {
   ".set at\n\t"
   ".set macro\n\t"
   ".set reorder\n\t"
-  : "=r"( retVal )
+  : "=&r"( retVal )
  );
  return retVal;
 }  /* end VU1Busy */
@@ -186,7 +186,7 @@ static int inline VU01Busy ( void ) {
   ".set at\n\t"
   ".set macro\n\t"
   ".set reorder\n\t"
-  : "=r"( retVal ) :: "at"
+  : "=&r"( retVal ) :: "at"
  );
  return retVal;
 }  /* end VU01Busy */
@@ -207,7 +207,7 @@ static void inline VU1Kick ( void ) {
   ".set at\n\t"
   ".set macro\n\t"
   ".set reorder\n\t"
-  : "=r"( lTPC ) :: "at"
+  : "=&r"( lTPC ) :: "at"
  );
 }  /* end VU1Kick */
 
@@ -235,13 +235,15 @@ static unsigned int inline DMA9Busy ( void ) {
   "lui  %0, 0x1001\n\t"
   "lw   %0, -11264(%0)\n\t"
   "andi %0, %0, 0x0100\n\t"
-  : "=r"( retVal )
+  : "=&r"( retVal )
  );
  return retVal;
 }  /* end DMA9Busy */
 
 static void inline VIF0KickSPR ( void* apTag ) {
- __asm__ __volatile__(
+ do {  /* the code changes its inputs */
+  __typeof__(  ( apTag ) + 0  ) lAsm0 = apTag;
+  __asm__ __volatile__(
   ".set noreorder\n\t"
   ".set nomacro\n\t"
   ".set noat\n\t"
@@ -255,8 +257,11 @@ static void inline VIF0KickSPR ( void* apTag ) {
   ".set at\n\t"
   ".set macro\n\t"
   ".set reorder\n\t"
-  :: "r"( apTag ) : "at", ASM_REG_T9
- );
+  : "+r"( lAsm0 )
+  : 
+  : "at", ASM_REG_T9, "memory"
+  );
+ } while ( 0 );
 }  /* end VIF0KickSPR */
 
 static void inline VIF0Kick ( void* apTag ) {
@@ -282,7 +287,7 @@ static unsigned int inline VIF0Busy ( void ) {
   "lui  %0, 0x1001\n\t"
   "lw   %0, -32768(%0)\n\t"
   "andi %0, %0, 0x0100\n\t"
-  : "=r"( retVal )
+  : "=&r"( retVal )
  );
  return retVal;
 }  /* end VIF0Busy */
@@ -310,7 +315,7 @@ static unsigned int inline VIF1Busy ( void ) {
   "lui  %0, 0x1001\n\t"
   "lw   %0, -28672(%0)\n\t"
   "andi %0, %0, 0x0100\n\t"
-  : "=r"( retVal )
+  : "=&r"( retVal )
  );
  return retVal;
 }  /* end VIF1Busy */

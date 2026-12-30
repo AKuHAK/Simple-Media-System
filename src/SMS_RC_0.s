@@ -71,9 +71,9 @@ RC_ReadI:
 
 RC_DefTranslator:
 _rc_def_translator:
-    addiu   $t0, $zero, 0x05DF
+    addiu   $8, $zero, 0x05DF
     andi    $v1, $a0, 0x0FFF
-    beql    $v1, $t0, 1f
+    beql    $v1, $8, 1f
     srl     $a0, $a0, 12
     jr      $ra
     addu    $v0, $zero, $a0
@@ -93,7 +93,7 @@ RC_TransPAD:
     ori     $a1, $zero, 0x97DF
     ori     $a2, $zero, 0xA7DF
     ori     $a3, $zero, 0xB7DF
-    ori     $t0, $zero, 0xC7DF
+    ori     $8, $zero, 0xC7DF
     beq     $v0, $zero, 1f
     pcpyud  $ra, $ra, $ra
     beql    $v0, $a1, 1f
@@ -102,7 +102,7 @@ RC_TransPAD:
     xor     $v0, $v0, $v0
     beql    $v0, $a3, 1f
     xor     $v0, $v0, $v0
-    beql    $v0, $t0, 1f
+    beql    $v0, $8, 1f
     xor     $v0, $v0, $v0
 1:
     jr      $ra
@@ -114,7 +114,7 @@ RC_TransRC:
     or      $a1, $zero, 0x0010
     or      $a2, $zero, 0x0020
     or      $a3, $zero, 0x0040
-    or      $t0, $zero, 0x0080
+    or      $8, $zero, 0x0080
     beq     $v0, $zero, 1f
     pcpyud  $ra, $ra, $ra
     beql    $v0, $a1, 1f
@@ -123,19 +123,19 @@ RC_TransRC:
     xor     $v0, $v0, $v0
     beql    $v0, $a3, 1f
     xor     $v0, $v0, $v0
-    beql    $v0, $t0, 1f
+    beql    $v0, $8, 1f
     xor     $v0, $v0, $v0
     ori     $a1, $zero, 0x97DF
     ori     $a2, $zero, 0xA7DF
     ori     $a3, $zero, 0xB7DF
-    ori     $t0, $zero, 0xC7DF
+    ori     $8, $zero, 0xC7DF
     beql    $v0, $a1, 1f
     ori     $v0, $zero, 0x0010
     beql    $v0, $a2, 1f
     ori     $v0, $zero, 0x0040
     beql    $v0, $a3, 1f
     ori     $v0, $zero, 0x0080
-    beql    $v0, $t0, 1f
+    beql    $v0, $8, 1f
     ori     $v0, $zero, 0x0020
 1:
     jr      $ra

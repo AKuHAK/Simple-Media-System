@@ -188,11 +188,11 @@ void* SMS_RingBufferWait ( SMS_RingBuffer* apRB ) {
  if ( apRB -> WaitCB ) apRB -> WaitCB ( apRB );
 
 #ifdef SMS_DIAG
- lStart = ( unsigned int )*( volatile u64* )&g_Timer;
+ lStart = ( unsigned int )*( volatile u64* )&g_SMSTimer;
 #endif
  WaitSema ( apRB -> m_Sema[ 1 ] );
 #ifdef SMS_DIAG
- lMs = ( unsigned int )*( volatile u64* )&g_Timer - lStart;
+ lMs = ( unsigned int )*( volatile u64* )&g_SMSTimer - lStart;
  if ( lMs ) {
   ++apRB -> m_WaitEvents;
   apRB -> m_WaitMs += lMs;

@@ -671,20 +671,76 @@ int SMS_IOPStartInet ( void ) {
 #endif  /* BDM */
 
 #ifdef BDM
-static int checkConnectedMassDev ( int afUnit ) {
+/* The block drives of the device strip. A slot keeps the name its drive was found under
+ * ( "usb0", "ata0", "mx4sio0", "ilink0": the driver gives every kind of drive its own
+ * numbering ), so a drive that is plugged in again returns to the same slot. */
+char g_BDMDev[ SMS_BDM_SLOTS ][ 12 ];
 
-    int fd;
-    char path[32];
+static const char* const s_BDMType[] = { "usb", "ata", "mx4sio", "ilink" };
 
-    snprintf(path, sizeof(path), "mass%d:", afUnit);   /* literal base: immune to g_pUSB being mutated to massN by the browser */
-    fd = fioDopen(path);
-    if (fd >= 0) {
-        fioDclose(fd);
-        return 1;
-    }
+int SMS_IsBDMPath ( const char* apPath ) {
 
-    return 0;
-}
+ int i;
+
+ if ( !apPath ) return 0;
+
+ for ( i = 0; i < 4; ++i ) {
+
+  int lLen = strlen ( s_BDMType[ i ] );
+
+  if (  !strncmp ( apPath, s_BDMType[ i ], lLen ) && ( apPath[ lLen ] == ':' || ( apPath[ lLen ] >= '0' && apPath[ lLen ] <= '9' ) )  ) return 1;
+
+ }  /* end for */
+
+ return !strncmp ( apPath, "mass", 4 );   /* how other loaders still name the drive they start SMS from */
+
+}  /* end SMS_IsBDMPath */
+
+static int _bdm_present ( const char* apName ) {
+
+ int  lFD;
+ char lPath[ 16 ];
+
+ sprintf ( lPath, "%s:", apName );
+ lFD = fioDopen ( lPath );
+
+ if ( lFD >= 0 ) fioDclose ( lFD );
+
+ return lFD >= 0;
+
+}  /* end _bdm_present */
+
+static int checkConnectedMassDev ( int aSlot ) {
+
+ int  i, n, k;
+ char lName[ 12 ];
+
+ if ( g_BDMDev[ aSlot ][ 0 ] ) return _bdm_present ( g_BDMDev[ aSlot ] );
+
+ for ( i = 0; i < 4; ++i ) for ( n = 0; n < SMS_BDM_SLOTS; ++n ) {
+
+  sprintf ( lName, "%s%d", s_BDMType[ i ], n );
+
+  for ( k = 0; k < SMS_BDM_SLOTS; ++k ) if (  !strcmp ( g_BDMDev[ k ], lName )  ) break;
+
+  if ( k < SMS_BDM_SLOTS ) continue;        /* has its slot already */
+  if (  !_bdm_present ( lName )  ) break;   /* no more drives of this kind */
+
+  strcpy ( g_BDMDev[ aSlot ], lName );
+
+  switch ( i ) {
+   case 1: g_AtaMask    |= 1 << aSlot; break;
+   case 2: g_Mx4sioMask |= 1 << aSlot; break;
+   case 3: g_IlinkMask  |= 1 << aSlot; break;
+  }  /* end switch */
+
+  return 1;
+
+ }  /* end for */
+
+ return 0;
+
+}  /* end checkConnectedMassDev */
 #endif
 
 int SMS_IOPStartUSB ( int afStatus ) {
@@ -758,7 +814,7 @@ int SMS_IOPStartMX4SIO ( int afStatus ) {
 
  static const unsigned int lBit[ 4 ] = { 0x00000002, 0x00000800, 0x00002000, 0x00008000 };
 
- int i, ret, before = 0;
+ int i, ret;
 
 /* Idempotent, mirroring SMS_IOPStartMMCE: an mx4sio-card boot re-mounts the drive in
  * config resolution AND may then hit AUTO_MX4SIO -- without this, the second call
@@ -775,7 +831,7 @@ int SMS_IOPStartMX4SIO ( int afStatus ) {
  * which probes MMCE but must never start it ). */
  if (  g_IOPFlags & SMS_IOPF_MMCE  ) return 0;
 
- for ( i = 0; i < 4; ++i ) if (  checkConnectedMassDev ( i )  ) before |= ( 1 << i );
+ for ( i = 0; i < 4; ++i ) checkConnectedMassDev ( i );
 
 /* Mirror of the residency rule in SMS_IOPStartMMCE: a load that did not take must not
  * claim the SIO2 bus, or a failed MX4SIO start would lock MMCE out for the boot. */
@@ -798,7 +854,6 @@ int SMS_IOPStartMX4SIO ( int afStatus ) {
     s_MassAdded |= ( 1 << i );
    }  /* end if */
 
-   if (  !( before & ( 1 << i ) )  ) g_Mx4sioMask |= ( 1 << i );
 
   }  /* end if */
 
@@ -825,7 +880,7 @@ static unsigned int _bdm_scan ( void ) {
  * unit's one-shot connect event ( once, guarded by s_MassAdded so the device strip
  * never duplicates ) and tag its type in *apTypeMask so _dev_icon_index picks the
  * right icon. aBefore = the mass-unit bitmap captured BEFORE the driver loaded. */
-static void _bdm_register_new ( unsigned int aBefore, unsigned int* apTypeMask ) {
+static void _bdm_register_new ( void ) {
  static const unsigned int lBit[ 4 ] = { 0x00000002, 0x00000800, 0x00002000, 0x00008000 };
  int i;
  for ( i = 0; i < 4; ++i ) {
@@ -834,14 +889,13 @@ static void _bdm_register_new ( unsigned int aBefore, unsigned int* apTypeMask )
     g_MassFlags |= lBit[ i ];
     s_MassAdded |= ( 1 << i );
    }  /* end if */
-   if (  !( aBefore & ( 1 << i ) )  ) *apTypeMask |= ( 1 << i );
   }  /* end if */
  }  /* end for */
 }
 
 int SMS_IOPStartILINK ( int afStatus ) {
 
- unsigned int lBefore = _bdm_scan ();
+ _bdm_scan ();
  int          i, ret;
 
  /* i.LINK is self-contained -- it drives its own IEEE1394 hardware, needs no dev9
@@ -859,7 +913,7 @@ int SMS_IOPStartILINK ( int afStatus ) {
 
  g_IOPFlags |= SMS_IOPF_ILINK;
 
- _bdm_register_new ( lBefore, &g_IlinkMask );
+ _bdm_register_new ();
 
  return g_IOPFlags & SMS_IOPF_ILINK;
 
@@ -867,7 +921,6 @@ int SMS_IOPStartILINK ( int afStatus ) {
 
 int SMS_IOPStartATA ( int afStatus ) {
 
- unsigned int lBefore;
  int          i, ret;
  char*        lP1 = STR_ATA_PREP_BUS.m_pStr;   /* now translatable ( .lng 288..290 ) */
  char*        lP2 = STR_ATA_LOAD_DRV.m_pStr;
@@ -887,7 +940,7 @@ int SMS_IOPStartATA ( int afStatus ) {
   g_IOPFlags |= SMS_IOPF_DEV9;
  }  /* end if */
 
- lBefore = _bdm_scan ();
+ _bdm_scan ();
 
  GUI_Status ( lP2 );
  SifExecDecompModuleBuffer ( &ata_bd_irx, size_ata_bd_irx, 0, NULL, &i );
@@ -902,7 +955,7 @@ int SMS_IOPStartATA ( int afStatus ) {
  GUI_Status ( lP3 );
  g_IOPFlags |= SMS_IOPF_ATA;
 
- _bdm_register_new ( lBefore, &g_AtaMask );
+ _bdm_register_new ();
 
  return g_IOPFlags & SMS_IOPF_ATA;
 
@@ -1183,7 +1236,6 @@ void SMS_IOPRefreshMass ( void ) {
 
    /* If MX4SIO is the active BDM backend, tag the freshly detected unit so it
     * shows the MX4SIO icon rather than the default USB one. */
-   if ( g_IOPFlags & SMS_IOPF_MX4SIO ) g_Mx4sioMask |= ( 1 << i );
 
   }  /* end if */
 
@@ -1306,7 +1358,7 @@ static void _cfg_resolve_fallback ( void ) {
 
   if ( lUsb < 0 ) lUsb = n;                               /* remember the first present USB unit ( save target ) */
 
-  sprintf ( lPath, "mass%d:/SMS.cfg", n );
+  sprintf ( lPath, "%s:/SMS.cfg", g_BDMDev[ n ] );
   lFD = fioOpen ( lPath, O_RDONLY );
 
   if ( lFD >= 0 ) { fioClose ( lFD ); SMS_ConfigUseFSPath ( lPath ); return; }   /* existing cfg on USB */
@@ -1349,7 +1401,7 @@ static void _cfg_resolve_fallback ( void ) {
 
 /* No existing SMS.cfg anywhere -> pick a save target ( USB preferred ). The file
  * is created on the user's first Save. */
- if ( lUsb  >= 0 ) { sprintf ( lPath, "mass%d:/SMS.cfg", lUsb  ); SMS_ConfigUseFSPath ( lPath ); return; }
+ if ( lUsb  >= 0 ) { sprintf ( lPath, "%s:/SMS.cfg", g_BDMDev[ lUsb ] ); SMS_ConfigUseFSPath ( lPath ); return; }
  if ( lMmce >= 0 ) { sprintf ( lPath, "mmce%d:/SMS.cfg", lMmce ); SMS_ConfigUseFSPath ( lPath ); return; }
 
 /* Nothing attached -> mc0: last resort ( s_CfgOnFS stays 0 ). */
@@ -1544,16 +1596,18 @@ void SMS_IOPInit ( void ) {
 
    SMS_IOPStartMMCE ( 1 );   /* booted from SD2PSX / MemCard PRO */
 
-  } else if ( strncmp ( lpCfg, "mass", 4 ) == 0 ) {
+  } else if ( SMS_IsBDMPath ( lpCfg ) ) {
 
    int  lCfgFD, lRootFD, lN;
    char lDev[ 16 ];
 
-   SMS_IOPStartUSB ( 1 );                       /* mass could be USB ... */
+   if (  !strncmp ( lpCfg, "ata",   3 )  ) SMS_IOPStartATA   ( 1 ); else
+  if (  !strncmp ( lpCfg, "ilink", 5 )  ) SMS_IOPStartILINK ( 1 ); else
+  SMS_IOPStartUSB ( 1 );                       /* mass could be USB ... */
 
    lCfgFD = fioOpen ( lpCfg, O_RDONLY );        /* is the cfg actually on USB? */
    if ( lCfgFD >= 0 ) fioClose ( lCfgFD );
-   else SMS_IOPStartMX4SIO ( 1 );               /* ... or MX4SIO ( also mass ) */
+   else if (  !strncmp ( lpCfg, "mx4sio", 6 ) || !strncmp ( lpCfg, "mass", 4 )  ) SMS_IOPStartMX4SIO ( 1 );               /* ... or MX4SIO ( also mass ) */
 
 /* A "mass:" the LOADER mounted but SMS cannot bring back after its own IOP reset --
  * e.g. a network BLOCK drive ( udpbd / udpfs_bd ) under another loader, or a drive
@@ -1876,6 +1930,7 @@ int SMS_IOPNetSwitch ( unsigned int aMode ) {
  s_NetOwner    = 0;
  s_AtaBusOwner = 0;
  s_MassAdded   = 0;
+ memset ( g_BDMDev, 0, sizeof ( g_BDMDev )  );
  s_MmceAdded   = 0;
  g_Mx4sioMask  = 0;
  g_AtaMask     = 0;

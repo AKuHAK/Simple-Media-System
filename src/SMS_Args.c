@@ -181,7 +181,7 @@ static void _set_partition ( const char* apName, int aLen ) {
  *   hdd0:<part>:pfs:/<path>          -> pfs:/<path>, partition <part>
  *   hdd0:<part>:/<path>              -> pfs:/<path>, partition <part>
  *   pfs[0]:/<path>                   -> as is, needs -partition
- *   mass[N]: / mmce[N]: / udpfs:     -> as is */
+ *   usb[N]: / ata[N]: / mx4sio[N]: / ilink[N]: / mmce[N]: / udpfs:     -> as is */
 static void _normalize_file ( const char* apPath ) {
 
  unsigned int lMode = 0;
@@ -231,7 +231,11 @@ static void _normalize_file ( const char* apPath ) {
   strcpy ( s_File, apPath );
 
   if      (  !strncmp ( apPath, "pfs",   3 )  ) lMode = SMS_ARGS_MODE_HDD;
-  else if (  !strncmp ( apPath, "mass",  4 )  ) lMode = SMS_ARGS_MODE_MASS;
+  else if (  !strncmp ( apPath, "usb",    3 )  ) lMode = SMS_ARGS_MODE_USB;
+  else if (  !strncmp ( apPath, "ata",    3 )  ) lMode = SMS_ARGS_MODE_ATA;
+  else if (  !strncmp ( apPath, "mx4sio", 6 )  ) lMode = SMS_ARGS_MODE_MX4SIO;
+  else if (  !strncmp ( apPath, "ilink",  5 )  ) lMode = SMS_ARGS_MODE_ILINK;
+  else if (  !strncmp ( apPath, "mass",   4 )  ) lMode = SMS_ARGS_MODE_MASS;   /* the old common name, still served by the driver */
   else if (  !strncmp ( apPath, "mmce",  4 )  ) lMode = SMS_ARGS_MODE_MMCE;
   else if (  !strncmp ( apPath, "udpfs", 5 )  ) lMode = SMS_ARGS_MODE_UDPFS;
 

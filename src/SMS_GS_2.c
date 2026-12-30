@@ -66,7 +66,7 @@ static inline unsigned int _swap_bytes ( unsigned int aVal ) {
         (  ( aVal & 0xFF00 ) >> 8 );
 }  /* end _swap_bytes */
 
-static unsigned int _next_block ( unsigned char* apBuf, int aBufPos ) {
+static unsigned int _next_block ( unsigned char* apBuf, int aBufPos, unsigned int* apLen, unsigned int* apClr ) {
 
  unsigned int   lData;
  unsigned int   lLen;
@@ -109,13 +109,8 @@ static unsigned int _next_block ( unsigned char* apBuf, int aBufPos ) {
 
  }  /* end else */
 
- __asm__ __volatile__(
-  ".set noat\n\t"
-  "or       $v1, $zero, %0\n\t"
-  "addiu    $at, %1, -1\n\t"
-  ".set at\n\t"
-  :: "r"( lLen ), "r"( lClr )
- );
+ *apLen = lLen;
+ *apClr = lClr - 1;
 
  return aBufPos;    
 
@@ -155,15 +150,8 @@ int GSFont_UnpackChr ( GSMTKFontHeader* apHdr, unsigned int aChr, void* apBuf ) 
 
   while ( lBegin < lEnd ) {
 
-   lBufPos = _next_block ( lpOffset, lBufPos );
+   lBufPos = _next_block ( lpOffset, lBufPos, &lLength, &lColor );
 
-   __asm__ __volatile__(
-    ".set noat\n\t"
-    "or %0, $zero, $v1\n\t"
-    "or %1, $zero, $at\n\t"    
-    ".set at\n\t"
-    : "=r"( lLength ), "=r"( lColor )
-   );
 
    for ( i = 0; i < lLength; ++i ) {
 
@@ -346,7 +334,7 @@ void GSFont_Render ( char* apStr, int aLen, int aX, int anY, u64*           apDM
   "move     %1, $a1\n\t"
   "pcpyud   $ra, $ra, $ra\n\t"
   ".set reorder\n\t"
-  : "=r"( lY1 ), "=r"( lY2 ) : "r"( anY ) : "a0", "a1", "a2", "v0", "v1"
+  : "=&r"( lY1 ), "=&r"( lY2 ) : "r"( anY ) : "a0", "a1", "a2", "v0", "v1"
  );
 
  lDelta = ( 512 >> lShift ) + 4;
@@ -437,7 +425,7 @@ void GSFont_RenderEx ( char* apStr, int aLen, int aX, int anY, u64*           ap
   "move     %1, $a1\n\t"
   "pcpyud   $ra, $ra, $ra\n\t"
   ".set reorder\n\t"
-  : "=r"( lY1 ), "=r"( lY2 ) : "r"( anY ), "r"( aDH ), "r"( lH ) : "a0", "a1", "a2", "v0", "v1"
+  : "=&r"( lY1 ), "=&r"( lY2 ) : "r"( anY ), "r"( aDH ), "r"( lH ) : "a0", "a1", "a2", "v0", "v1"
  );
 
  lDelta = ( 512 >> lShift ) + 4;

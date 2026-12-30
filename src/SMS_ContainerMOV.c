@@ -105,13 +105,7 @@ typedef struct MOVContext {
 } MOVContext;
 
 static uint32_t _read_int_be ( FileContext* apFileCtx ) {
- uint32_t retVal = File_GetUInt ( apFileCtx );
- __asm__ __volatile__(
-  "dsll32   %0, %0, 0\n\t"
-  "dsrl32   %1, %0, 0\n\t"
-  : "=r"( retVal ) : "r"( retVal )
- );
- return SMS_bswap32 ( retVal );
+ return SMS_bswap32 (  File_GetUInt ( apFileCtx )  );
 }  /* end _read_int_be */
 
 static uint64_t _read_long_be ( FileContext* apFileCtx ) {

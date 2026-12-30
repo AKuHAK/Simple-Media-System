@@ -11,7 +11,7 @@
 #ifndef __SMS_Timer_H
 #define __SMS_Timer_H
 
-extern u64           g_Timer;
+extern u64           g_SMSTimer;
 
 #ifdef __cplusplus
 extern "C" {

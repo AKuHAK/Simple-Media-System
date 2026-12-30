@@ -78,7 +78,7 @@ unsigned int SMS_EstimateVSync ( int aPixFmt, int aWidth, int aHeight ) {
   "nor  $at, $at, $at\n\t"
   "and  %0, %0, $at\n\t"
   ".set at\n\t"
-  : "=r"( lDMATag ), "=r"( lGIFTag )
+  : "+r"( lDMATag ), "+r"( lGIFTag )
  );
 
  lpDMA[ -4 ] = lGIFTag;
@@ -135,7 +135,7 @@ unsigned int SMS_EstimateVSync ( int aPixFmt, int aWidth, int aHeight ) {
   ".set at\n\t"
   ".set macro\n\t"
   ".set reorder\n\t"
-  : "=r"( lPixFmt ), "=r"( lQWC ): "r"( lpPtr ): "at", "v0", "v1", "a0"
+  : "=&r"( lPixFmt ), "=&r"( lQWC ): "r"( lpPtr ): "at", "v0", "v1", "a0"
  );
 
  lnMB   = ( float )(  ( aWidth + 15 ) >> 4  ) * (  ( aHeight + 15 ) >> 4  );

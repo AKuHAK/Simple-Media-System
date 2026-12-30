@@ -19,7 +19,7 @@
 .set noreorder
 .set nomacro
 
-.globl g_Timer
+.globl g_SMSTimer
 .globl SMS_TimerInit
 .globl SMS_TimerDestroy
 .globl SMS_TimerSet
@@ -32,7 +32,7 @@
 .section ".sbss"
 
 .align 4
-g_Timer    : .space 8
+g_SMSTimer    : .space 8
 s_HandlerID: .space 8
 s_SemaID   : .space 8
 s_Handlers : .space 16 * 4
@@ -44,19 +44,19 @@ s_AlarmParm: .space 4
 
 SMS_TimerInit:
     addiu   $sp, $sp, -48
-    lui     $t0, 0x1000
+    lui     $8, 0x1000
     sw      $ra, 0($sp)
     addiu   $v0, $zero, 0x01C2
     addiu   $v1, $zero, 0x1200
     addiu   $a0, $zero, 0x016F  # 0x0143  # gate enable, falling edge -> 0x016F
     addiu   $a1, $zero, 0x0001
-    sd      $zero, g_Timer
-    sw      $zero, 0x0000($t0)
-    sw      $v0, 0x0010($t0)
-    sw      $a0, 0x0810($t0)
-    sw      $a1, 0x0820($t0)
+    sd      $zero, g_SMSTimer
+    sw      $zero, 0x0000($8)
+    sw      $v0, 0x0010($8)
+    sw      $a0, 0x0810($8)
+    sw      $a1, 0x0820($8)
     lui     $a1, %hi( _timer_handler )
-    sw      $v1, 0x0020($t0)
+    sw      $v1, 0x0020($8)
     addiu   $a1, $a1, %lo( _timer_handler )
     addu    $a2, $zero, $zero
     jal     AddIntcHandler
@@ -97,11 +97,11 @@ SMS_TimerDestroy:
 
 SMS_TimerSet:
     .set    macro
-    la      $t0, s_Handlers
+    la      $8, s_Handlers
     .set    nomacro
     sll     $a0, $a0, 4
     lui     $v1, 0x0001
-    addu    $t0, $t0, $a0
+    addu    $8, $8, $a0
 1:
     di
     sync.p
@@ -109,30 +109,30 @@ SMS_TimerSet:
     and     $v0, $v0, $v1
     bne     $v0, $zero, 1b
     nop
-    sw      $a2, 0($t0)
-    sw      $a3, 4($t0)
-    sd      $a1, 8($t0)
+    sw      $a2, 0($8)
+    sw      $a3, 4($8)
+    sd      $a1, 8($8)
     jr      $ra
     ei
 
 SMS_iTimerSet:
     .set    macro
-    la      $t0, s_Handlers
+    la      $8, s_Handlers
     .set    nomacro
     sll     $a0, $a0, 4
-    addu    $t0, $t0, $a0
-    sw      $a2, 0($t0)
-    sw      $a3, 4($t0)
+    addu    $8, $8, $a0
+    sw      $a2, 0($8)
+    sw      $a3, 4($8)
     jr      $ra
-    sd      $a1, 8($t0)
+    sd      $a1, 8($8)
 
 SMS_TimerReset:
     .set    macro
-    la      $t0, s_Handlers
+    la      $8, s_Handlers
     .set    nomacro
     sll     $a0, $a0, 4
     lui     $v1, 0x0001
-    addu    $t0, $t0, $a0
+    addu    $8, $8, $a0
 1:
     di
     sync.p
@@ -141,24 +141,24 @@ SMS_TimerReset:
     bne     $v0, $zero, 1b
     nop
     bne     $a1, $zero, 1f
-    lw      $v0, 0($t0)
+    lw      $v0, 0($8)
 2:
-    sd      $zero, 0($t0)
+    sd      $zero, 0($8)
     jr      $ra
     ei
 1:
-    lw      $v1, 4($t0)
+    lw      $v1, 4($8)
     beq     $zero, $zero, 2b
     sw      $v1, 0($a1)
     
 SMS_iTimerReset:
     .set    macro
-    la      $t0, s_Handlers
+    la      $8, s_Handlers
     .set    nomacro
     sll     $a0, $a0, 4
-    addu    $t0, $t0, $a0
+    addu    $8, $8, $a0
     jr      $ra
-    sd      $zero, 0($t0)
+    sd      $zero, 0($8)
 
 SMS_TimerWait:
     addiu   $sp, $sp, -16
@@ -176,17 +176,17 @@ SMS_TimerWait:
     addiu   $sp, $sp, 16
 
 _timer_handler:
-    lui     $t0, 0x1000
-    ld      $v0, g_Timer
+    lui     $8, 0x1000
+    ld      $v0, g_SMSTimer
     lw      $v1, s_Handlers
-    lw	    $a1, 0x0010($t0)
+    lw	    $a1, 0x0010($8)
     addiu   $sp, $sp, -16
     daddiu  $v0, $v0, 8
     ori     $a1, $a1, 0x0400
     sw      $ra, 0($sp)
-    sw      $a1, 0x0010($t0)
+    sw      $a1, 0x0010($8)
     beq     $v1, $zero, 1f
-    sd      $v0, g_Timer
+    sd      $v0, g_SMSTimer
     ld      $a0, s_Handlers + 8
     daddiu  $a0, $a0, -8
     bgtzl   $a0, 1f
@@ -235,11 +235,11 @@ _alarm_handler:
     sw      $ra, 0($sp)
     jalr    $v0
     lw      $a0, s_AlarmParm
-    lui     $t0, 0x1000
-    lw      $a0, 0x0810($t0)
+    lui     $8, 0x1000
+    lw      $a0, 0x0810($8)
     lw      $ra, 0($sp)
     ori     $a0, $a0, 0x0400
-    sw      $a0, 0x0810($t0)
+    sw      $a0, 0x0810($8)
     jr      $ra
     addiu   $sp, $sp, 16
 
@@ -252,26 +252,26 @@ SMS_SetAlarm:
     and     $v0, $v0, $v1
     bne     $v0, $zero, 1b
     nop
-    lui     $t0, 0x1000
+    lui     $8, 0x1000
     sw      $a1, s_AlarmHdlr
     sw      $a2, s_AlarmParm
-    sw      $zero, 0x0800($t0)
-    sw      $a0, 0x0820($t0)
+    sw      $zero, 0x0800($8)
+    sw      $a0, 0x0820($8)
     beqzl   $a1, 1f
     lui     $v0, %hi( DisableIntc )
-    lw      $a0, 0x0810($t0)
+    lw      $a0, 0x0810($8)
     lui     $v0, %hi( EnableIntc )
     ori     $a0, $a0, 0x0080
     beq     $zero, $zero, 2f
     addiu   $v0, $v0, %lo( EnableIntc )
 1:
-    lw      $a0, 0x0810($t0)
+    lw      $a0, 0x0810($8)
     lui     $a2, 0xFFFF
     addiu   $v0, $v0, %lo( DisableIntc )
     ori     $a2, $a2, 0xFF7F
     and     $a0, $a0, $a2
 2:
-    sw      $a0, 0x0810($t0)
+    sw      $a0, 0x0810($8)
     ei
     jr      $v0
     addiu   $a0, $zero, 10

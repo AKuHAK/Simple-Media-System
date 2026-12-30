@@ -322,7 +322,7 @@ int SMS_CopyFile (
    u64           lCumSize = apCumSize ? *apCumSize : 0UL;
    float         lSpeed   = 0.0F;
    int           lfError  = 0;
-   unsigned int  lStart   = g_Timer;
+   unsigned int  lStart   = g_SMSTimer;
    float         lTotalSize;
    int           lBtn;
 
@@ -347,7 +347,7 @@ error:
 
     lCumSize += lnRead;
     lnCopied += lnRead;
-    lSpeed    = ( float )lnCopied / ( float )( g_Timer - lStart );
+    lSpeed    = ( float )lnCopied / ( float )( g_SMSTimer - lStart );
 
     sprintf ( lSts, s_Fmt, STR_COPYING.m_pStr, lSpeed, STR_KBS.m_pStr );
     GUI_Progress (   lSts, ( int )(  ( float )lCumSize / lTotalSize * 100.0F  ), 1   );

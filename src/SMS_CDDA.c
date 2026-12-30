@@ -321,7 +321,10 @@ int CDDA_ReadClock ( void* apClock ) {
  if (  SifCallRpc (
         &s_ClientSCmd, 1, 0, NULL, 0, s_SCmdRecvBuff, 16, NULL, NULL
        ) >= 0
- ) __asm__(
+ ) do {  /* the code changes its inputs */
+  __typeof__(  ( apClock ) + 0  ) lAsm0 = apClock;
+  __typeof__(  ( s_SCmdRecvBuff ) + 0  ) lAsm1 = s_SCmdRecvBuff;
+  __asm__(
   ".set noreorder\n\t"
   ".set nomacro\n\t"
   ".set noat\n\t"
@@ -334,8 +337,11 @@ int CDDA_ReadClock ( void* apClock ) {
   ".set noat\n\t"
   ".set nomacro\n\t"
   ".set noreorder\n\t"
-  : "=r"( retVal ) : "r"( apClock ), "r"( s_SCmdRecvBuff ) : "at"
- );
+  : "=&r"( retVal ), "+r"( lAsm0 ), "+r"( lAsm1 )
+  : 
+  : "at", "memory"
+  );
+ } while ( 0 );
 
  SignalSema ( s_LockSema );
 

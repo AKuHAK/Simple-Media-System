@@ -235,7 +235,13 @@ static void _copy_buffer ( struct SMS_RescaleContext* apCtx, void* apDst ) {
  unsigned int   lSIncr = apCtx -> m_Stride * 4;
  unsigned int   lH     = apCtx -> m_NewHeight;
 
- __asm__ __volatile__(
+ do {  /* the code changes its inputs */
+  __typeof__(  ( lpDst ) + 0  ) lAsm0 = lpDst;
+  __typeof__(  ( lpSrc ) + 0  ) lAsm1 = lpSrc;
+  __typeof__(  ( lDIncr ) + 0  ) lAsm2 = lDIncr;
+  __typeof__(  ( lSIncr ) + 0  ) lAsm3 = lSIncr;
+  __typeof__(  ( lH ) + 0  ) lAsm4 = lH;
+  __asm__ __volatile__(
   ".set noreorder\n\t"
   ".set nomacro\n\t"
   ".set noat\n\t"
@@ -256,8 +262,11 @@ static void _copy_buffer ( struct SMS_RescaleContext* apCtx, void* apDst ) {
   ".set at\n\t"
   ".set macro\n\t"
   ".set reorder\n\t"
-  :: "r"( lpDst ), "r"( lpSrc ), "r"( lDIncr ), "r"( lSIncr ), "r"( lH ) : "at", ASM_REG_T8, ASM_REG_T9
- );
+  : "+r"( lAsm0 ), "+r"( lAsm1 ), "+r"( lAsm2 ), "+r"( lAsm3 ), "+r"( lAsm4 )
+  : 
+  : "at", ASM_REG_T8, ASM_REG_T9, "memory"
+  );
+ } while ( 0 );
 
 }  /* end _copy_buffer */
 

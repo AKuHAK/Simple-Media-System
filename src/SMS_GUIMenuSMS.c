@@ -1551,13 +1551,13 @@ static int _start_device (  GUIMenu* apMenu, int ( *Start ) ( int )  ) {
  * mashing or holding the button stacked multiple start attempts back-to-back, each
  * re-entering the module load path while the previous one was still settling. A held
  * press now collapses to a single attempt per second; the extra firings are silently
- * swallowed ( no error, no menu rebuild ). g_Timer is milliseconds. */
+ * swallowed ( no error, no menu rebuild ). g_SMSTimer is milliseconds. */
  {
   static u64 s_LastStart = 0;
 
-  if ( g_Timer - s_LastStart < 1000 ) return 1;
+  if ( g_SMSTimer - s_LastStart < 1000 ) return 1;
 
-  s_LastStart = g_Timer;
+  s_LastStart = g_SMSTimer;
  }
 
  if (   !(  retVal = Start ( 1 )  )   ) {
@@ -1577,10 +1577,10 @@ static int _start_device (  GUIMenu* apMenu, int ( *Start ) ( int )  ) {
  * start does a ~1-2 s blind busy-wait ( SMS_IOP.c ) with no on-screen feedback,
  * so the user keeps holding X. Same drain idiom the rest of the GUI already
  * uses ( e.g. SMS_GUISMBrowser "swallow the press that opened us" ), bounded on
- * g_Timer ( milliseconds ) so a genuinely stuck pad can never hang the wait. */
+ * g_SMSTimer ( milliseconds ) so a genuinely stuck pad can never hang the wait. */
   {
-   u64 lEnd = g_Timer + 3000;
-   while (  GUI_ReadButtons () && g_Timer < lEnd  );
+   u64 lEnd = g_SMSTimer + 3000;
+   while (  GUI_ReadButtons () && g_SMSTimer < lEnd  );
   }
   _rebuild_devmenu ( apMenu );
 

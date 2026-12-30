@@ -93,13 +93,13 @@ __asm__(
  * a polling wait there would burn the EE and starve the decoders on every console. It keeps
  * its blocking wait; it is also unreachable once a timeout has retired the server.
  */
-#define SPU_RPC_TIMEOUT 3000   /* ms ( g_Timer units ) -- AUDSRV holds a UI-sound RPC until the previous sound ( up to ~0.9 s ) ends */
+#define SPU_RPC_TIMEOUT 3000   /* ms ( g_SMSTimer units ) -- AUDSRV holds a UI-sound RPC until the previous sound ( up to ~0.9 s ) ends */
 
 static int _spu_wait ( int aSema, SifRpcClientData_t* apClient ) {
 
- u64 lEnd = g_Timer + SPU_RPC_TIMEOUT;
+ u64 lEnd = g_SMSTimer + SPU_RPC_TIMEOUT;
 
- while (  PollSema ( aSema ) < 0  ) if ( g_Timer > lEnd ) {
+ while (  PollSema ( aSema ) < 0  ) if ( g_SMSTimer > lEnd ) {
 
   apClient -> server = NULL;   /* retire it: every wrapper below now no-ops */
   return 0;

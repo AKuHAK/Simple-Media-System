@@ -75,46 +75,46 @@ s_pVUData:  .half   0x0004, 0x0008, 0x000C, 0x0020
             .half   0x0000, 0x0000, 0x0000, 0x0000
 
 DSP_PackMB:
-    lui     $t0, 0x3000
+    lui     $8, 0x3000
     la      $a1, s_pVUData
     pnor    $a2, $zero, $zero
     mtsah   $zero, 1
     lq      $v1, 0($a1)
     addiu   $at, $zero, 2
-    or      $a0, $a0, $t0
+    or      $a0, $a0, $8
     psrlh   $a2, $a2, 8
 2:
     addiu   $at, $at, -1
     addiu   $v0, $zero, 4
 1:
-    qmfc2.i $t0, $vf1
+    qmfc2.i $8, $vf1
     ctc2    $v1, $vi6
     qfsrv   $v1, $v1, $v1
-    qmfc2   $t1, $vf2
-    qmfc2   $t2, $vf3
-    qmfc2   $t3, $vf4
-    qmfc2   $t4, $vf5
-    qmfc2   $t5, $vf6
-    qmfc2   $t6, $vf7
-    qmfc2   $t7, $vf8
+    qmfc2   $9, $vf2
+    qmfc2   $10, $vf3
+    qmfc2   $11, $vf4
+    qmfc2   $12, $vf5
+    qmfc2   $13, $vf6
+    qmfc2   $14, $vf7
+    qmfc2   $15, $vf8
     .word   0x4A0028B8
-    ppach   $t0, $t1, $t0
-    ppach   $t2, $t3, $t2
-    ppach   $t4, $t5, $t4
-    ppach   $t6, $t7, $t6
-    pminh   $t0, $a2, $t0
-    pminh   $t2, $a2, $t2
-    pminh   $t4, $a2, $t4
-    pminh   $t6, $a2, $t6
-    pmaxh   $t0, $zero, $t0
-    pmaxh   $t2, $zero, $t2
-    pmaxh   $t4, $zero, $t4
-    pmaxh   $t6, $zero, $t6
-    ppacb   $t0, $t2, $t0
-    ppacb   $t4, $t6, $t4
+    ppach   $8, $9, $8
+    ppach   $10, $11, $10
+    ppach   $12, $13, $12
+    ppach   $14, $15, $14
+    pminh   $8, $a2, $8
+    pminh   $10, $a2, $10
+    pminh   $12, $a2, $12
+    pminh   $14, $a2, $14
+    pmaxh   $8, $zero, $8
+    pmaxh   $10, $zero, $10
+    pmaxh   $12, $zero, $12
+    pmaxh   $14, $zero, $14
+    ppacb   $8, $10, $8
+    ppacb   $12, $14, $12
     addiu   $v0, $v0, -1
-    sq      $t0,  0($a0)
-    sq      $t4, 16($a0)
+    sq      $8,  0($a0)
+    sq      $12, 16($a0)
     bgtz    $v0, 1b
     addiu   $a0, $a0, 32
     bgtzl   $at, 2b
@@ -122,34 +122,34 @@ DSP_PackMB:
     lq      $v1, 16($a1)
     addiu   $v0, $zero, 4
 1:
-    qmfc2.i $t0, $vf1
+    qmfc2.i $8, $vf1
     ctc2    $v1, $vi6
     qfsrv   $v1, $v1, $v1
-    qmfc2   $t1, $vf2
-    qmfc2   $t2, $vf3
-    qmfc2   $t3, $vf4
-    qmfc2   $t4, $vf5
-    qmfc2   $t5, $vf6
-    qmfc2   $t6, $vf7
-    qmfc2   $t7, $vf8
+    qmfc2   $9, $vf2
+    qmfc2   $10, $vf3
+    qmfc2   $11, $vf4
+    qmfc2   $12, $vf5
+    qmfc2   $13, $vf6
+    qmfc2   $14, $vf7
+    qmfc2   $15, $vf8
     .word   0x4A0028B8
-    ppach   $t0, $t1, $t0
-    ppach   $t2, $t3, $t2
-    ppach   $t4, $t5, $t4
-    ppach   $t6, $t7, $t6
-    pminh   $t0, $a2, $t0
-    pminh   $t2, $a2, $t2
-    pminh   $t4, $a2, $t4
-    pminh   $t6, $a2, $t6
-    pmaxh   $t0, $zero, $t0
-    pmaxh   $t2, $zero, $t2
-    pmaxh   $t4, $zero, $t4
-    pmaxh   $t6, $zero, $t6
-    ppacb   $t0, $t4, $t0
-    ppacb   $t2, $t6, $t2
+    ppach   $8, $9, $8
+    ppach   $10, $11, $10
+    ppach   $12, $13, $12
+    ppach   $14, $15, $14
+    pminh   $8, $a2, $8
+    pminh   $10, $a2, $10
+    pminh   $12, $a2, $12
+    pminh   $14, $a2, $14
+    pmaxh   $8, $zero, $8
+    pmaxh   $10, $zero, $10
+    pmaxh   $12, $zero, $12
+    pmaxh   $14, $zero, $14
+    ppacb   $8, $12, $8
+    ppacb   $10, $14, $10
     addiu   $v0, $v0, -1
-    sq      $t0,  0($a0)
-    sq      $t2, 64($a0)
+    sq      $8,  0($a0)
+    sq      $10, 64($a0)
     bgtzl   $v0, 1b
     addiu   $a0, $a0, 16
     jr      $ra
@@ -165,47 +165,47 @@ _dsp_pack_addY:  # a0 - apDst, vi1 - vuMem, v0 - 255
     vlqi    $vf6, ($vi1++)
     vlqi    $vf7, ($vi1++)
     vlqi    $vf8, ($vi1++)
-    qmfc2   $t0, $vf1
-    qmfc2   $t1, $vf2
-    qmfc2   $t2, $vf3
-    qmfc2   $t3, $vf4
-    qmfc2   $t4, $vf5
-    qmfc2   $t5, $vf6
-    qmfc2   $t6, $vf7
-    qmfc2   $t7, $vf8
-    ppach   $t0, $t1, $t0
-    ld      $t1,  0($a0)
-    ppach   $t2, $t3, $t2
-    pextlb  $t1, $zero, $t1
-    ld      $t3, 16($a0)
-    ppach   $t4, $t5, $t4
-    pextlb  $t3, $zero, $t3
-    ld      $t5, 32($a0)
-    ppach   $t6, $t7, $t6
-    pextlb  $t5, $zero, $t5
-    ld      $t7, 48($a0)
-    pextlb  $t7, $zero, $t7
-    paddh   $t0, $t1, $t0
-    paddh   $t2, $t3, $t2
-    paddh   $t4, $t5, $t4
-    paddh   $t6, $t7, $t6
-    pmaxh   $t0, $zero, $t0
-    pmaxh   $t2, $zero, $t2
-    pmaxh   $t4, $zero, $t4
-    pmaxh   $t6, $zero, $t6
-    pminh   $t0, $v0, $t0
-    pminh   $t2, $v0, $t2
-    pminh   $t4, $v0, $t4
-    pminh   $t6, $v0, $t6
-    ppacb   $t0, $zero, $t0
-    ppacb   $t2, $zero, $t2
-    ppacb   $t4, $zero, $t4
-    ppacb   $t6, $zero, $t6
-    sd      $t0,  0($a0)
-    sd      $t2, 16($a0)
+    qmfc2   $8, $vf1
+    qmfc2   $9, $vf2
+    qmfc2   $10, $vf3
+    qmfc2   $11, $vf4
+    qmfc2   $12, $vf5
+    qmfc2   $13, $vf6
+    qmfc2   $14, $vf7
+    qmfc2   $15, $vf8
+    ppach   $8, $9, $8
+    ld      $9,  0($a0)
+    ppach   $10, $11, $10
+    pextlb  $9, $zero, $9
+    ld      $11, 16($a0)
+    ppach   $12, $13, $12
+    pextlb  $11, $zero, $11
+    ld      $13, 32($a0)
+    ppach   $14, $15, $14
+    pextlb  $13, $zero, $13
+    ld      $15, 48($a0)
+    pextlb  $15, $zero, $15
+    paddh   $8, $9, $8
+    paddh   $10, $11, $10
+    paddh   $12, $13, $12
+    paddh   $14, $15, $14
+    pmaxh   $8, $zero, $8
+    pmaxh   $10, $zero, $10
+    pmaxh   $12, $zero, $12
+    pmaxh   $14, $zero, $14
+    pminh   $8, $v0, $8
+    pminh   $10, $v0, $10
+    pminh   $12, $v0, $12
+    pminh   $14, $v0, $14
+    ppacb   $8, $zero, $8
+    ppacb   $10, $zero, $10
+    ppacb   $12, $zero, $12
+    ppacb   $14, $zero, $14
+    sd      $8,  0($a0)
+    sd      $10, 16($a0)
     addu    $at, $at, -1
-    sd      $t4, 32($a0)
-    sd      $t6, 48($a0)
+    sd      $12, 32($a0)
+    sd      $14, 48($a0)
     bgtz    $at, 1b
     addiu   $a0, $a0, 64
     jr      $ra
@@ -221,47 +221,47 @@ _dsp_pack_addC:  # a0 - apDst, vi1 - vuMem, v0 - 255
     vlqi    $vf6, ($vi1++)
     vlqi    $vf7, ($vi1++)
     vlqi    $vf8, ($vi1++)
-    qmfc2   $t0, $vf1
-    qmfc2   $t1, $vf2
-    qmfc2   $t2, $vf3
-    qmfc2   $t3, $vf4
-    qmfc2   $t4, $vf5
-    qmfc2   $t5, $vf6
-    qmfc2   $t6, $vf7
-    qmfc2   $t7, $vf8
-    ppach   $t0, $t1, $t0
-    ld      $t1,  0($a0)
-    ppach   $t2, $t3, $t2
-    pextlb  $t1, $zero, $t1
-    ld      $t3,  8($a0)
-    ppach   $t4, $t5, $t4
-    pextlb  $t3, $zero, $t3
-    ld      $t5, 16($a0)
-    ppach   $t6, $t7, $t6
-    pextlb  $t5, $zero, $t5
-    ld      $t7, 24($a0)
-    pextlb  $t7, $zero, $t7
-    paddh   $t0, $t1, $t0
-    paddh   $t2, $t3, $t2
-    paddh   $t4, $t5, $t4
-    paddh   $t6, $t7, $t6
-    pmaxh   $t0, $zero, $t0
-    pmaxh   $t2, $zero, $t2
-    pmaxh   $t4, $zero, $t4
-    pmaxh   $t6, $zero, $t6
-    pminh   $t0, $v0, $t0
-    pminh   $t2, $v0, $t2
-    pminh   $t4, $v0, $t4
-    pminh   $t6, $v0, $t6
-    ppacb   $t0, $zero, $t0
-    ppacb   $t2, $zero, $t2
-    ppacb   $t4, $zero, $t4
-    ppacb   $t6, $zero, $t6
-    sd      $t0,  0($a0)
-    sd      $t2,  8($a0)
+    qmfc2   $8, $vf1
+    qmfc2   $9, $vf2
+    qmfc2   $10, $vf3
+    qmfc2   $11, $vf4
+    qmfc2   $12, $vf5
+    qmfc2   $13, $vf6
+    qmfc2   $14, $vf7
+    qmfc2   $15, $vf8
+    ppach   $8, $9, $8
+    ld      $9,  0($a0)
+    ppach   $10, $11, $10
+    pextlb  $9, $zero, $9
+    ld      $11,  8($a0)
+    ppach   $12, $13, $12
+    pextlb  $11, $zero, $11
+    ld      $13, 16($a0)
+    ppach   $14, $15, $14
+    pextlb  $13, $zero, $13
+    ld      $15, 24($a0)
+    pextlb  $15, $zero, $15
+    paddh   $8, $9, $8
+    paddh   $10, $11, $10
+    paddh   $12, $13, $12
+    paddh   $14, $15, $14
+    pmaxh   $8, $zero, $8
+    pmaxh   $10, $zero, $10
+    pmaxh   $12, $zero, $12
+    pmaxh   $14, $zero, $14
+    pminh   $8, $v0, $8
+    pminh   $10, $v0, $10
+    pminh   $12, $v0, $12
+    pminh   $14, $v0, $14
+    ppacb   $8, $zero, $8
+    ppacb   $10, $zero, $10
+    ppacb   $12, $zero, $12
+    ppacb   $14, $zero, $14
+    sd      $8,  0($a0)
+    sd      $10,  8($a0)
     addu    $at, $at, -1
-    sd      $t4, 16($a0)
-    sd      $t6, 24($a0)
+    sd      $12, 16($a0)
+    sd      $14, 24($a0)
     bgtz    $at, 1b
     addiu   $a0, $a0, 32
     jr      $ra
@@ -318,16 +318,16 @@ DSP_PutPixels16:
     mtsab   $a2, 0
     addu    $v0, $v0, $a1
 1:
-    lq      $t2,   0($v0)
-    lq      $t3, 384($v0)
+    lq      $10,   0($v0)
+    lq      $11, 384($v0)
     addiu   $v0, $v0, 16
     addiu   $v1, $v1, -1
     addiu   $a0, $a0, 16
-    qfsrv   $t2, $t3, $t2
+    qfsrv   $10, $11, $10
     bgtz    $v1, 1b
-    sq      $t2, -16($a0)
+    sq      $10, -16($a0)
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -339,22 +339,22 @@ DSP_PutPixels8:
     mtsab   $a2, 0
     addu    $v0, $v0, $a1
 1:
-    ld      $t3,   0($v0)
-    ld      $t5,  64($v0)
-    ld      $t4, 384($v0)
-    ld      $t6, 448($v0)
+    ld      $11,   0($v0)
+    ld      $13,  64($v0)
+    ld      $12, 384($v0)
+    ld      $14, 448($v0)
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
-    qfsrv   $t3, $t3, $t3
-    qfsrv   $t5, $t5, $t5
-    sd      $t3,  0($a0)
-    sd      $t5, 64($a0)
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
+    qfsrv   $11, $11, $11
+    qfsrv   $13, $13, $13
+    sd      $11,  0($a0)
+    sd      $13, 64($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 8
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -364,34 +364,34 @@ DSP_PutPixels16X:
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     addu    $v0, $v0, $a1
-    pnor    $t6, $zero, $zero
-    psrlh   $t6, $t6, 15
+    pnor    $14, $zero, $zero
+    psrlh   $14, $14, 15
 1:
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     mtsab   $a2, 0
     addiu   $a0, $a0, 16
-    qfsrv   $t3, $t2, $t1
-    qfsrv   $t4, $t1, $t2
-    pextlb  $t1, $zero, $t3
+    qfsrv   $11, $10, $9
+    qfsrv   $12, $9, $10
+    pextlb  $9, $zero, $11
     addiu   $v1, $v1, -1
-    pextub  $t2, $zero, $t3
+    pextub  $10, $zero, $11
     mtsab   $zero, 1
-    qfsrv   $t4, $t4, $t3
-    pextlb  $t3, $zero, $t4
-    pextub  $t4, $zero, $t4
-    paddh   $t1, $t1, $t3
-    paddh   $t2, $t2, $t4
-    paddh   $t1, $t1, $t6
-    paddh   $t2, $t2, $t6
-    psrlh   $t1, $t1, 1
-    psrlh   $t2, $t2, 1
+    qfsrv   $12, $12, $11
+    pextlb  $11, $zero, $12
+    pextub  $12, $zero, $12
+    paddh   $9, $9, $11
+    paddh   $10, $10, $12
+    paddh   $9, $9, $14
+    paddh   $10, $10, $14
+    psrlh   $9, $9, 1
+    psrlh   $10, $10, 1
     addiu   $v0, $v0, 16
-    ppacb   $t1, $t2, $t1
+    ppacb   $9, $10, $9
     bgtz    $v1, 1b
-    sq      $t1, -16($a0)
+    sq      $9, -16($a0)
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -404,39 +404,39 @@ DSP_PutPixels8X:
     pnor    $t8, $zero, $zero
     psrlh   $t8, $t8, 15
 1:
-    ld      $t3,   0($v0)
-    ld      $t5,  64($v0)
-    ld      $t4, 384($v0)
-    ld      $t6, 448($v0)
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
+    ld      $11,   0($v0)
+    ld      $13,  64($v0)
+    ld      $12, 384($v0)
+    ld      $14, 448($v0)
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
     mtsab   $a2, 0
-    qfsrv   $t3, $t3, $t3
-    qfsrv   $t5, $t5, $t5
+    qfsrv   $11, $11, $11
+    qfsrv   $13, $13, $13
     addiu   $at, $zero, 1
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
     mtsab   $at, 0
-    qfsrv   $t4, $t3, $t3
-    qfsrv   $t6, $t5, $t5
-    pextlb  $t3, $zero, $t3
-    pextlb  $t5, $zero, $t5
-    pextlb  $t4, $zero, $t4
-    pextlb  $t6, $zero, $t6
-    paddh   $t3, $t3, $t4
-    paddh   $t5, $t5, $t6
-    paddh   $t3, $t3, $t8
-    paddh   $t5, $t5, $t8
-    psrlh   $t3, $t3, 1
-    psrlh   $t5, $t5, 1
-    ppacb   $t3, $zero, $t3
-    ppacb   $t5, $zero, $t5
-    sd      $t3,  0($a0)
-    sd      $t5, 64($a0)
+    qfsrv   $12, $11, $11
+    qfsrv   $14, $13, $13
+    pextlb  $11, $zero, $11
+    pextlb  $13, $zero, $13
+    pextlb  $12, $zero, $12
+    pextlb  $14, $zero, $14
+    paddh   $11, $11, $12
+    paddh   $13, $13, $14
+    paddh   $11, $11, $t8
+    paddh   $13, $13, $t8
+    psrlh   $11, $11, 1
+    psrlh   $13, $13, 1
+    ppacb   $11, $zero, $11
+    ppacb   $13, $zero, $13
+    sd      $11,  0($a0)
+    sd      $13, 64($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 8
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -447,40 +447,40 @@ DSP_PutPixels16Y:
     sll     $v0, $a3, 4
     mtsab   $a2, 0
     addu    $v0, $v0, $a1
-    pnor    $t6, $zero, $zero
-    psrlh   $t6, $t6, 15
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    pnor    $14, $zero, $zero
+    psrlh   $14, $14, 15
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     addiu   $v0, $v0, 16
     addiu   $v1, $v1, -1
-    qfsrv   $t1, $t2, $t1
-    pextub  $t2, $zero, $t1
-    pextlb  $t1, $zero, $t1
+    qfsrv   $9, $10, $9
+    pextub  $10, $zero, $9
+    pextlb  $9, $zero, $9
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    lq      $t3,   0($v0)
-    lq      $t4, 384($v0)
+    lq      $11,   0($v0)
+    lq      $12, 384($v0)
     addiu   $v0, $v0, 16
     addiu   $a0, $a0, 16
     addiu   $v1, $v1, -1
-    qfsrv   $t3, $t4, $t3
-    pextub  $t4, $zero, $t3
-    pextlb  $t3, $zero, $t3
-    paddh   $t7, $t3, $t1
-    paddh   $t8, $t4, $t2
-    por     $t1, $zero, $t3
-    por     $t2, $zero, $t4
-    paddh   $t7, $t7, $t6
-    paddh   $t8, $t8, $t6
-    psrlh   $t7, $t7, 1
+    qfsrv   $11, $12, $11
+    pextub  $12, $zero, $11
+    pextlb  $11, $zero, $11
+    paddh   $15, $11, $9
+    paddh   $t8, $12, $10
+    por     $9, $zero, $11
+    por     $10, $zero, $12
+    paddh   $15, $15, $14
+    paddh   $t8, $t8, $14
+    psrlh   $15, $15, 1
     psrlh   $t8, $t8, 1
-    ppacb   $t7, $t8, $t7
+    ppacb   $15, $t8, $15
     bgtz    $v1, 1b
-    sq      $t7, -16($a0)
+    sq      $15, -16($a0)
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -493,50 +493,50 @@ DSP_PutPixels8Y:
     addu    $v0, $v0, $a1
     pnor    $t9, $zero, $zero
     psrlh   $t9, $t9, 15
-    ld      $t3,   0($v0)
-    ld      $t5,  64($v0)
-    ld      $t4, 384($v0)
-    ld      $t6, 448($v0)
+    ld      $11,   0($v0)
+    ld      $13,  64($v0)
+    ld      $12, 384($v0)
+    ld      $14, 448($v0)
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
-    qfsrv   $t3, $t3, $t3
-    qfsrv   $t5, $t5, $t5
-    pextlb  $t3, $zero, $t3
-    pextlb  $t4, $zero, $t5
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
+    qfsrv   $11, $11, $11
+    qfsrv   $13, $13, $13
+    pextlb  $11, $zero, $11
+    pextlb  $12, $zero, $13
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    ld      $t5,   0($v0)
-    ld      $t7,  64($v0)
-    ld      $t6, 384($v0)
+    ld      $13,   0($v0)
+    ld      $15,  64($v0)
+    ld      $14, 384($v0)
     ld      $t8, 448($v0)
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
-    pcpyld  $t5, $t6, $t5
-    pcpyld  $t7, $t8, $t7
-    qfsrv   $t5, $t5, $t5
-    qfsrv   $t7, $t7, $t7
-    pextlb  $t5, $zero, $t5
-    pextlb  $t6, $zero, $t7
-    paddh   $t7, $t5, $t3
-    paddh   $t8, $t6, $t4
-    por     $t3, $zero, $t5
-    por     $t4, $zero, $t6
-    paddh   $t7, $t7, $t9
+    pcpyld  $13, $14, $13
+    pcpyld  $15, $t8, $15
+    qfsrv   $13, $13, $13
+    qfsrv   $15, $15, $15
+    pextlb  $13, $zero, $13
+    pextlb  $14, $zero, $15
+    paddh   $15, $13, $11
+    paddh   $t8, $14, $12
+    por     $11, $zero, $13
+    por     $12, $zero, $14
+    paddh   $15, $15, $t9
     paddh   $t8, $t8, $t9
-    psrlh   $t7, $t7, 1
+    psrlh   $15, $15, 1
     psrlh   $t8, $t8, 1
-    ppacb   $t7, $zero, $t7
+    ppacb   $15, $zero, $15
     ppacb   $t8, $zero, $t8
-    sd      $t7,  0($a0)
+    sd      $15,  0($a0)
     sd      $t8, 64($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 8
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -549,54 +549,54 @@ DSP_PutPixels16XY:
     pnor    $t8, $zero, $zero
     psrlh   $t8, $t8, 15
     psllh   $t8, $t8, 1
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     addiu   $v0, $v0, 16
     mtsab   $a2, 0
-    qfsrv   $t3, $t2, $t1
-    qfsrv   $t4, $t1, $t2
-    pextlb  $t1, $zero, $t3
+    qfsrv   $11, $10, $9
+    qfsrv   $12, $9, $10
+    pextlb  $9, $zero, $11
     addiu   $v1, $v1, -1
-    pextub  $t2, $zero, $t3
+    pextub  $10, $zero, $11
     mtsab   $zero, 1
-    qfsrv   $t4, $t4, $t3
-    pextlb  $t3, $zero, $t4
-    pextub  $t4, $zero, $t4
-    paddh   $t1, $t1, $t3
-    paddh   $t2, $t2, $t4
+    qfsrv   $12, $12, $11
+    pextlb  $11, $zero, $12
+    pextub  $12, $zero, $12
+    paddh   $9, $9, $11
+    paddh   $10, $10, $12
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    lq      $t3,   0($v0)
-    lq      $t4, 384($v0)
+    lq      $11,   0($v0)
+    lq      $12, 384($v0)
     mtsab   $a2, 0
     addiu   $v0, $v0, 16
     addiu   $a0, $a0, 16
-    qfsrv   $t5, $t4, $t3
-    qfsrv   $t6, $t3, $t4
-    pextlb  $t3, $zero, $t5
+    qfsrv   $13, $12, $11
+    qfsrv   $14, $11, $12
+    pextlb  $11, $zero, $13
     addiu   $v1, $v1, -1
-    pextub  $t4, $zero, $t5
+    pextub  $12, $zero, $13
     mtsab   $zero, 1
-    qfsrv   $t6, $t6, $t5
-    pextlb  $t5, $zero, $t6
-    pextub  $t6, $zero, $t6
-    paddh   $t3, $t3, $t5
-    paddh   $t4, $t4, $t6
-    paddh   $t5, $t1, $t3
-    paddh   $t6, $t2, $t4
-    por     $t1, $zero, $t3
-    por     $t2, $zero, $t4
-    paddh   $t5, $t5, $t8
-    paddh   $t6, $t6, $t8
-    psrlh   $t5, $t5, 2
-    psrlh   $t6, $t6, 2
-    ppacb   $t5, $t6, $t5
+    qfsrv   $14, $14, $13
+    pextlb  $13, $zero, $14
+    pextub  $14, $zero, $14
+    paddh   $11, $11, $13
+    paddh   $12, $12, $14
+    paddh   $13, $9, $11
+    paddh   $14, $10, $12
+    por     $9, $zero, $11
+    por     $10, $zero, $12
+    paddh   $13, $13, $t8
+    paddh   $14, $14, $t8
+    psrlh   $13, $13, 2
+    psrlh   $14, $14, 2
+    ppacb   $13, $14, $13
     bgtz    $v1, 1b
-    sq      $t5, -16($a0)
+    sq      $13, -16($a0)
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -610,68 +610,68 @@ DSP_PutPixels8XY:
     pnor    $t9, $zero, $zero
     psrlh   $t9, $t9, 15
     psllh   $t9, $t9, 1
-    ld      $t3,   0($v0)
-    ld      $t5,  64($v0)
-    ld      $t4, 384($v0)
-    ld      $t6, 448($v0)
+    ld      $11,   0($v0)
+    ld      $13,  64($v0)
+    ld      $12, 384($v0)
+    ld      $14, 448($v0)
     mtsab   $a2, 0
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
-    qfsrv   $t3, $t3, $t3
-    qfsrv   $t5, $t5, $t5
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
+    qfsrv   $11, $11, $11
+    qfsrv   $13, $13, $13
     addiu   $at, $zero, 1
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
     mtsab   $at, 0
-    qfsrv   $t4, $t3, $t3
-    qfsrv   $t6, $t5, $t5
-    pextlb  $t3, $zero, $t3
-    pextlb  $t5, $zero, $t5
-    pextlb  $t4, $zero, $t4
-    pextlb  $t6, $zero, $t6
-    paddh   $t3, $t3, $t4
-    paddh   $t4, $t5, $t6
+    qfsrv   $12, $11, $11
+    qfsrv   $14, $13, $13
+    pextlb  $11, $zero, $11
+    pextlb  $13, $zero, $13
+    pextlb  $12, $zero, $12
+    pextlb  $14, $zero, $14
+    paddh   $11, $11, $12
+    paddh   $12, $13, $14
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    ld      $t5,   0($v0)
-    ld      $t7,  64($v0)
-    ld      $t6, 384($v0)
+    ld      $13,   0($v0)
+    ld      $15,  64($v0)
+    ld      $14, 384($v0)
     ld      $t8, 448($v0)
     mtsab   $a2, 0
-    pcpyld  $t5, $t6, $t5
-    pcpyld  $t7, $t8, $t7
-    qfsrv   $t5, $t5, $t5
-    qfsrv   $t7, $t7, $t7
+    pcpyld  $13, $14, $13
+    pcpyld  $15, $t8, $15
+    qfsrv   $13, $13, $13
+    qfsrv   $15, $15, $15
     addiu   $at, $zero, 1
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
     mtsab   $at, 0
-    qfsrv   $t6, $t5, $t5
-    qfsrv   $t8, $t7, $t7
-    pextlb  $t5, $zero, $t5
-    pextlb  $t7, $zero, $t7
-    pextlb  $t6, $zero, $t6
+    qfsrv   $14, $13, $13
+    qfsrv   $t8, $15, $15
+    pextlb  $13, $zero, $13
+    pextlb  $15, $zero, $15
+    pextlb  $14, $zero, $14
     pextlb  $t8, $zero, $t8
-    paddh   $t5, $t5, $t6
-    paddh   $t6, $t7, $t8
-    paddh   $t7, $t3, $t5
-    paddh   $t8, $t4, $t6
-    por     $t3, $zero, $t5
-    por     $t4, $zero, $t6
-    paddh   $t7, $t7, $t9
+    paddh   $13, $13, $14
+    paddh   $14, $15, $t8
+    paddh   $15, $11, $13
+    paddh   $t8, $12, $14
+    por     $11, $zero, $13
+    por     $12, $zero, $14
+    paddh   $15, $15, $t9
     paddh   $t8, $t8, $t9
-    psrlh   $t7, $t7, 2
+    psrlh   $15, $15, 2
     psrlh   $t8, $t8, 2
-    ppacb   $t7, $zero, $t7
+    ppacb   $15, $zero, $15
     ppacb   $t8, $zero, $t8
-    sd      $t7,  0($a0)
+    sd      $15,  0($a0)
     sd      $t8, 64($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 8
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -682,29 +682,29 @@ DSP_PutNoRndPixels16X:
     sll     $v0, $a3, 4
     addu    $v0, $v0, $a1
 1:
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     mtsab   $a2, 0
     addiu   $a0, $a0, 16
-    qfsrv   $t3, $t2, $t1
-    qfsrv   $t4, $t1, $t2
-    pextlb  $t1, $zero, $t3
+    qfsrv   $11, $10, $9
+    qfsrv   $12, $9, $10
+    pextlb  $9, $zero, $11
     addiu   $v1, $v1, -1
-    pextub  $t2, $zero, $t3
+    pextub  $10, $zero, $11
     mtsab   $zero, 1
-    qfsrv   $t4, $t4, $t3
-    pextlb  $t3, $zero, $t4
-    pextub  $t4, $zero, $t4
-    paddh   $t1, $t1, $t3
-    paddh   $t2, $t2, $t4
-    psrlh   $t1, $t1, 1
-    psrlh   $t2, $t2, 1
+    qfsrv   $12, $12, $11
+    pextlb  $11, $zero, $12
+    pextub  $12, $zero, $12
+    paddh   $9, $9, $11
+    paddh   $10, $10, $12
+    psrlh   $9, $9, 1
+    psrlh   $10, $10, 1
     addiu   $v0, $v0, 16
-    ppacb   $t1, $t2, $t1
+    ppacb   $9, $10, $9
     bgtz    $v1, 1b
-    sq      $t1, -16($a0)
+    sq      $9, -16($a0)
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -715,37 +715,37 @@ DSP_PutNoRndPixels8X:
     sll     $v0, $a3, 3
     addu    $v0, $v0, $a1
 1:
-    ld      $t3,   0($v0)
-    ld      $t5,  64($v0)
-    ld      $t4, 384($v0)
-    ld      $t6, 448($v0)
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
+    ld      $11,   0($v0)
+    ld      $13,  64($v0)
+    ld      $12, 384($v0)
+    ld      $14, 448($v0)
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
     mtsab   $a2, 0
-    qfsrv   $t3, $t3, $t3
-    qfsrv   $t5, $t5, $t5
+    qfsrv   $11, $11, $11
+    qfsrv   $13, $13, $13
     addiu   $at, $zero, 1
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
     mtsab   $at, 0
-    qfsrv   $t4, $t3, $t3
-    qfsrv   $t6, $t5, $t5
-    pextlb  $t3, $zero, $t3
-    pextlb  $t5, $zero, $t5
-    pextlb  $t4, $zero, $t4
-    pextlb  $t6, $zero, $t6
-    paddh   $t3, $t3, $t4
-    paddh   $t5, $t5, $t6
-    psrlh   $t3, $t3, 1
-    psrlh   $t5, $t5, 1
-    ppacb   $t3, $zero, $t3
-    ppacb   $t5, $zero, $t5
-    sd      $t3,  0($a0)
-    sd      $t5, 64($a0)
+    qfsrv   $12, $11, $11
+    qfsrv   $14, $13, $13
+    pextlb  $11, $zero, $11
+    pextlb  $13, $zero, $13
+    pextlb  $12, $zero, $12
+    pextlb  $14, $zero, $14
+    paddh   $11, $11, $12
+    paddh   $13, $13, $14
+    psrlh   $11, $11, 1
+    psrlh   $13, $13, 1
+    ppacb   $11, $zero, $11
+    ppacb   $13, $zero, $13
+    sd      $11,  0($a0)
+    sd      $13, 64($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 8
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -756,36 +756,36 @@ DSP_PutNoRndPixels16Y:
     sll     $v0, $a3, 4
     mtsab   $a2, 0
     addu    $v0, $v0, $a1
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     addiu   $v0, $v0, 16
     addiu   $v1, $v1, -1
-    qfsrv   $t1, $t2, $t1
-    pextub  $t2, $zero, $t1
-    pextlb  $t1, $zero, $t1
+    qfsrv   $9, $10, $9
+    pextub  $10, $zero, $9
+    pextlb  $9, $zero, $9
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    lq      $t3,   0($v0)
-    lq      $t4, 384($v0)
+    lq      $11,   0($v0)
+    lq      $12, 384($v0)
     addiu   $v0, $v0, 16
     addiu   $a0, $a0, 16
     addiu   $v1, $v1, -1
-    qfsrv   $t3, $t4, $t3
-    pextub  $t4, $zero, $t3
-    pextlb  $t3, $zero, $t3
-    paddh   $t7, $t3, $t1
-    paddh   $t8, $t4, $t2
-    por     $t1, $zero, $t3
-    por     $t2, $zero, $t4
-    psrlh   $t7, $t7, 1
+    qfsrv   $11, $12, $11
+    pextub  $12, $zero, $11
+    pextlb  $11, $zero, $11
+    paddh   $15, $11, $9
+    paddh   $t8, $12, $10
+    por     $9, $zero, $11
+    por     $10, $zero, $12
+    psrlh   $15, $15, 1
     psrlh   $t8, $t8, 1
-    ppacb   $t7, $t8, $t7
+    ppacb   $15, $t8, $15
     bgtz    $v1, 1b
-    sq      $t7, -16($a0)
+    sq      $15, -16($a0)
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -796,48 +796,48 @@ DSP_PutNoRndPixels8Y:
     sll     $v0, $a3, 3
     mtsab   $a2, 0
     addu    $v0, $v0, $a1
-    ld      $t3,   0($v0)
-    ld      $t5,  64($v0)
-    ld      $t4, 384($v0)
-    ld      $t6, 448($v0)
+    ld      $11,   0($v0)
+    ld      $13,  64($v0)
+    ld      $12, 384($v0)
+    ld      $14, 448($v0)
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
-    qfsrv   $t3, $t3, $t3
-    qfsrv   $t5, $t5, $t5
-    pextlb  $t3, $zero, $t3
-    pextlb  $t4, $zero, $t5
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
+    qfsrv   $11, $11, $11
+    qfsrv   $13, $13, $13
+    pextlb  $11, $zero, $11
+    pextlb  $12, $zero, $13
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    ld      $t5,   0($v0)
-    ld      $t7,  64($v0)
-    ld      $t6, 384($v0)
+    ld      $13,   0($v0)
+    ld      $15,  64($v0)
+    ld      $14, 384($v0)
     ld      $t8, 448($v0)
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
-    pcpyld  $t5, $t6, $t5
-    pcpyld  $t7, $t8, $t7
-    qfsrv   $t5, $t5, $t5
-    qfsrv   $t7, $t7, $t7
-    pextlb  $t5, $zero, $t5
-    pextlb  $t6, $zero, $t7
-    paddh   $t7, $t5, $t3
-    paddh   $t8, $t6, $t4
-    por     $t3, $zero, $t5
-    por     $t4, $zero, $t6
-    psrlh   $t7, $t7, 1
+    pcpyld  $13, $14, $13
+    pcpyld  $15, $t8, $15
+    qfsrv   $13, $13, $13
+    qfsrv   $15, $15, $15
+    pextlb  $13, $zero, $13
+    pextlb  $14, $zero, $15
+    paddh   $15, $13, $11
+    paddh   $t8, $14, $12
+    por     $11, $zero, $13
+    por     $12, $zero, $14
+    psrlh   $15, $15, 1
     psrlh   $t8, $t8, 1
-    ppacb   $t7, $zero, $t7
+    ppacb   $15, $zero, $15
     ppacb   $t8, $zero, $t8
-    sd      $t7,  0($a0)
+    sd      $15,  0($a0)
     sd      $t8, 64($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 8
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -849,54 +849,54 @@ DSP_PutNoRndPixels16XY:
     addu    $v0, $v0, $a1
     pnor    $t8, $zero, $zero
     psrlh   $t8, $t8, 15
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     addiu   $v0, $v0, 16
     mtsab   $a2, 0
-    qfsrv   $t3, $t2, $t1
-    qfsrv   $t4, $t1, $t2
-    pextlb  $t1, $zero, $t3
+    qfsrv   $11, $10, $9
+    qfsrv   $12, $9, $10
+    pextlb  $9, $zero, $11
     addiu   $v1, $v1, -1
-    pextub  $t2, $zero, $t3
+    pextub  $10, $zero, $11
     mtsab   $zero, 1
-    qfsrv   $t4, $t4, $t3
-    pextlb  $t3, $zero, $t4
-    pextub  $t4, $zero, $t4
-    paddh   $t1, $t1, $t3
-    paddh   $t2, $t2, $t4
+    qfsrv   $12, $12, $11
+    pextlb  $11, $zero, $12
+    pextub  $12, $zero, $12
+    paddh   $9, $9, $11
+    paddh   $10, $10, $12
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    lq      $t3,   0($v0)
-    lq      $t4, 384($v0)
+    lq      $11,   0($v0)
+    lq      $12, 384($v0)
     addiu   $v0, $v0, 16
     mtsab   $a2, 0
     addiu   $a0, $a0, 16
-    qfsrv   $t5, $t4, $t3
-    qfsrv   $t6, $t3, $t4
-    pextlb  $t3, $zero, $t5
+    qfsrv   $13, $12, $11
+    qfsrv   $14, $11, $12
+    pextlb  $11, $zero, $13
     addiu   $v1, $v1, -1
-    pextub  $t4, $zero, $t5
+    pextub  $12, $zero, $13
     mtsab   $zero, 1
-    qfsrv   $t6, $t6, $t5
-    pextlb  $t5, $zero, $t6
-    pextub  $t6, $zero, $t6
-    paddh   $t3, $t3, $t5
-    paddh   $t4, $t4, $t6
-    paddh   $t5, $t1, $t3
-    paddh   $t6, $t2, $t4
-    por     $t1, $zero, $t3
-    por     $t2, $zero, $t4
-    paddh   $t5, $t5, $t8
-    paddh   $t6, $t6, $t8
-    psrlh   $t5, $t5, 2
-    psrlh   $t6, $t6, 2
-    ppacb   $t5, $t6, $t5
+    qfsrv   $14, $14, $13
+    pextlb  $13, $zero, $14
+    pextub  $14, $zero, $14
+    paddh   $11, $11, $13
+    paddh   $12, $12, $14
+    paddh   $13, $9, $11
+    paddh   $14, $10, $12
+    por     $9, $zero, $11
+    por     $10, $zero, $12
+    paddh   $13, $13, $t8
+    paddh   $14, $14, $t8
+    psrlh   $13, $13, 2
+    psrlh   $14, $14, 2
+    ppacb   $13, $14, $13
     bgtz    $v1, 1b
-    sq      $t5, -16($a0)
+    sq      $13, -16($a0)
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -909,68 +909,68 @@ DSP_PutNoRndPixels8XY:
     addu    $v0, $v0, $a1
     pnor    $t9, $zero, $zero
     psrlh   $t9, $t9, 15
-    ld      $t3,   0($v0)
-    ld      $t5,  64($v0)
-    ld      $t4, 384($v0)
-    ld      $t6, 448($v0)
+    ld      $11,   0($v0)
+    ld      $13,  64($v0)
+    ld      $12, 384($v0)
+    ld      $14, 448($v0)
     mtsab   $a2, 0
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
-    qfsrv   $t3, $t3, $t3
-    qfsrv   $t5, $t5, $t5
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
+    qfsrv   $11, $11, $11
+    qfsrv   $13, $13, $13
     addiu   $at, $zero, 1
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
     mtsab   $at, 0
-    qfsrv   $t4, $t3, $t3
-    qfsrv   $t6, $t5, $t5
-    pextlb  $t3, $zero, $t3
-    pextlb  $t5, $zero, $t5
-    pextlb  $t4, $zero, $t4
-    pextlb  $t6, $zero, $t6
-    paddh   $t3, $t3, $t4
-    paddh   $t4, $t5, $t6
+    qfsrv   $12, $11, $11
+    qfsrv   $14, $13, $13
+    pextlb  $11, $zero, $11
+    pextlb  $13, $zero, $13
+    pextlb  $12, $zero, $12
+    pextlb  $14, $zero, $14
+    paddh   $11, $11, $12
+    paddh   $12, $13, $14
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    ld      $t5,   0($v0)
-    ld      $t7,  64($v0)
-    ld      $t6, 384($v0)
+    ld      $13,   0($v0)
+    ld      $15,  64($v0)
+    ld      $14, 384($v0)
     ld      $t8, 448($v0)
     mtsab   $a2, 0
-    pcpyld  $t5, $t6, $t5
-    pcpyld  $t7, $t8, $t7
-    qfsrv   $t5, $t5, $t5
-    qfsrv   $t7, $t7, $t7
+    pcpyld  $13, $14, $13
+    pcpyld  $15, $t8, $15
+    qfsrv   $13, $13, $13
+    qfsrv   $15, $15, $15
     addiu   $at, $zero, 1
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
     mtsab   $at, 0
-    qfsrv   $t6, $t5, $t5
-    qfsrv   $t8, $t7, $t7
-    pextlb  $t5, $zero, $t5
-    pextlb  $t7, $zero, $t7
-    pextlb  $t6, $zero, $t6
+    qfsrv   $14, $13, $13
+    qfsrv   $t8, $15, $15
+    pextlb  $13, $zero, $13
+    pextlb  $15, $zero, $15
+    pextlb  $14, $zero, $14
     pextlb  $t8, $zero, $t8
-    paddh   $t5, $t5, $t6
-    paddh   $t6, $t7, $t8
-    paddh   $t7, $t3, $t5
-    paddh   $t8, $t4, $t6
-    por     $t3, $zero, $t5
-    por     $t4, $zero, $t6
-    paddh   $t7, $t7, $t9
+    paddh   $13, $13, $14
+    paddh   $14, $15, $t8
+    paddh   $15, $11, $13
+    paddh   $t8, $12, $14
+    por     $11, $zero, $13
+    por     $12, $zero, $14
+    paddh   $15, $15, $t9
     paddh   $t8, $t8, $t9
-    psrlh   $t7, $t7, 2
+    psrlh   $15, $15, 2
     psrlh   $t8, $t8, 2
-    ppacb   $t7, $zero, $t7
+    ppacb   $15, $zero, $15
     ppacb   $t8, $zero, $t8
-    sd      $t7,  0($a0)
+    sd      $15,  0($a0)
     sd      $t8, 64($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 8
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -981,31 +981,31 @@ DSP_AvgPixels16:
     sll     $v0, $a3, 4
     mtsab   $a2, 0
     addu    $v0, $v0, $a1
-    pnor    $t6, $zero, $zero
-    psrlh   $t6, $t6, 15
+    pnor    $14, $zero, $zero
+    psrlh   $14, $14, 15
 1:
-    lq      $t2,   0($v0)
-    lq      $t3, 384($v0)
+    lq      $10,   0($v0)
+    lq      $11, 384($v0)
     addiu   $v0, $v0, 16
     addiu   $a0, $a0, 16
     addiu   $v1, $v1, -1
-    lq      $t4, -16($a0)
-    qfsrv   $t2, $t3, $t2
-    pextub  $t3, $zero, $t2
-    pextlb  $t2, $zero, $t2
-    pextub  $t5, $zero, $t4
-    pextlb  $t4, $zero, $t4
-    paddh   $t3, $t3, $t5
-    paddh   $t2, $t2, $t4
-    paddh   $t3, $t3, $t6
-    paddh   $t2, $t2, $t6
-    psrlh   $t3, $t3, 1
-    psrlh   $t2, $t2, 1
-    ppacb   $t2, $t3, $t2
+    lq      $12, -16($a0)
+    qfsrv   $10, $11, $10
+    pextub  $11, $zero, $10
+    pextlb  $10, $zero, $10
+    pextub  $13, $zero, $12
+    pextlb  $12, $zero, $12
+    paddh   $11, $11, $13
+    paddh   $10, $10, $12
+    paddh   $11, $11, $14
+    paddh   $10, $10, $14
+    psrlh   $11, $11, 1
+    psrlh   $10, $10, 1
+    ppacb   $10, $11, $10
     bgtz    $v1, 1b
-    sq      $t2, -16($a0)
+    sq      $10, -16($a0)
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -1019,36 +1019,36 @@ DSP_AvgPixels8:
     pnor    $t9, $zero, $zero
     psrlh   $t9, $t9, 15
 1:
-    ld      $t3,   0($v0)
-    ld      $t5,  64($v0)
-    ld      $t4, 384($v0)
-    ld      $t6, 448($v0)
-    ld      $t7,   0($a0)
+    ld      $11,   0($v0)
+    ld      $13,  64($v0)
+    ld      $12, 384($v0)
+    ld      $14, 448($v0)
+    ld      $15,   0($a0)
     ld      $t8,  64($a0)
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
-    qfsrv   $t3, $t3, $t3
-    qfsrv   $t5, $t5, $t5
-    pextlb  $t3, $zero, $t3
-    pextlb  $t5, $zero, $t5
-    pextlb  $t7, $zero, $t7
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
+    qfsrv   $11, $11, $11
+    qfsrv   $13, $13, $13
+    pextlb  $11, $zero, $11
+    pextlb  $13, $zero, $13
+    pextlb  $15, $zero, $15
     pextlb  $t8, $zero, $t8
-    paddh   $t3, $t3, $t7
-    paddh   $t5, $t5, $t8
-    paddh   $t3, $t3, $t9
-    paddh   $t5, $t5, $t9
-    psrlh   $t3, $t3, 1
-    psrlh   $t5, $t5, 1
-    ppacb   $t3, $zero, $t3
-    ppacb   $t5, $zero, $t5
-    sd      $t3,  0($a0)
-    sd      $t5, 64($a0)
+    paddh   $11, $11, $15
+    paddh   $13, $13, $t8
+    paddh   $11, $11, $t9
+    paddh   $13, $13, $t9
+    psrlh   $11, $11, 1
+    psrlh   $13, $13, 1
+    ppacb   $11, $zero, $11
+    ppacb   $13, $zero, $13
+    sd      $11,  0($a0)
+    sd      $13, 64($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 8
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -1058,43 +1058,43 @@ DSP_AvgPixels16X:
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     addu    $v0, $v0, $a1
-    pnor    $t6, $zero, $zero
-    psrlh   $t6, $t6, 15
+    pnor    $14, $zero, $zero
+    psrlh   $14, $14, 15
 1:
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     mtsab   $a2, 0
     addiu   $a0, $a0, 16
-    qfsrv   $t3, $t2, $t1
-    qfsrv   $t4, $t1, $t2
-    pextlb  $t1, $zero, $t3
+    qfsrv   $11, $10, $9
+    qfsrv   $12, $9, $10
+    pextlb  $9, $zero, $11
     addiu   $v1, $v1, -1
-    lq      $t7,  -16($a0)
-    pextub  $t2, $zero, $t3
+    lq      $15,  -16($a0)
+    pextub  $10, $zero, $11
     mtsab   $zero, 1
-    qfsrv   $t4, $t4, $t3
-    pextlb  $t3, $zero, $t4
-    pextub  $t4, $zero, $t4
-    pextub  $t8, $zero, $t7
-    pextlb  $t7, $zero, $t7
-    paddh   $t1, $t1, $t3
-    paddh   $t2, $t2, $t4
-    paddh   $t1, $t1, $t6
-    paddh   $t2, $t2, $t6
-    psrlh   $t1, $t1, 1
-    psrlh   $t2, $t2, 1
-    paddh   $t1, $t1, $t7
-    paddh   $t2, $t2, $t8
-    paddh   $t1, $t1, $t6
-    paddh   $t2, $t2, $t6
-    psrlh   $t1, $t1, 1
-    psrlh   $t2, $t2, 1
+    qfsrv   $12, $12, $11
+    pextlb  $11, $zero, $12
+    pextub  $12, $zero, $12
+    pextub  $t8, $zero, $15
+    pextlb  $15, $zero, $15
+    paddh   $9, $9, $11
+    paddh   $10, $10, $12
+    paddh   $9, $9, $14
+    paddh   $10, $10, $14
+    psrlh   $9, $9, 1
+    psrlh   $10, $10, 1
+    paddh   $9, $9, $15
+    paddh   $10, $10, $t8
+    paddh   $9, $9, $14
+    paddh   $10, $10, $14
+    psrlh   $9, $9, 1
+    psrlh   $10, $10, 1
     addiu   $v0, $v0, 16
-    ppacb   $t1, $t2, $t1
+    ppacb   $9, $10, $9
     bgtz    $v1, 1b
-    sq      $t1, -16($a0)
+    sq      $9, -16($a0)
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -1107,49 +1107,49 @@ DSP_AvgPixels8X:
     pnor    $t8, $zero, $zero
     psrlh   $t8, $t8, 15
 1:
-    ld      $t3,   0($v0)
-    ld      $t5,  64($v0)
-    ld      $t4, 384($v0)
-    ld      $t6, 448($v0)
-    ld      $t1,   0($a0)
-    ld      $t2,  64($a0)
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
+    ld      $11,   0($v0)
+    ld      $13,  64($v0)
+    ld      $12, 384($v0)
+    ld      $14, 448($v0)
+    ld      $9,   0($a0)
+    ld      $10,  64($a0)
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
     mtsab   $a2, 0
-    qfsrv   $t3, $t3, $t3
-    qfsrv   $t5, $t5, $t5
+    qfsrv   $11, $11, $11
+    qfsrv   $13, $13, $13
     addiu   $at, $zero, 1
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
     mtsab   $at, 0
-    qfsrv   $t4, $t3, $t3
-    qfsrv   $t6, $t5, $t5
-    pextlb  $t3, $zero, $t3
-    pextlb  $t5, $zero, $t5
-    pextlb  $t4, $zero, $t4
-    pextlb  $t6, $zero, $t6
-    pextlb  $t1, $zero, $t1
-    pextlb  $t2, $zero, $t2
-    paddh   $t3, $t3, $t4
-    paddh   $t5, $t5, $t6
-    paddh   $t3, $t3, $t8
-    paddh   $t5, $t5, $t8
-    psrlh   $t3, $t3, 1
-    psrlh   $t5, $t5, 1
-    paddh   $t3, $t3, $t1
-    paddh   $t5, $t5, $t2
-    paddh   $t3, $t3, $t8
-    paddh   $t5, $t5, $t8
-    psrlh   $t3, $t3, 1
-    psrlh   $t5, $t5, 1
-    ppacb   $t3, $zero, $t3
-    ppacb   $t5, $zero, $t5
-    sd      $t3,  0($a0)
-    sd      $t5, 64($a0)
+    qfsrv   $12, $11, $11
+    qfsrv   $14, $13, $13
+    pextlb  $11, $zero, $11
+    pextlb  $13, $zero, $13
+    pextlb  $12, $zero, $12
+    pextlb  $14, $zero, $14
+    pextlb  $9, $zero, $9
+    pextlb  $10, $zero, $10
+    paddh   $11, $11, $12
+    paddh   $13, $13, $14
+    paddh   $11, $11, $t8
+    paddh   $13, $13, $t8
+    psrlh   $11, $11, 1
+    psrlh   $13, $13, 1
+    paddh   $11, $11, $9
+    paddh   $13, $13, $10
+    paddh   $11, $11, $t8
+    paddh   $13, $13, $t8
+    psrlh   $11, $11, 1
+    psrlh   $13, $13, 1
+    ppacb   $11, $zero, $11
+    ppacb   $13, $zero, $13
+    sd      $11,  0($a0)
+    sd      $13, 64($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 8
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -1160,49 +1160,49 @@ DSP_AvgPixels16Y:
     sll     $v0, $a3, 4
     mtsab   $a2, 0
     addu    $v0, $v0, $a1
-    pnor    $t6, $zero, $zero
-    psrlh   $t6, $t6, 15
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    pnor    $14, $zero, $zero
+    psrlh   $14, $14, 15
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     addiu   $v0, $v0, 16
     addiu   $v1, $v1, -1
-    qfsrv   $t1, $t2, $t1
-    pextub  $t2, $zero, $t1
-    pextlb  $t1, $zero, $t1
+    qfsrv   $9, $10, $9
+    pextub  $10, $zero, $9
+    pextlb  $9, $zero, $9
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    lq      $t3,   0($v0)
-    lq      $t4, 384($v0)
+    lq      $11,   0($v0)
+    lq      $12, 384($v0)
     addiu   $a0, $a0, 16
     addiu   $v0, $v0, 16
     addiu   $v1, $v1, -1
     lq      $at, -16($a0)
-    qfsrv   $t3, $t4, $t3
-    pextub  $t4, $zero, $t3
-    pextlb  $t3, $zero, $t3
-    paddh   $t7, $t3, $t1
-    paddh   $t8, $t4, $t2
-    por     $t1, $zero, $t3
-    por     $t2, $zero, $t4
-    pextlb  $t3, $zero, $at
-    pextub  $t4, $zero, $at
-    paddh   $t7, $t7, $t6
-    paddh   $t8, $t8, $t6
-    psrlh   $t7, $t7, 1
+    qfsrv   $11, $12, $11
+    pextub  $12, $zero, $11
+    pextlb  $11, $zero, $11
+    paddh   $15, $11, $9
+    paddh   $t8, $12, $10
+    por     $9, $zero, $11
+    por     $10, $zero, $12
+    pextlb  $11, $zero, $at
+    pextub  $12, $zero, $at
+    paddh   $15, $15, $14
+    paddh   $t8, $t8, $14
+    psrlh   $15, $15, 1
     psrlh   $t8, $t8, 1
-    paddh   $t7, $t7, $t3
-    paddh   $t8, $t8, $t4
-    paddh   $t7, $t7, $t6
-    paddh   $t8, $t8, $t6
-    psrlh   $t7, $t7, 1
+    paddh   $15, $15, $11
+    paddh   $t8, $t8, $12
+    paddh   $15, $15, $14
+    paddh   $t8, $t8, $14
+    psrlh   $15, $15, 1
     psrlh   $t8, $t8, 1
-    ppacb   $t7, $t8, $t7
+    ppacb   $15, $t8, $15
     bgtz    $v1, 1b
-    sq      $t7, -16($a0)
+    sq      $15, -16($a0)
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -1215,60 +1215,60 @@ DSP_AvgPixels8Y:
     addu    $v0, $v0, $a1
     pnor    $t9, $zero, $zero
     psrlh   $t9, $t9, 15
-    ld      $t3,   0($v0)
-    ld      $t5,  64($v0)
-    ld      $t4, 384($v0)
-    ld      $t6, 448($v0)
+    ld      $11,   0($v0)
+    ld      $13,  64($v0)
+    ld      $12, 384($v0)
+    ld      $14, 448($v0)
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
-    qfsrv   $t3, $t3, $t3
-    qfsrv   $t5, $t5, $t5
-    pextlb  $t3, $zero, $t3
-    pextlb  $t4, $zero, $t5
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
+    qfsrv   $11, $11, $11
+    qfsrv   $13, $13, $13
+    pextlb  $11, $zero, $11
+    pextlb  $12, $zero, $13
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    ld      $t5,   0($v0)
-    ld      $t7,  64($v0)
-    ld      $t6, 384($v0)
+    ld      $13,   0($v0)
+    ld      $15,  64($v0)
+    ld      $14, 384($v0)
     ld      $t8, 448($v0)
-    ld      $t1,   0($a0)
-    ld      $t2,  64($a0)
+    ld      $9,   0($a0)
+    ld      $10,  64($a0)
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
-    pcpyld  $t5, $t6, $t5
-    pcpyld  $t7, $t8, $t7
-    qfsrv   $t5, $t5, $t5
-    qfsrv   $t7, $t7, $t7
-    pextlb  $t5, $zero, $t5
-    pextlb  $t6, $zero, $t7
-    pextlb  $t1, $zero, $t1
-    pextlb  $t2, $zero, $t2
-    paddh   $t7, $t5, $t3
-    paddh   $t8, $t6, $t4
-    por     $t3, $zero, $t5
-    por     $t4, $zero, $t6
-    paddh   $t7, $t7, $t9
+    pcpyld  $13, $14, $13
+    pcpyld  $15, $t8, $15
+    qfsrv   $13, $13, $13
+    qfsrv   $15, $15, $15
+    pextlb  $13, $zero, $13
+    pextlb  $14, $zero, $15
+    pextlb  $9, $zero, $9
+    pextlb  $10, $zero, $10
+    paddh   $15, $13, $11
+    paddh   $t8, $14, $12
+    por     $11, $zero, $13
+    por     $12, $zero, $14
+    paddh   $15, $15, $t9
     paddh   $t8, $t8, $t9
-    psrlh   $t7, $t7, 1
+    psrlh   $15, $15, 1
     psrlh   $t8, $t8, 1
-    paddh   $t7, $t7, $t1
-    paddh   $t8, $t8, $t2
-    paddh   $t7, $t7, $t9
+    paddh   $15, $15, $9
+    paddh   $t8, $t8, $10
+    paddh   $15, $15, $t9
     paddh   $t8, $t8, $t9
-    psrlh   $t7, $t7, 1
+    psrlh   $15, $15, 1
     psrlh   $t8, $t8, 1
-    ppacb   $t7, $zero, $t7
+    ppacb   $15, $zero, $15
     ppacb   $t8, $zero, $t8
-    sd      $t7,  0($a0)
+    sd      $15,  0($a0)
     sd      $t8, 64($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 8
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -1281,65 +1281,65 @@ DSP_AvgPixels16XY:
     pnor    $t8, $zero, $zero
     psrlh   $t8, $t8, 15
     psllh   $t8, $t8, 1
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     addiu   $v0, $v0, 16
     mtsab   $a2, 0
-    qfsrv   $t3, $t2, $t1
-    qfsrv   $t4, $t1, $t2
-    pextlb  $t1, $zero, $t3
+    qfsrv   $11, $10, $9
+    qfsrv   $12, $9, $10
+    pextlb  $9, $zero, $11
     addiu   $v1, $v1, -1
-    pextub  $t2, $zero, $t3
+    pextub  $10, $zero, $11
     mtsab   $zero, 1
-    qfsrv   $t4, $t4, $t3
-    pextlb  $t3, $zero, $t4
-    pextub  $t4, $zero, $t4
-    paddh   $t1, $t1, $t3
-    paddh   $t2, $t2, $t4
+    qfsrv   $12, $12, $11
+    pextlb  $11, $zero, $12
+    pextub  $12, $zero, $12
+    paddh   $9, $9, $11
+    paddh   $10, $10, $12
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    lq      $t3,   0($v0)
-    lq      $t4, 384($v0)
+    lq      $11,   0($v0)
+    lq      $12, 384($v0)
     addiu   $a0, $a0, 16
     addiu   $v0, $v0, 16
     mtsab   $a2, 0
-    qfsrv   $t5, $t4, $t3
-    qfsrv   $t6, $t3, $t4
-    pextlb  $t3, $zero, $t5
+    qfsrv   $13, $12, $11
+    qfsrv   $14, $11, $12
+    pextlb  $11, $zero, $13
     addiu   $v1, $v1, -1
     lq      $at, -16($a0)
-    pextub  $t4, $zero, $t5
+    pextub  $12, $zero, $13
     mtsab   $zero, 1
-    qfsrv   $t6, $t6, $t5
-    pextlb  $t5, $zero, $t6
-    pextub  $t6, $zero, $t6
-    paddh   $t3, $t3, $t5
-    paddh   $t4, $t4, $t6
-    paddh   $t5, $t1, $t3
-    paddh   $t6, $t2, $t4
-    por     $t1, $zero, $t3
-    por     $t2, $zero, $t4
-    pextlb  $t3, $zero, $at
-    pextub  $t4, $zero, $at
-    paddh   $t5, $t5, $t8
-    paddh   $t6, $t6, $t8
-    psrlh   $t5, $t5, 2
-    psrlh   $t6, $t6, 2
+    qfsrv   $14, $14, $13
+    pextlb  $13, $zero, $14
+    pextub  $14, $zero, $14
+    paddh   $11, $11, $13
+    paddh   $12, $12, $14
+    paddh   $13, $9, $11
+    paddh   $14, $10, $12
+    por     $9, $zero, $11
+    por     $10, $zero, $12
+    pextlb  $11, $zero, $at
+    pextub  $12, $zero, $at
+    paddh   $13, $13, $t8
+    paddh   $14, $14, $t8
+    psrlh   $13, $13, 2
+    psrlh   $14, $14, 2
     psrlh   $t8, $t8, 1
-    paddh   $t5, $t5, $t3
-    paddh   $t6, $t6, $t4
-    paddh   $t5, $t5, $t8
-    paddh   $t6, $t6, $t8
+    paddh   $13, $13, $11
+    paddh   $14, $14, $12
+    paddh   $13, $13, $t8
+    paddh   $14, $14, $t8
     psllh   $t8, $t8, 1
-    psrlh   $t5, $t5, 1
-    psrlh   $t6, $t6, 1
-    ppacb   $t5, $t6, $t5
+    psrlh   $13, $13, 1
+    psrlh   $14, $14, 1
+    ppacb   $13, $14, $13
     bgtz    $v1, 1b
-    sq      $t5, -16($a0)
+    sq      $13, -16($a0)
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
@@ -1353,153 +1353,153 @@ DSP_AvgPixels8XY:
     pnor    $t9, $zero, $zero
     psrlh   $t9, $t9, 15
     psllh   $t9, $t9, 1
-    ld      $t3,   0($v0)
-    ld      $t5,  64($v0)
-    ld      $t4, 384($v0)
-    ld      $t6, 448($v0)
+    ld      $11,   0($v0)
+    ld      $13,  64($v0)
+    ld      $12, 384($v0)
+    ld      $14, 448($v0)
     mtsab   $a2, 0
-    pcpyld  $t3, $t4, $t3
-    pcpyld  $t5, $t6, $t5
-    qfsrv   $t3, $t3, $t3
-    qfsrv   $t5, $t5, $t5
+    pcpyld  $11, $12, $11
+    pcpyld  $13, $14, $13
+    qfsrv   $11, $11, $11
+    qfsrv   $13, $13, $13
     addiu   $at, $zero, 1
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
     mtsab   $at, 0
-    qfsrv   $t4, $t3, $t3
-    qfsrv   $t6, $t5, $t5
-    pextlb  $t3, $zero, $t3
-    pextlb  $t5, $zero, $t5
-    pextlb  $t4, $zero, $t4
-    pextlb  $t6, $zero, $t6
-    paddh   $t3, $t3, $t4
-    paddh   $t4, $t5, $t6
+    qfsrv   $12, $11, $11
+    qfsrv   $14, $13, $13
+    pextlb  $11, $zero, $11
+    pextlb  $13, $zero, $13
+    pextlb  $12, $zero, $12
+    pextlb  $14, $zero, $14
+    paddh   $11, $11, $12
+    paddh   $12, $13, $14
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    ld      $t5,   0($v0)
-    ld      $t7,  64($v0)
-    ld      $t6, 384($v0)
+    ld      $13,   0($v0)
+    ld      $15,  64($v0)
+    ld      $14, 384($v0)
     ld      $t8, 448($v0)
-    ld      $t1,   0($a0)
-    ld      $t2,  64($a0)
+    ld      $9,   0($a0)
+    ld      $10,  64($a0)
     mtsab   $a2, 0
-    pcpyld  $t5, $t6, $t5
-    pcpyld  $t7, $t8, $t7
-    qfsrv   $t5, $t5, $t5
-    qfsrv   $t7, $t7, $t7
+    pcpyld  $13, $14, $13
+    pcpyld  $15, $t8, $15
+    qfsrv   $13, $13, $13
+    qfsrv   $15, $15, $15
     addiu   $at, $zero, 1
     addiu   $v0, $v0, 8
     addiu   $v1, $v1, -1
     mtsab   $at, 0
-    qfsrv   $t6, $t5, $t5
-    qfsrv   $t8, $t7, $t7
-    pextlb  $t5, $zero, $t5
-    pextlb  $t7, $zero, $t7
-    pextlb  $t6, $zero, $t6
+    qfsrv   $14, $13, $13
+    qfsrv   $t8, $15, $15
+    pextlb  $13, $zero, $13
+    pextlb  $15, $zero, $15
+    pextlb  $14, $zero, $14
     pextlb  $t8, $zero, $t8
-    pextlb  $t1, $zero, $t1
-    pextlb  $t2, $zero, $t2
-    paddh   $t5, $t5, $t6
-    paddh   $t6, $t7, $t8
-    paddh   $t7, $t3, $t5
-    paddh   $t8, $t4, $t6
-    por     $t3, $zero, $t5
-    por     $t4, $zero, $t6
-    paddh   $t7, $t7, $t9
+    pextlb  $9, $zero, $9
+    pextlb  $10, $zero, $10
+    paddh   $13, $13, $14
+    paddh   $14, $15, $t8
+    paddh   $15, $11, $13
+    paddh   $t8, $12, $14
+    por     $11, $zero, $13
+    por     $12, $zero, $14
+    paddh   $15, $15, $t9
     paddh   $t8, $t8, $t9
-    psrlh   $t7, $t7, 2
+    psrlh   $15, $15, 2
     psrlh   $t8, $t8, 2
     psrlh   $t9, $t9, 1
-    paddh   $t7, $t7, $t1
-    paddh   $t8, $t8, $t2
-    paddh   $t7, $t7, $t9
+    paddh   $15, $15, $9
+    paddh   $t8, $t8, $10
+    paddh   $15, $15, $t9
     paddh   $t8, $t8, $t9
     psllh   $t9, $t9, 1
-    psrlh   $t7, $t7, 1
+    psrlh   $15, $15, 1
     psrlh   $t8, $t8, 1
-    ppacb   $t7, $zero, $t7
+    ppacb   $15, $zero, $15
     ppacb   $t8, $zero, $t8
-    sd      $t7,  0($a0)
+    sd      $15,  0($a0)
     sd      $t8, 64($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 8
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
     jr      $ra
     nop
 
 DSP_GMC1_16:
-    mult        $v0, $t0, $t1
+    mult        $v0, $8, $9
     addiu       $at, $zero, 16
-    subu        $v1, $at, $t0
-    mult1       $t4, $v1, $t1
-    subu        $t5, $at, $t1
+    subu        $v1, $at, $8
+    mult1       $12, $v1, $9
+    subu        $13, $at, $9
     pcpyh       $v0, $v0
-    mult        $t0, $t0, $t5
+    mult        $8, $8, $13
     pcpyld      $v0, $v0, $v0
-    pcpyh       $t4, $t4
-    mult1       $v1, $v1, $t5
-    pcpyld      $t4, $t4, $t4
-    pcpyh       $t0, $t0
+    pcpyh       $12, $12
+    mult1       $v1, $v1, $13
+    pcpyld      $12, $12, $12
+    pcpyh       $8, $8
     subu        $at, $at, $a3
-    pcpyld      $t0, $t0, $t0
-    sll         $t1, $a3, 4
+    pcpyld      $8, $8, $8
+    sll         $9, $a3, 4
     pcpyh       $v1, $v1
-    addu        $t1, $t1, $a1
-    pcpyh       $t2, $t2
-    lq          $t5,   0($t1)
-    lq          $t6, 384($t1)
+    addu        $9, $9, $a1
+    pcpyh       $10, $10
+    lq          $13,   0($9)
+    lq          $14, 384($9)
     mtsab       $a2, 0
     pcpyld      $v1, $v1, $v1
-    qfsrv       $t5, $t6, $t5
-    qfsrv       $t7, $t5, $t6
-    pcpyld      $t2, $t2, $t2
-    addiu       $t1, $t1, 16
+    qfsrv       $13, $14, $13
+    qfsrv       $15, $13, $14
+    pcpyld      $10, $10, $10
+    addiu       $9, $9, 16
     addiu       $at, $at, -1
     mtsab       $zero, 1
-    qfsrv       $t6, $t7, $t5
+    qfsrv       $14, $15, $13
     beq         $at, $zero, 2f
     addiu       $a3, $a3, 1
 1:
-    lq          $t7,   0($t1)
-    lq          $t8, 384($t1)
+    lq          $15,   0($9)
+    lq          $t8, 384($9)
     mtsab       $a2, 0
-    qfsrv       $t7, $t8, $t7
-    qfsrv       $t9, $t7, $t8
+    qfsrv       $15, $t8, $15
+    qfsrv       $t9, $15, $t8
     addiu       $at, $at, -1
-    pmtlo       $t2
-    pmthi       $t2
+    pmtlo       $10
+    pmthi       $10
     mtsab       $zero, 1
-    qfsrv       $t8, $t9, $t7
-    pextlb      $t9, $zero, $t5
+    qfsrv       $t8, $t9, $15
+    pextlb      $t9, $zero, $13
     pmaddh      $zero, $v1, $t9
-    pextlb      $t9, $zero, $t6
-    pmaddh      $zero, $t0, $t9
-    pextlb      $t9, $zero, $t7
-    pmaddh      $zero, $t4, $t9
+    pextlb      $t9, $zero, $14
+    pmaddh      $zero, $8, $t9
+    pextlb      $t9, $zero, $15
+    pmaddh      $zero, $12, $t9
     pextlb      $t9, $zero, $t8
     pmaddh      $zero, $v0, $t9
-    addiu       $t1, $t1, 16
+    addiu       $9, $9, 16
     pmfhl.lh    $t9
-    pmtlo       $t2
+    pmtlo       $10
     psrah       $t9, $t9, 8
-    pmthi       $t2
+    pmthi       $10
     ppacb       $t9, $zero, $t9
     sd          $t9, 0($a0)
-    pextub      $t9, $zero, $t5
+    pextub      $t9, $zero, $13
     pmaddh      $zero, $v1, $t9
-    pextub      $t9, $zero, $t6
-    pmaddh      $zero, $t0, $t9
-    pextub      $t9, $zero, $t7
-    pmaddh      $zero, $t4, $t9
+    pextub      $t9, $zero, $14
+    pmaddh      $zero, $8, $t9
+    pextub      $t9, $zero, $15
+    pmaddh      $zero, $12, $t9
     pextub      $t9, $zero, $t8
     pmaddh      $zero, $v0, $t9
-    por         $t5, $zero, $t7
-    por         $t6, $zero, $t8
+    por         $13, $zero, $15
+    por         $14, $zero, $t8
     pmfhl.lh    $t9
     psrah       $t9, $t9, 8
     ppacb       $t9, $zero, $t9
@@ -1508,95 +1508,95 @@ DSP_GMC1_16:
     addiu       $a0, $a0, 16
 2:
     addu        $at, $zero, $a3
-    addu        $t1, $a1, $t3
+    addu        $9, $a1, $11
     bgtzl       $at, 1b
     addu        $a3, $zero, $zero
     jr          $ra
     nop
 
 DSP_GMC1_8:
-    mult        $v0, $t0, $t1
+    mult        $v0, $8, $9
     addiu       $at, $zero, 16
-    subu        $v1, $at, $t0
-    mult1       $t4, $v1, $t1
-    subu        $t5, $at, $t1
+    subu        $v1, $at, $8
+    mult1       $12, $v1, $9
+    subu        $13, $at, $9
     addiu       $at, $zero, 8
     pcpyh       $v0, $v0
-    mult        $t0, $t0, $t5
+    mult        $8, $8, $13
     pcpyld      $v0, $v0, $v0
-    pcpyh       $t4, $t4
-    mult1       $v1, $v1, $t5
-    pcpyld      $t4, $t4, $t4
-    pcpyh       $t0, $t0
+    pcpyh       $12, $12
+    mult1       $v1, $v1, $13
+    pcpyld      $12, $12, $12
+    pcpyh       $8, $8
     subu        $at, $at, $a3
-    pcpyld      $t0, $t0, $t0
-    sll         $t1, $a3, 3
+    pcpyld      $8, $8, $8
+    sll         $9, $a3, 3
     pcpyh       $v1, $v1
-    addu        $t1, $t1, $a1
-    pcpyh       $t2, $t2
-    ld          $t5,   0($t1)
-    ld          $t6,  64($t1)
-    ld          $t7, 384($t1)
-    ld          $t8, 448($t1)
+    addu        $9, $9, $a1
+    pcpyh       $10, $10
+    ld          $13,   0($9)
+    ld          $14,  64($9)
+    ld          $15, 384($9)
+    ld          $t8, 448($9)
     mtsab       $a2, 0
     pcpyld      $v1, $v1, $v1
-    pcpyld      $t5, $t7, $t5
-    pcpyld      $t6, $t8, $t6
-    qfsrv       $t5, $t5, $t5
-    qfsrv       $t6, $t6, $t6
-    pcpyld      $t2, $t2, $t2
-    addiu       $t1, $t1, 8
+    pcpyld      $13, $15, $13
+    pcpyld      $14, $t8, $14
+    qfsrv       $13, $13, $13
+    qfsrv       $14, $14, $14
+    pcpyld      $10, $10, $10
+    addiu       $9, $9, 8
     addiu       $at, $at, -1
     mtsab       $zero, 1
-    qfsrv       $t7, $t5, $t5
-    qfsrv       $t8, $t6, $t6
-    pcpyld      $t5, $t7, $t5
-    pcpyld      $t6, $t8, $t6
+    qfsrv       $15, $13, $13
+    qfsrv       $t8, $14, $14
+    pcpyld      $13, $15, $13
+    pcpyld      $14, $t8, $14
     beq         $at, $zero, 2f
     addiu       $a3, $a3, 1
 1:
-    ld          $t7,   0($t1)
-    ld          $t8, 384($t1)
+    ld          $15,   0($9)
+    ld          $t8, 384($9)
     mtsab       $a2, 0
-    pcpyld      $t7, $t8, $t7
-    qfsrv       $t7, $t7, $t7
-    ld          $t8,  64($t1)
-    ld          $t9, 448($t1)
+    pcpyld      $15, $t8, $15
+    qfsrv       $15, $15, $15
+    ld          $t8,  64($9)
+    ld          $t9, 448($9)
     pcpyld      $t8, $t9, $t8
     qfsrv       $t8, $t8, $t8
     addiu       $at, $at, -1
-    pmtlo       $t2
-    pmthi       $t2
+    pmtlo       $10
+    pmthi       $10
     mtsab       $zero, 1
-    qfsrv       $t9, $t7, $t7
-    pcpyld      $t7, $t9, $t7
+    qfsrv       $t9, $15, $15
+    pcpyld      $15, $t9, $15
     qfsrv       $t9, $t8, $t8
     pcpyld      $t8, $t9, $t8
-    pextlb      $t9, $zero, $t5
+    pextlb      $t9, $zero, $13
     pmaddh      $zero, $v1, $t9
-    pextub      $t9, $zero, $t5
-    pmaddh      $zero, $t0, $t9
-    pextlb      $t9, $zero, $t7
-    pmaddh      $zero, $t4, $t9
-    pextub      $t9, $zero, $t7
+    pextub      $t9, $zero, $13
+    pmaddh      $zero, $8, $t9
+    pextlb      $t9, $zero, $15
+    pmaddh      $zero, $12, $t9
+    pextub      $t9, $zero, $15
     pmaddh      $zero, $v0, $t9
-    addiu       $t1, $t1, 8
+    addiu       $9, $9, 8
     pmfhl.lh    $t9
-    pmtlo       $t2
+    pmtlo       $10
     psrah       $t9, $t9, 8
-    pmthi       $t2
+    pmthi       $10
     ppacb       $t9, $zero, $t9
     sd          $t9, 0($a0)
-    pextlb      $t9, $zero, $t6
+    pextlb      $t9, $zero, $14
     pmaddh      $zero, $v1, $t9
-    pextub      $t9, $zero, $t6
-    pmaddh      $zero, $t0, $t9
+    pextub      $t9, $zero, $14
+    pmaddh      $zero, $8, $t9
     pextlb      $t9, $zero, $t8
-    pmaddh      $zero, $t4, $t9
+    pmaddh      $zero, $12, $t9
     pextub      $t9, $zero, $t8
     pmaddh      $zero, $v0, $t9
-    por         $t5, $zero, $t7
-    por         $t6, $zero, $t8
+    por         $13, $zero, $15
+    por         $14, $zero, $t8
     pmfhl.lh    $t9
     psrah       $t9, $t9, 8
     ppacb       $t9, $zero, $t9
@@ -1605,31 +1605,31 @@ DSP_GMC1_8:
     addiu       $a0, $a0, 8
 2:
     addu        $at, $zero, $a3
-    addu        $t1, $a1, $t3
+    addu        $9, $a1, $11
     bgtzl       $at, 1b
     addu        $a3, $zero, $zero
     jr          $ra
 
 DSP_PutPixels8_16:
     addiu   $v0, $zero, 16
-    addiu   $t4, $zero, 8
+    addiu   $12, $zero, 8
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     mtsab   $a2, 0
     addu    $v0, $v0, $a1
 1:
-    lq      $t2,   0($v0)
-    lq      $t3, 384($v0)
+    lq      $10,   0($v0)
+    lq      $11, 384($v0)
     addiu   $v0, $v0, 16
-    addiu   $t4, $t4, -1
+    addiu   $12, $12, -1
     addiu   $v1, $v1, -1
-    qfsrv   $t2, $t3, $t2
-    beq     $t4, $zero, 2f
-    sd      $t2, 0($a0)
+    qfsrv   $10, $11, $10
+    beq     $12, $zero, 2f
+    sd      $10, 0($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 16
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
 2:
@@ -1637,33 +1637,33 @@ DSP_PutPixels8_16:
 
 DSP_PutPixels8X_16:
     addiu   $v0, $zero, 16
-    addiu   $t4, $zero, 8
+    addiu   $12, $zero, 8
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     addu    $v0, $v0, $a1
-    pnor    $t6, $zero, $zero
-    psrlh   $t6, $t6, 15
+    pnor    $14, $zero, $zero
+    psrlh   $14, $14, 15
 1:
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     mtsab   $a2, 0
-    qfsrv   $t3, $t2, $t1
+    qfsrv   $11, $10, $9
     addiu   $v1, $v1, -1
-    addiu   $t4, $t4, -1
+    addiu   $12, $12, -1
     addiu   $v0, $v0, 16
     mtsab   $zero, 1
-    qfsrv   $t1, $t3, $t3
-    pextlb  $t3, $zero, $t3
-    pextlb  $t1, $zero, $t1
-    paddh   $t1, $t1, $t3
-    paddh   $t1, $t1, $t6
-    psrlh   $t1, $t1, 1
-    ppacb   $t1, $zero, $t1
-    beq     $t4, $zero, 2f
-    sd      $t1, 0($a0)
+    qfsrv   $9, $11, $11
+    pextlb  $11, $zero, $11
+    pextlb  $9, $zero, $9
+    paddh   $9, $9, $11
+    paddh   $9, $9, $14
+    psrlh   $9, $9, 1
+    ppacb   $9, $zero, $9
+    beq     $12, $zero, 2f
+    sd      $9, 0($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 16
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     addu    $v1, $zero, $a3
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
@@ -1672,41 +1672,41 @@ DSP_PutPixels8X_16:
 
 DSP_PutPixels8Y_16:
     addiu   $v0, $zero, 16
-    addiu   $t5, $zero, 8
+    addiu   $13, $zero, 8
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     mtsab   $a2, 0
     addu    $v0, $v0, $a1
-    pnor    $t6, $zero, $zero
-    psrlh   $t6, $t6, 15
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    pnor    $14, $zero, $zero
+    psrlh   $14, $14, 15
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     addiu   $v0, $v0, 16
     addiu   $v1, $v1, -1
-    qfsrv   $t1, $t2, $t1
-    pextlb  $t1, $zero, $t1
+    qfsrv   $9, $10, $9
+    pextlb  $9, $zero, $9
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    lq      $t2,   0($v0)
-    lq      $t3, 384($v0)
+    lq      $10,   0($v0)
+    lq      $11, 384($v0)
     addiu   $v0, $v0, 16
     addiu   $v1, $v1, -1
-    addiu   $t5, $t5, -1
-    qfsrv   $t2, $t3, $t2
-    pextlb  $t2, $zero, $t2
-    paddh   $t3, $t2, $t1
-    paddh   $t3, $t3, $t6
-    por     $t1, $zero, $t2
-    psrlh   $t3, $t3, 1
-    ppacb   $t3, $zero, $t3
-    beq     $t5, $zero, 3f
-    sd      $t3, 0($a0)
+    addiu   $13, $13, -1
+    qfsrv   $10, $11, $10
+    pextlb  $10, $zero, $10
+    paddh   $11, $10, $9
+    paddh   $11, $11, $14
+    por     $9, $zero, $10
+    psrlh   $11, $11, 1
+    ppacb   $11, $zero, $11
+    beq     $13, $zero, 3f
+    sd      $11, 0($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 16
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
 3:
@@ -1714,51 +1714,51 @@ DSP_PutPixels8Y_16:
 
 DSP_PutPixels8XY_16:
     addiu   $v0, $zero, 16
-    addiu   $t7, $zero, 8
+    addiu   $15, $zero, 8
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     addu    $v0, $v0, $a1
     pnor    $t8, $zero, $zero
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     mtsab   $a2, 0
     psrlh   $t8, $t8, 15
     psllh   $t8, $t8, 1
-    qfsrv   $t1, $t2, $t1
+    qfsrv   $9, $10, $9
     addiu   $v1, $v1, -1
     addiu   $v0, $v0, 16
-    pextlb  $t2, $zero, $t1
+    pextlb  $10, $zero, $9
     mtsab   $zero, 1
-    qfsrv   $t1, $t1, $t1
-    pextlb  $t1, $zero, $t1
-    paddh   $t1, $t1, $t2
+    qfsrv   $9, $9, $9
+    pextlb  $9, $zero, $9
+    paddh   $9, $9, $10
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    lq      $t2,   0($v0)
-    lq      $t3, 384($v0)
+    lq      $10,   0($v0)
+    lq      $11, 384($v0)
     addiu   $v0, $v0, 16
     mtsab   $a2, 0
-    qfsrv   $t2, $t3, $t2
+    qfsrv   $10, $11, $10
     addiu   $v1, $v1, -1
-    addiu   $t7, $t7, -1
-    pextlb  $t3, $zero, $t2
+    addiu   $15, $15, -1
+    pextlb  $11, $zero, $10
     mtsab   $zero, 1
-    qfsrv   $t2, $t2, $t2
-    pextlb  $t2, $zero, $t2
-    paddh   $t3, $t3, $t2
-    paddh   $t4, $t3, $t1
-    por     $t1, $zero, $t3
-    paddh   $t4, $t4, $t8
-    psrlh   $t4, $t4, 2
-    ppacb   $t4, $zero, $t4
-    beq     $t7, $zero, 3f
-    sd      $t4, 0($a0)
+    qfsrv   $10, $10, $10
+    pextlb  $10, $zero, $10
+    paddh   $11, $11, $10
+    paddh   $12, $11, $9
+    por     $9, $zero, $11
+    paddh   $12, $12, $t8
+    psrlh   $12, $12, 2
+    ppacb   $12, $zero, $12
+    beq     $15, $zero, 3f
+    sd      $12, 0($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 16
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
 3:
@@ -1767,31 +1767,31 @@ DSP_PutPixels8XY_16:
 
 DSP_PutNoRndPixels8X_16:
     addiu   $v0, $zero, 16
-    addiu   $t4, $zero, 8
+    addiu   $12, $zero, 8
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     addu    $v0, $v0, $a1
 1:
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     mtsab   $a2, 0
-    qfsrv   $t3, $t2, $t1
+    qfsrv   $11, $10, $9
     addiu   $v1, $v1, -1
-    addiu   $t4, $t4, -1
+    addiu   $12, $12, -1
     addiu   $v0, $v0, 16
     mtsab   $zero, 1
-    qfsrv   $t1, $t3, $t3
-    pextlb  $t3, $zero, $t3
-    pextlb  $t1, $zero, $t1
-    paddh   $t1, $t1, $t3
-    psrlh   $t1, $t1, 1
-    ppacb   $t1, $zero, $t1
-    beq     $t4, $zero, 2f
-    sd      $t1, 0($a0)
+    qfsrv   $9, $11, $11
+    pextlb  $11, $zero, $11
+    pextlb  $9, $zero, $9
+    paddh   $9, $9, $11
+    psrlh   $9, $9, 1
+    ppacb   $9, $zero, $9
+    beq     $12, $zero, 2f
+    sd      $9, 0($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 16
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
 2:
@@ -1799,38 +1799,38 @@ DSP_PutNoRndPixels8X_16:
 
 DSP_PutNoRndPixels8Y_16:
     addiu   $v0, $zero, 16
-    addiu   $t5, $zero, 8
+    addiu   $13, $zero, 8
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     mtsab   $a2, 0
     addu    $v0, $v0, $a1
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     addiu   $v0, $v0, 16
     addiu   $v1, $v1, -1
-    qfsrv   $t1, $t2, $t1
-    pextlb  $t1, $zero, $t1
+    qfsrv   $9, $10, $9
+    pextlb  $9, $zero, $9
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    lq      $t2,   0($v0)
-    lq      $t3, 384($v0)
+    lq      $10,   0($v0)
+    lq      $11, 384($v0)
     addiu   $v0, $v0, 16
     addiu   $v1, $v1, -1
-    addiu   $t5, $t5, -1
-    qfsrv   $t2, $t3, $t2
-    pextlb  $t2, $zero, $t2
-    paddh   $t3, $t2, $t1
-    por     $t1, $zero, $t2
-    psrlh   $t3, $t3, 1
-    ppacb   $t3, $zero, $t3
-    beq     $t5, $zero, 3f
-    sd      $t3, 0($a0)
+    addiu   $13, $13, -1
+    qfsrv   $10, $11, $10
+    pextlb  $10, $zero, $10
+    paddh   $11, $10, $9
+    por     $9, $zero, $10
+    psrlh   $11, $11, 1
+    ppacb   $11, $zero, $11
+    beq     $13, $zero, 3f
+    sd      $11, 0($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 16
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
 3:
@@ -1838,50 +1838,50 @@ DSP_PutNoRndPixels8Y_16:
 
 DSP_PutNoRndPixels8XY_16:
     addiu   $v0, $zero, 16
-    addiu   $t7, $zero, 8
+    addiu   $15, $zero, 8
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     addu    $v0, $v0, $a1
     pnor    $t8, $zero, $zero
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     mtsab   $a2, 0
     psrlh   $t8, $t8, 15
-    qfsrv   $t1, $t2, $t1
+    qfsrv   $9, $10, $9
     addiu   $v1, $v1, -1
     addiu   $v0, $v0, 16
-    pextlb  $t2, $zero, $t1
+    pextlb  $10, $zero, $9
     mtsab   $zero, 1
-    qfsrv   $t1, $t1, $t1
-    pextlb  $t1, $zero, $t1
-    paddh   $t1, $t1, $t2
+    qfsrv   $9, $9, $9
+    pextlb  $9, $zero, $9
+    paddh   $9, $9, $10
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    lq      $t2,   0($v0)
-    lq      $t3, 384($v0)
+    lq      $10,   0($v0)
+    lq      $11, 384($v0)
     addiu   $v0, $v0, 16
     mtsab   $a2, 0
-    qfsrv   $t2, $t3, $t2
+    qfsrv   $10, $11, $10
     addiu   $v1, $v1, -1
-    addiu   $t7, $t7, -1
-    pextlb  $t3, $zero, $t2
+    addiu   $15, $15, -1
+    pextlb  $11, $zero, $10
     mtsab   $zero, 1
-    qfsrv   $t2, $t2, $t2
-    pextlb  $t2, $zero, $t2
-    paddh   $t3, $t3, $t2
-    paddh   $t4, $t3, $t1
-    por     $t1, $zero, $t3
-    paddh   $t4, $t4, $t8
-    psrlh   $t4, $t4, 2
-    ppacb   $t4, $zero, $t4
-    beq     $t7, $zero, 3f
-    sd      $t4, 0($a0)
+    qfsrv   $10, $10, $10
+    pextlb  $10, $zero, $10
+    paddh   $11, $11, $10
+    paddh   $12, $11, $9
+    por     $9, $zero, $11
+    paddh   $12, $12, $t8
+    psrlh   $12, $12, 2
+    ppacb   $12, $zero, $12
+    beq     $15, $zero, 3f
+    sd      $12, 0($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 16
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
 3:
@@ -1889,33 +1889,33 @@ DSP_PutNoRndPixels8XY_16:
 
 DSP_AvgPixels8_16:
     addiu   $v0, $zero, 16
-    addiu   $t4, $zero, 8
+    addiu   $12, $zero, 8
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     mtsab   $a2, 0
     addu    $v0, $v0, $a1
-    pnor    $t6, $zero, $zero
-    psrlh   $t6, $t6, 15
+    pnor    $14, $zero, $zero
+    psrlh   $14, $14, 15
 1:
-    lq      $t2,   0($v0)
-    lq      $t3, 384($v0)
-    ld      $t5,   0($a0)
+    lq      $10,   0($v0)
+    lq      $11, 384($v0)
+    ld      $13,   0($a0)
     addiu   $v0, $v0, 16
-    addiu   $t4, $t4, -1
+    addiu   $12, $12, -1
     addiu   $v1, $v1, -1
-    qfsrv   $t2, $t3, $t2
-    pextlb  $t5, $zero, $t5
-    pextlb  $t2, $zero, $t2
-    paddh   $t2, $t2, $t5
-    paddh   $t2, $t2, $t6
-    psrlh   $t2, $t2, 1
-    ppacb   $t2, $zero, $t2
-    beq     $t4, $zero, 2f
-    sd      $t2, 0($a0)
+    qfsrv   $10, $11, $10
+    pextlb  $13, $zero, $13
+    pextlb  $10, $zero, $10
+    paddh   $10, $10, $13
+    paddh   $10, $10, $14
+    psrlh   $10, $10, 1
+    ppacb   $10, $zero, $10
+    beq     $12, $zero, 2f
+    sd      $10, 0($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 16
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
 2:
@@ -1923,39 +1923,39 @@ DSP_AvgPixels8_16:
 
 DSP_AvgPixels8X_16:
     addiu   $v0, $zero, 16
-    addiu   $t4, $zero, 8
+    addiu   $12, $zero, 8
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     addu    $v0, $v0, $a1
-    pnor    $t6, $zero, $zero
-    psrlh   $t6, $t6, 15
+    pnor    $14, $zero, $zero
+    psrlh   $14, $14, 15
 1:
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
-    ld      $t5,   0($a0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
+    ld      $13,   0($a0)
     mtsab   $a2, 0
-    qfsrv   $t3, $t2, $t1
+    qfsrv   $11, $10, $9
     addiu   $v1, $v1, -1
-    addiu   $t4, $t4, -1
+    addiu   $12, $12, -1
     addiu   $v0, $v0, 16
     mtsab   $zero, 1
-    qfsrv   $t1, $t3, $t3
-    pextlb  $t3, $zero, $t3
-    pextlb  $t1, $zero, $t1
-    pextlb  $t5, $zero, $t5
-    paddh   $t1, $t1, $t3
-    paddh   $t1, $t1, $t6
-    psrlh   $t1, $t1, 1
-    paddh   $t1, $t1, $t5
-    paddh   $t1, $t1, $t6
-    psrlh   $t1, $t1, 1
-    ppacb   $t1, $zero, $t1
-    beq     $t4, $zero, 2f
-    sd      $t1, 0($a0)
+    qfsrv   $9, $11, $11
+    pextlb  $11, $zero, $11
+    pextlb  $9, $zero, $9
+    pextlb  $13, $zero, $13
+    paddh   $9, $9, $11
+    paddh   $9, $9, $14
+    psrlh   $9, $9, 1
+    paddh   $9, $9, $13
+    paddh   $9, $9, $14
+    psrlh   $9, $9, 1
+    ppacb   $9, $zero, $9
+    beq     $12, $zero, 2f
+    sd      $9, 0($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 16
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
 2:
@@ -1963,46 +1963,46 @@ DSP_AvgPixels8X_16:
 
 DSP_AvgPixels8Y_16:
     addiu   $v0, $zero, 16
-    addiu   $t5, $zero, 8
+    addiu   $13, $zero, 8
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     mtsab   $a2, 0
     addu    $v0, $v0, $a1
-    pnor    $t6, $zero, $zero
-    psrlh   $t6, $t6, 15
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    pnor    $14, $zero, $zero
+    psrlh   $14, $14, 15
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     addiu   $v0, $v0, 16
     addiu   $v1, $v1, -1
-    qfsrv   $t1, $t2, $t1
-    pextlb  $t1, $zero, $t1
+    qfsrv   $9, $10, $9
+    pextlb  $9, $zero, $9
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    lq      $t2,   0($v0)
-    lq      $t3, 384($v0)
-    ld      $t7,   0($a0)
+    lq      $10,   0($v0)
+    lq      $11, 384($v0)
+    ld      $15,   0($a0)
     addiu   $v0, $v0, 16
     addiu   $v1, $v1, -1
-    addiu   $t5, $t5, -1
-    qfsrv   $t2, $t3, $t2
-    pextlb  $t2, $zero, $t2
-    pextlb  $t7, $zero, $t7
-    paddh   $t3, $t2, $t1
-    paddh   $t3, $t3, $t6
-    por     $t1, $zero, $t2
-    psrlh   $t3, $t3, 1
-    paddh   $t3, $t3, $t7
-    paddh   $t3, $t3, $t6
-    psrlh   $t3, $t3, 1
-    ppacb   $t3, $zero, $t3
-    beq     $t5, $zero, 3f
-    sd      $t3, 0($a0)
+    addiu   $13, $13, -1
+    qfsrv   $10, $11, $10
+    pextlb  $10, $zero, $10
+    pextlb  $15, $zero, $15
+    paddh   $11, $10, $9
+    paddh   $11, $11, $14
+    por     $9, $zero, $10
+    psrlh   $11, $11, 1
+    paddh   $11, $11, $15
+    paddh   $11, $11, $14
+    psrlh   $11, $11, 1
+    ppacb   $11, $zero, $11
+    beq     $13, $zero, 3f
+    sd      $11, 0($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 16
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
 3:
@@ -2010,56 +2010,56 @@ DSP_AvgPixels8Y_16:
 
 DSP_AvgPixels8XY_16:
     addiu   $v0, $zero, 16
-    addiu   $t7, $zero, 8
+    addiu   $15, $zero, 8
     subu    $v1, $v0, $a3
     sll     $v0, $a3, 4
     addu    $v0, $v0, $a1
     pnor    $t8, $zero, $zero
-    lq      $t1,   0($v0)
-    lq      $t2, 384($v0)
+    lq      $9,   0($v0)
+    lq      $10, 384($v0)
     mtsab   $a2, 0
     psrlh   $t8, $t8, 15
     psllh   $t9, $t8, 1
-    qfsrv   $t1, $t2, $t1
+    qfsrv   $9, $10, $9
     addiu   $v1, $v1, -1
     addiu   $v0, $v0, 16
-    pextlb  $t2, $zero, $t1
+    pextlb  $10, $zero, $9
     mtsab   $zero, 1
-    qfsrv   $t1, $t1, $t1
-    pextlb  $t1, $zero, $t1
-    paddh   $t1, $t1, $t2
+    qfsrv   $9, $9, $9
+    pextlb  $9, $zero, $9
+    paddh   $9, $9, $10
     beq     $v1, $zero, 2f
     addiu   $a3, $a3, 1
 1:
-    lq      $t2,   0($v0)
-    lq      $t3, 384($v0)
-    ld      $t5,   0($a0)
+    lq      $10,   0($v0)
+    lq      $11, 384($v0)
+    ld      $13,   0($a0)
     addiu   $v0, $v0, 16
     mtsab   $a2, 0
-    qfsrv   $t2, $t3, $t2
+    qfsrv   $10, $11, $10
     addiu   $v1, $v1, -1
-    addiu   $t7, $t7, -1
-    pextlb  $t3, $zero, $t2
-    pextlb  $t5, $zero, $t5
+    addiu   $15, $15, -1
+    pextlb  $11, $zero, $10
+    pextlb  $13, $zero, $13
     mtsab   $zero, 1
-    qfsrv   $t2, $t2, $t2
-    pextlb  $t2, $zero, $t2
-    paddh   $t3, $t3, $t2
-    paddh   $t4, $t3, $t1
-    por     $t1, $zero, $t3
-    paddh   $t4, $t4, $t9
-    psrlh   $t4, $t4, 2
-    paddh   $t4, $t4, $t5
-    paddh   $t4, $t4, $t8
-    psrlh   $t4, $t4, 1
-    ppacb   $t4, $zero, $t4
-    beq     $t7, $zero, 3f
-    sd      $t4, 0($a0)
+    qfsrv   $10, $10, $10
+    pextlb  $10, $zero, $10
+    paddh   $11, $11, $10
+    paddh   $12, $11, $9
+    por     $9, $zero, $11
+    paddh   $12, $12, $t9
+    psrlh   $12, $12, 2
+    paddh   $12, $12, $13
+    paddh   $12, $12, $t8
+    psrlh   $12, $12, 1
+    ppacb   $12, $zero, $12
+    beq     $15, $zero, 3f
+    sd      $12, 0($a0)
     bgtz    $v1, 1b
     addiu   $a0, $a0, 16
 2:
     addu    $v1, $zero, $a3
-    addu    $v0, $a1, $t0
+    addu    $v0, $a1, $8
     bgtzl   $v1, 1b
     addu    $a3, $zero, $zero
 3:

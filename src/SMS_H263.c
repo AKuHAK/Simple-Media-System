@@ -210,7 +210,7 @@ int SMS_H263_RoundChroma ( int aX ) {
   ".set noreorder\n\t"
   ".set noat\n\t"
   "la       %0, s_h263_chroma_roundtab\n\t"   /* v0 = s_h263_chroma_roundtab */
-  "pextlw   $at, $zero, $a0\n\t"
+  "pextlw   $at, $zero, %1\n\t"
   "addiu    $a1, $zero, -2\n\t"               /* a1 = ~1                     */
   "pabsw    $at, $at\n\t"                     /* at = abs ( aX )             */
   "andi     $v1, $at, 0x000F\n\t"             /* v1 = aX & 0xF               */
@@ -219,12 +219,12 @@ int SMS_H263_RoundChroma ( int aX ) {
   "lbu      %0,  0(%0)\n\t"
   "and      $at, $at, $a1\n\t"                /* at = ( aX >> 3 ) & ~1       */
   "addu     %0, %0, $at\n\t"
-  "bltzl    $a0, 1f\n\t"
+  "bltzl    %1, 1f\n\t"
   "negu     %0, %0\n\t"
   "1:\n\t"
   ".set at\n\t"
   ".set reorder\n\t"
-  : "=r"( retVal )
+  : "=&r"( retVal ) : "r"( aX ) : "at", "v1", "a1"
  );
  return retVal;
 }  /* end SMS_H263_RoundChroma */

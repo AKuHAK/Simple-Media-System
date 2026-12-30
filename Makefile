@@ -11,8 +11,8 @@ EE_BIN = $(EE_BIN_DIR)SMS.elf
 
 EE_INCS    = -I$(EE_INC_DIR) -I$(PS2SDK)/ee/include -I$(PS2SDK)/common/include -I$(PS2SDK)/ports/include -I$(PS2SDK)/sbv/include
 EE_LDFLAGS = -L$(PS2SDK)/sbv/lib -L$(PS2SDK)/ee/lib -L$(PS2SDK)/ports/lib -L$(EE_SRC_DIR)/lzma2
-EE_LIBS    = -lpatches -lc -lkernel -lmf
-EE_CFLAGS := -Dmemset=mips_memset -Dmemcpy=mips_memcpy -D_EE -O2 -G8192 -mgpopt -Wall -mno-check-zero-division
+EE_LIBS    = -lpatches -lkernel -lm
+EE_CFLAGS := -mno-abicalls -include $(EE_INC_DIR)SMS_SDK.h -Dmemset=mips_memset -Dmemcpy=mips_memcpy -D_EE -O2 -G0 -std=gnu99 -fno-strict-aliasing -fno-ipa-ra -fcommon -Wall -mno-check-zero-division
 
 # Short commit id shown at the end of the About screen so a tester can tell builds apart.
 # CI passes the commit; a local build says "local".
@@ -124,18 +124,18 @@ vpath %.jpg images/
 # and loaded via SifExecDecompModuleBuffer. bin2c still names the array <name>_irx.
 $(EE_OBJ_DIR)%_irx.c: %.irx.xz
 	bin2c $< $@ $(*F)_irx
-	@sed 's/aligned(16)/aligned(16), section(\"data\")/' -i $@
+	@sed 's/aligned(16)/aligned(16), section(\".data\")/' -i $@
 
 # The release build's small-data window is full to the byte, so this module's size word goes
 # to .data like its body ( SMS_IOP.c declares it the same way ).
 $(EE_OBJ_DIR)smsnet_irx.c: smsnet.irx.xz
 	bin2c $< $@ smsnet_irx
-	@sed -e 's/aligned(16)/aligned(16), section(\"data\")/' \
+	@sed -e 's/aligned(16)/aligned(16), section(\".data\")/' \
 	     -e 's/size_smsnet_irx/size_smsnet_irx __attribute__((section(\".data\")))/' -i $@
 
 $(EE_OBJ_DIR)%_jpg.c: %.jpg
 	bin2c $< $@ $(*F)_jpg
-	@sed 's/aligned(16)/aligned(16), section(\"data\")/' -i $@
+	@sed 's/aligned(16)/aligned(16), section(\".data\")/' -i $@
 
 $(EE_OBJ_DIR)%.o : $(EE_OBJ_DIR)%.c
 	$(EE_CC) $(EE_CFLAGS) $(EE_INCS) -c $< -o $@
@@ -222,14 +222,15 @@ $(EE_OBJ_DIR)SMS_GS_2.o : $(EE_SRC_DIR)SMS_GS_2.c
 	$(EE_CC) $(EE_CFLAGS) $(EE_INCS) -c $< -o $@
 
 $(EE_OBJ_DIR)%.o : $(EE_SRC_DIR)%.s
-	$(EE_AS) $(EE_ASFLAGS) $< -o $@
+	$(EE_CC) -mno-abicalls -G8 -x assembler -c $< -o $@
 
+# -G8: the hand-written code has gp-relative accesses in delay slots, which -G0 makes two instructions.
 $(EE_OBJ_DIR)%.o : $(EE_SRC_DIR)%.S
-	$(EE_CC) $(EE_CFLAGS) $(EE_INCS) -c $< -o $@
+	$(EE_CC) $(EE_CFLAGS) -mno-abicalls -G8 $(EE_INCS) -c $< -o $@
 
-$(EE_BIN) : $(EE_OBJS) $(PS2SDK)/ee/startup/crt0.o
-	$(EE_CC) -mno-crt0 -T$(PS2SDK)/ee/startup/linkfile $(EE_LDFLAGS) \
-		     -o $(EE_BIN) $(PS2SDK)/ee/startup/crt0.o $(EE_OBJS) $(EE_LIBS) -Xlinker -Map -Xlinker ./obj/SMS.map
+$(EE_BIN) : $(EE_OBJS)
+	$(EE_CC) -T$(PS2SDK)/ee/startup/linkfile $(EE_LDFLAGS) \
+		     -o $(EE_BIN) $(EE_OBJS) $(EE_LIBS) -Xlinker -Map -Xlinker ./obj/SMS.map
 
 rebuild: clean all
 

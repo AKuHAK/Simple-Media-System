@@ -971,7 +971,7 @@ static int _sms_play ( void* apPlayer ) {
  int           lfNoVideo  = s_Player.m_VideoIdx < 0;
  uint32_t      lnDec      = 1L;
  uint64_t      lNextTime  = 0;
- uint64_t      lPOffTime  = g_Timer + g_Config.m_PowerOff;
+ uint64_t      lPOffTime  = g_SMSTimer + g_Config.m_PowerOff;
  int           lfVolume   = !( s_Player.m_Flags & SMS_FLAGS_SPDIF );
  int           lfSeekable = s_Player.m_pCont -> m_Flags & SMS_CONT_FLAGS_SEEKABLE;
 
@@ -1152,11 +1152,11 @@ repeat:
 
   if ( lBtn ) {
 
-   lPOffTime = g_Timer + g_Config.m_PowerOff;
+   lPOffTime = g_SMSTimer + g_Config.m_PowerOff;
 
-   if ( g_Timer <= lNextTime ) goto skip;
+   if ( g_SMSTimer <= lNextTime ) goto skip;
 
-   lNextTime = g_Timer + 300;
+   lNextTime = g_SMSTimer + 300;
 
    if (  ( lBtn == SMS_PAD_SELECT || lBtn == RC_PAUSE ) && *( int* )&s_Player.m_AudioTime  ) {
 
@@ -1185,7 +1185,7 @@ repeat:
 
       if ( lBtn == SMS_PAD_START || lBtn == RC_PLAY ) {
 
-       lPOffTime = g_Timer + g_Config.m_PowerOff;
+       lPOffTime = g_SMSTimer + g_Config.m_PowerOff;
        break;
 
       }  /* end if */
@@ -1273,7 +1273,7 @@ resume:
     s_Player.m_pIPUCtx -> Resume  ();
     s_Player.m_Flags &= ~SMS_FLAGS_MENU;
 
-    lPOffTime = g_Timer + g_Config.m_PowerOff;
+    lPOffTime = g_SMSTimer + g_Config.m_PowerOff;
 
     goto resume;
 
@@ -1399,7 +1399,7 @@ exit:
 
    }  /* end if */
 
-  } else if ( g_Config.m_PowerOff > 0 && g_Timer >= lPOffTime ) SMS_IOPowerOff ();
+  } else if ( g_Config.m_PowerOff > 0 && g_SMSTimer >= lPOffTime ) SMS_IOPowerOff ();
 skip:
   g_CDDASpeed = 3;
 

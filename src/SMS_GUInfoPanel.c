@@ -90,7 +90,7 @@ GUIObject* SMS_GUInfo ( SMS_Container* apCont ) {
   "mflo %1\n\t"
   "1:\n\t"
   ".set at\n\t"
-  : "=r"( lGB ), "=r"( lMB ), "=r"( lKB ) : "r"( apCont -> m_pFileCtx -> m_Size )
+  : "=&r"( lGB ), "=&r"( lMB ), "=&r"( lKB ) : "r"( apCont -> m_pFileCtx -> m_Size )
  );
 
  if ( lGB ) {

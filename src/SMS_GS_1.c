@@ -381,7 +381,12 @@ void GSContext_RenderTexSprite ( GSTexSpritePacket* apPkt, int aX, int anY, int 
  u64           lXYZ0;
  u64           lXYZ1;
 
- __asm__ __volatile__ (
+ do {  /* the code changes its inputs */
+  __typeof__(  ( aX ) + 0  ) lAsm0 = aX;
+  __typeof__(  ( anY ) + 0  ) lAsm1 = anY;
+  __typeof__(  ( aWidth ) + 0  ) lAsm2 = aWidth;
+  __typeof__(  ( aHeight ) + 0  ) lAsm3 = aHeight;
+  __asm__ __volatile__ (
   ".set noreorder\n\t"
   ".set noat\n\t"
   "pcpyld   $ra, $ra, $ra\n\t"
@@ -403,8 +408,11 @@ void GSContext_RenderTexSprite ( GSTexSpritePacket* apPkt, int aX, int anY, int 
   "pcpyud   $ra, $ra, $ra\n\t"
   ".set at\n\t"
   ".set reorder\n\t"
-  : "=r"( lXYZ0 ), "=r"( lXYZ1 ) : "r"( aX ), "r"( anY ), "r"( aWidth ), "r"( aHeight ) : "a0", "a1", "a2", "v0", "v1"
- );
+  : "=&r"( lXYZ0 ), "=&r"( lXYZ1 ), "+r"( lAsm0 ), "+r"( lAsm1 ), "+r"( lAsm2 ), "+r"( lAsm3 )
+  : 
+  : "a0", "a1", "a2", "v0", "v1", "memory"
+  );
+ } while ( 0 );
 
  apPkt -> m_VIFCodes[ 0 ]       = 0;
  apPkt -> m_VIFCodes[ 1 ]       = VIF_DIRECT( 7 );
@@ -430,7 +438,12 @@ void GSContext_RenderVGRect ( u64*           apDMA, int aX, int anY, int aWidth,
  GSRegXYZ lXYZ0;
  GSRegXYZ lXYZ1;
 
- __asm__ __volatile__ (
+ do {  /* the code changes its inputs */
+  __typeof__(  ( aX ) + 0  ) lAsm0 = aX;
+  __typeof__(  ( anY ) + 0  ) lAsm1 = anY;
+  __typeof__(  ( aWidth ) + 0  ) lAsm2 = aWidth;
+  __typeof__(  ( aHeight ) + 0  ) lAsm3 = aHeight;
+  __asm__ __volatile__ (
   ".set noreorder\n\t"
   ".set noat\n\t"
   "pcpyld   $ra, $ra, $ra\n\t"
@@ -452,8 +465,11 @@ void GSContext_RenderVGRect ( u64*           apDMA, int aX, int anY, int aWidth,
   "pcpyud   $ra, $ra, $ra\n\t"
   ".set at\n\t"
   ".set reorder\n\t"
-  : "=r"( lXYZ0.m_Value ), "=r"( lXYZ1.m_Value ) : "r"( aX ), "r"( anY ), "r"( aWidth ), "r"( aHeight ) : "a0", "a1", "a2", "v0", "v1"
- );
+  : "=&r"( lXYZ0.m_Value ), "=&r"( lXYZ1.m_Value ), "+r"( lAsm0 ), "+r"( lAsm1 ), "+r"( lAsm2 ), "+r"( lAsm3 )
+  : 
+  : "a0", "a1", "a2", "v0", "v1", "memory"
+  );
+ } while ( 0 );
 
  apDMA[ 0 ] = GIF_TAG( 1, 1, 0, 0, 1, 7 );
  apDMA[ 1 ] = ( u64 )GS_PRIM | (  ( u64 )GS_RGBAQ <<  4  ) | (  ( u64 )GS_XYZ2  <<  8  )
@@ -493,6 +509,35 @@ void GS_InitStoreImage ( GSStoreImage* apPkt, unsigned int aSrc, int aX, int anY
 
 }  /* end GS_InitStoreImage */
 
+/* The FIFO takes 128-bit reads only, and the compiler splits a u128 access into two 64-bit ones. */
+static inline void _read_vif1_fifo ( void* apDst ) {
+
+ __asm__ __volatile__(
+  ".set push\n\t"
+  ".set noat\n\t"
+  "lq   $1, 0(%1)\n\t"
+  "sq   $1, 0(%0)\n\t"
+  ".set pop\n\t"
+  :: "r"( apDst ), "r"( 0x10005000 ) : "$1", "memory"
+ );
+
+}  /* end _read_vif1_fifo */
+
+static inline void _write_vif1_fifo ( unsigned int aCode ) {
+
+ u64 lData[ 2 ] __attribute__(  ( aligned( 16 ) )  ) = { aCode, 0 };
+
+ __asm__ __volatile__(
+  ".set push\n\t"
+  ".set noat\n\t"
+  "lq   $1, 0(%0)\n\t"
+  "sq   $1, 0(%1)\n\t"
+  ".set pop\n\t"
+  :: "r"( lData ), "r"( 0x10005000 ) : "$1", "memory"
+ );
+
+}  /* end _write_vif1_fifo */
+
 void GS_StoreImage ( GSStoreImage* apPkt, void* apDst ) {
 
  int  lW, lH, lHH, lSize;
@@ -502,7 +547,6 @@ void GS_StoreImage ( GSStoreImage* apPkt, void* apDst ) {
 
  volatile unsigned int*  lpVIFStat  = ( volatile unsigned int*  )0x10003C00;
  volatile u64*           lpGSBusDir = ( volatile u64*           )0x12001040;
- volatile u128*          lpVIFIFO   = ( volatile u128*          )0x10005000;
 
  lW = apPkt -> m_TRXREGVal.RRW;
  lH = apPkt -> m_TRXREGVal.RRH;
@@ -594,26 +638,26 @@ void GS_StoreImage ( GSStoreImage* apPkt, void* apDst ) {
 
  for ( lW = 0; lW < lRemQ; ++lW ) {
   while (   !( lpVIFStat[ 0 ] & 0x1F000000 )  );
-  (  ( u128* )apDst  )[ lW ] = lpVIFIFO[ 0 ];
+  _read_vif1_fifo (  ( u128* )apDst + lW  );
  }  /* end for */
 
  apDst = (  ( u128* )apDst  ) + lRemQ;
 
  if ( lRemB ) {
   while (   !( lpVIFStat[ 0 ] & 0x1F000000 )  );
-  lTmp = lpVIFIFO[ 0 ];
+  _read_vif1_fifo ( &lTmp );
   for ( lW = 0; lW < lRemB; ++lW )
    (  ( unsigned char* )apDst  )[ lW ] = (  ( unsigned char* )&lTmp  )[ lW ];
   while ( lRSize-- ) {
    while (   !( lpVIFStat[ 0 ] & 0x1F000000 )  );
-   lpVIFIFO[ 0 ];
+   _read_vif1_fifo ( &lTmp );
   }  /* end for */
  }  /* end if */
 
  lpVIFStat [ 0 ] = 0;
  lpGSBusDir[ 0 ] = 0;
  *GS_CSR         = 2;
- lpVIFIFO  [ 0 ] = 0x06000000;
+ _write_vif1_fifo ( 0x06000000 );  /* MSKPATH3 off */
 
 }  /* end GS_StoreImage */
 

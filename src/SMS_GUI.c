@@ -333,7 +333,7 @@ static void QueryPad0 ( void ) {
   s_PrevBtn = 0;
   s_Repeat  = 0;
 
-  if ( g_Config.m_PowerOff > 0 && g_Timer >= s_PowerOffTimer ) SMS_IOPowerOff ();
+  if ( g_Config.m_PowerOff > 0 && g_SMSTimer >= s_PowerOffTimer ) SMS_IOPowerOff ();
 
  }  /* end else */
 
@@ -727,19 +727,19 @@ void GUI_Initialize ( int afCold ) {
   lSts = SMS_LoadConfig ();
 
   i      = PAD_State ( 0, 0 );
-  lTimer = g_Timer;
+  lTimer = g_SMSTimer;
 
   while (  i != SMS_PAD_STATE_STABLE && i != SMS_PAD_STATE_FINDCTP1 ) {
 
    i = PAD_State ( 0, 0 );
 
-   if ( g_Timer - lTimer > 2000 ) break;
+   if ( g_SMSTimer - lTimer > 2000 ) break;
 
   }  /* end while */
 
   PAD_SetMainMode ( 0, 0, SMS_PAD_MMODE_DIGITAL, SMS_PAD_MMODE_LOCK );
 
-  lTimer = g_Timer;
+  lTimer = g_SMSTimer;
 
   while ( 1 ) {
 
@@ -760,7 +760,7 @@ void GUI_Initialize ( int afCold ) {
     lfNoXH = 1;
     break;
 
-   } else if ( g_Timer - lTimer > 1000 ) break;
+   } else if ( g_SMSTimer - lTimer > 1000 ) break;
 
   }  /* end while */
 
@@ -868,7 +868,7 @@ u64           GUI_WaitEvent ( void ) {
 
  while ( !retVal ) {
 
-  s_PowerOffTimer = g_Timer + g_Config.m_PowerOff;
+  s_PowerOffTimer = g_SMSTimer + g_Config.m_PowerOff;
 
   WaitSema ( s_EventSema );
 
@@ -907,13 +907,13 @@ int GUI_WaitButtons ( int anButtons, unsigned* apButtons, int aTimeout ) {
  int           i, retVal;
  u64           lTime;
 
- lTime = g_Timer + aTimeout;
+ lTime = g_SMSTimer + aTimeout;
 
  while ( 1 ) {
 
   retVal = GUI_ReadButtons ();
 
-  if ( g_Timer < lTime || !retVal ) continue;
+  if ( g_SMSTimer < lTime || !retVal ) continue;
 
   for ( i = 0; i < anButtons; ++i ) if ( retVal == apButtons[ i ] ) goto end;
 
