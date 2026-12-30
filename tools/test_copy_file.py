@@ -47,11 +47,12 @@ prefix = shim + r'''
 typedef uint64_t u64;
 #define STIO_PF_LOAD( x )     __atomic_load_n ( &( x ), __ATOMIC_SEQ_CST )
 #define STIO_PF_STORE( x, v ) __atomic_store_n ( &( x ), ( v ), __ATOMIC_SEQ_CST )
-static volatile unsigned g_Timer = 1;
+static volatile unsigned g_SMSTimer = 1;
 ''' + context + "\n" + constants + "\n" + buf_size + r'''
 static unsigned char pattern ( unsigned o ) { return ( unsigned char )( ( o ^ ( o >> 8 ) ^ ( o >> 17 ) ) * 37u + 11u ); }
 /* One source file, opened as cdfs: ( fio ) or mass: ( fileXio ). */
 static unsigned src_size, src_pos, src_usb;
+static int SMS_IsBDMPath ( const char* p ) { return p && ( !strncmp ( p, "mass", 4 ) || !strncmp ( p, "usb", 3 ) || !strncmp ( p, "ata", 3 ) ); }
 static pthread_mutex_t src_lock = PTHREAD_MUTEX_INITIALIZER;
 static int src_read ( void* p, unsigned n ) {
  unsigned i;
@@ -94,7 +95,7 @@ static int fioRead ( int fd, void* p, unsigned n ) {
 static int fioWrite ( int fd, const void* p, int n ) {
  assert ( fd == 20 && n >= 0 );
  if ( dst_len + n > dst_cap ) { dst_cap = ( dst_len + n ) * 2; dst = realloc ( dst, dst_cap ); assert ( dst ); }
- memcpy ( dst + dst_len, p, n ); dst_len += n; ++g_Timer;
+ memcpy ( dst + dst_len, p, n ); dst_len += n; ++g_SMSTimer;
  fio_recv = n; return fio_mode == FIO_NOWAIT ? 0 : n;
 }
 static int fioSync ( int m, int* r ) {

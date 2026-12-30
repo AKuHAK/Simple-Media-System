@@ -2,12 +2,12 @@
 <p class="lead">Some early PlayStation&nbsp;2 models carry a small <b>i.LINK</b> port — Sony's name for
 <b>IEEE&nbsp;1394</b>, the connector the rest of the world calls <b>FireWire</b>. This fork of SMS can bring an
 external i.LINK drive online and play media straight off it, exactly like a USB stick. The drive shows up in the
-device menu as a <code>massN:</code> volume, so once it appears you browse and play from it with the same controls
+device menu as a <code>ilinkN:</code> volume, so once it appears you browse and play from it with the same controls
 you use everywhere else in SMS.</p>
 
 <div class="callout info"><div class="h">ℹ At a glance</div>
 An external <b>FireWire / IEEE&nbsp;1394</b> drive plugged into the PS2's <b>i.LINK</b> port is mounted by SMS as a
-<b>BDM mass device</b> (<code>mass0:</code>, <code>mass1:</code>, …). Format it <b>FAT32</b> or <b>exFAT</b>, turn on
+<b>BDM mass device</b> (<code>ilink0:</code>, <code>ilink1:</code>, …). Format it <b>FAT32</b> or <b>exFAT</b>, turn on
 <b>Autostart i.LINK</b> (or use <b>Start i.LINK now</b>), give it a couple of seconds to be discovered, then browse
 and play. This has been <b>confirmed working on hardware</b> in this fork.</div>
 
@@ -21,9 +21,9 @@ FireWire.</p>
 <p>When SMS starts its i.LINK support, it loads the IOP driver modules that walk the FireWire bus, find any attached
 storage, log in to it and expose its partitions to the console's block-device layer. From that point on the drive is
 just another <b>BDM mass device</b> — the same generic storage plumbing that USB sticks, MX4SIO microSD cards and
-exFAT internal HDDs all ride on. That is why an i.LINK drive appears as <code>massN:</code> and behaves identically to
+exFAT internal HDDs all ride on. That is why an i.LINK drive appears as <code>ilinkN:</code> and behaves identically to
 a USB drive once it is mounted: SMS does not treat i.LINK as a special "kind" of media, only as another source of
-<code>massN:</code> volumes.</p>
+<code>ilinkN:</code> volumes.</p>
 
 <div class="callout amber"><div class="h">Not every PS2 has i.LINK</div>
 Later fat models and slimline PS2s can lack the i.LINK port; do not assume that a fat case guarantees one. If your console has no FireWire connector, this
@@ -42,7 +42,7 @@ the same formatting rules apply.</p>
 <tr><td>Connection</td><td>i.LINK / IEEE&nbsp;1394 / FireWire, into the PS2's i.LINK port</td></tr>
 <tr><td>Device type</td><td>External hard drive or SSD enclosure that implements SBP-2 storage</td></tr>
 <tr><td>Filesystem</td><td><b>FAT32</b> or <b>exFAT</b></td></tr>
-<tr><td>Appears as</td><td><code>massN:</code> (shares the BDM namespace with USB, MX4SIO and ATA/exFAT HDD)</td></tr>
+<tr><td>Appears as</td><td><code>ilinkN:</code></td></tr>
 <tr><td>Role in SMS</td><td>A browsable media source — play video, audio and pictures directly from it</td></tr>
 </tbody>
 </table>
@@ -105,12 +105,12 @@ Because discovery happens shortly after i.LINK starts, plug the drive in and mak
 after the scan, may be missed until the next start.</div>
 
 <h2 id="browse-and-play">Browse &amp; play</h2>
-<p>Once the drive is discovered it appears in the top <b>device menu</b> as a <code>massN:</code> volume. From there it
+<p>Once the drive is discovered it appears in the top <b>device menu</b> as a <code>ilinkN:</code> volume. From there it
 behaves exactly like any other storage device in SMS:</p>
 
 <div class="steps">
 <div class="step"><h3>Pick the device</h3>
-<p>In the device menu at the top, use <b>Left / Right</b> to highlight your i.LINK volume (a <code>massN:</code>
+<p>In the device menu at the top, use <b>Left / Right</b> to highlight your i.LINK volume (a <code>ilinkN:</code>
 entry), then press <b>Down</b> to drop into the file list.</p></div>
 
 <div class="step"><h3>Navigate to your file</h3>
@@ -123,11 +123,9 @@ the left and a clock on the right.</p></div>
 pauses, <b>Start</b> resumes, and <b>Triangle</b> stops and returns you to the browser.</p></div>
 </div>
 
-<div class="callout info"><div class="h">ℹ Which massN: is my i.LINK drive?</div>
-USB, MX4SIO, i.LINK and exFAT/ATA HDD all share the single <code>massN:</code> numbering pool, and the number a device
-gets depends on what started and in what order. If you have several BDM devices connected at once, the simplest way to
-tell them apart is to open each <code>massN:</code> entry and recognise its contents. With only the i.LINK drive
-attached it will typically be <code>mass0:</code>.</div>
+<div class="callout info"><div class="h">ℹ What is my i.LINK drive called?</div>
+The first i.LINK volume is <code>ilink0:</code>, the next <code>ilink1:</code>. USB, MX4SIO and exFAT/ATA drives have names of their own
+and do not change these numbers.</div>
 
 <h2 id="notes">Notes &amp; good to know</h2>
 <ul class="checklist">
@@ -148,7 +146,7 @@ directory layout to build.</li>
 enumerate the devices on it, find the storage node, and log in to it before its partitions can be mounted. That
 handshake takes a short while — on the order of a couple of seconds — whereas USB tends to enumerate faster. The
 practical upshot is simply to have the drive connected, powered and spun up before you start i.LINK, and to wait a
-beat for the <code>massN:</code> entry to appear rather than assuming nothing happened.</p></details>
+beat for the <code>ilinkN:</code> entry to appear rather than assuming nothing happened.</p></details>
 
 <details class="deep"><summary>Can I use i.LINK and the internal HDD together?</summary>
 <p>Yes. i.LINK is an <i>external</i> FireWire device on its own bus, so it does not clash with the internal HDD's

@@ -46,12 +46,13 @@ prefix = shim + r'''
 typedef uint64_t u64;
 #define STIO_PF_LOAD( x )     __atomic_load_n ( &( x ), __ATOMIC_SEQ_CST )
 #define STIO_PF_STORE( x, v ) __atomic_store_n ( &( x ), ( v ), __ATOMIC_SEQ_CST )
-static volatile u64 g_Timer;
+static volatile u64 g_SMSTimer;
 ''' + context + "\n" + constants + r'''
 /* Two descriptors with independent cursors. fxio_lock stands in for the fileXio
  * client lock, which serializes every call; dev_lock guards the bookkeeping. */
 static pthread_mutex_t fxio_lock = PTHREAD_MUTEX_INITIALIZER;
 static pthread_mutex_t dev_lock = PTHREAD_MUTEX_INITIALIZER;
+static int SMS_IsBDMPath ( const char* p ) { return p && ( !strncmp ( p, "mass", 4 ) || !strncmp ( p, "usb", 3 ) || !strncmp ( p, "ata", 3 ) ); }
 static unsigned dev_size, dev_pos[ 2 ], dev_reads, dev_delay_us, dev_inflight[ 2 ], dev_closes, dev_opens;
 static unsigned dev_fail_at = ~0U;         /* first offset whose read fails */
 static unsigned char *dev_dst_lo, *dev_dst_hi;

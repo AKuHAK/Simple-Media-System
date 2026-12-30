@@ -131,7 +131,8 @@ inspection. Test a short output before converting a library.
 
 ## Development and documentation
 
-The EE application retains `ps2dev/ps2dev:v1.0` / EE GCC 3.2.3. Normal builds use
+The EE application is built in `ghcr.io/ps2homebrew/ps2homebrew:main` (EE GCC 15, the
+current PS2SDK). Normal builds use
 committed compressed IOP modules; rebuilding drivers is a separate workflow.
 See [building](https://nathanneurotic.github.io/Simple-Media-System/building.html)
 and [architecture/testing](https://nathanneurotic.github.io/Simple-Media-System/developers.html).

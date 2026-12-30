@@ -95,15 +95,7 @@ endif
 #
 # Deliberately OFF by default: release builds must not flash diagnostic codes at users.
 ifeq ($(SMS_DIAG),1)
-  # -G4096, NOT -G0. Re-enabling the crumb bodies pushes this tree past the GP-relative
-  # addressing window at the release setting of -G8192, so the threshold has to come down --
-  # but only as far as it must. -G0 was tried first and disables small-data entirely, which is
-  # a large codegen change from the release build; a tester then reported the diagnostic ELF
-  # black-screening on a PSX while the release ELF booted, and a build that does not start is
-  # useless as a diagnostic. -G4096 is the largest value that still links, so objects under
-  # 4 KB stay GP-addressed exactly as in release and the two builds differ as little as
-  # possible. NOT confirmed as the black-screen cause -- it is the variable worth removing.
-  EE_CFLAGS += -DSMS_DIAG -G4096
+  EE_CFLAGS += -DSMS_DIAG
 endif
 
 EE_OBJS := $(EE_OBJS:%=$(EE_OBJ_DIR)%)
@@ -142,7 +134,7 @@ $(EE_OBJ_DIR)%.o : $(EE_OBJ_DIR)%.c
 
 # The clock, network and update code is compiled -G0: the release build's small-data window
 # ( -G8192 ) is full, so these files keep their data out of it and export functions only.
-UPD_CFLAGS = $(filter-out -G8192 -G4096,$(EE_CFLAGS)) -G0 -fno-common $(UPD_DEFS)
+UPD_CFLAGS = $(EE_CFLAGS) -fno-common $(UPD_DEFS)
 TLS_INCS   = -Ithird_party/mbedtls-port -I$(MBEDTLS_DIR)include -DMBEDTLS_CONFIG_FILE=\"sms_mbedtls_config.h\"
 
 $(EE_OBJ_DIR)SMS_UpdateCore.o : $(EE_SRC_DIR)SMS_UpdateCore.c

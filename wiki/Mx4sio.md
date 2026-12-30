@@ -1,16 +1,16 @@
 # MX4SIO (microSD)
 
-**MX4SIO** is a microSD adapter that plugs into the PlayStation 2's memory-card slot and talks to the console over its **SIO2** bus. This build of SMS mounts the card as a `massN:` device and plays media straight off it — video, audio and pictures — **reliably**. Working MX4SIO playback is the headline feature of this fork, and the card gets its own device icon in the menu so you can tell it apart from USB.
+**MX4SIO** is a microSD adapter that plugs into the PlayStation 2's memory-card slot and talks to the console over its **SIO2** bus. This build of SMS mounts the card as a `mx4sioN:` device and plays media straight off it — video, audio and pictures — **reliably**. Working MX4SIO playback is the headline feature of this fork, and the card gets its own device icon in the menu so you can tell it apart from USB.
 
 ℹ MX4SIO is not MMCE
 
- Two very different SD-card adapters live in the memory-card slot. **MX4SIO** is an SD/SPI adapter that SMS reads as a **BDM mass-storage device** (`massN:`), sharing that namespace with USB, exFAT HDD and i.LINK. An **MMCE** device (SD2PSX or MemCard PRO2) speaks a different protocol and mounts as `mmce0:` / `mmce1:`. Because both sit on the same SIO2 / memory-card bus, **only one can be active at a time**. If you own an SD2PSX or MemCard PRO2, see [MMCE (SD2PSX)](https://nathanneurotic.github.io/Simple-Media-System/mmce.html) instead.
+ Two very different SD-card adapters live in the memory-card slot. **MX4SIO** is an SD/SPI adapter that SMS reads as a **BDM mass-storage device** (`mx4sioN:`), like USB, exFAT HDD and i.LINK. An **MMCE** device (SD2PSX or MemCard PRO2) speaks a different protocol and mounts as `mmce0:` / `mmce1:`. Because both sit on the same SIO2 / memory-card bus, **only one can be active at a time**. If you own an SD2PSX or MemCard PRO2, see [MMCE (SD2PSX)](https://nathanneurotic.github.io/Simple-Media-System/mmce.html) instead.
 
 ## What MX4SIO is
 
-An MX4SIO adapter takes a microSD card and presents it to the PS2 through the memory-card slot, communicating over the console's **SIO2** controller bus (the same bus the pad and memory card use). To SMS the card looks like any other **BDM** (Block Device Manager) mass-storage volume: it is mounted from the FAT/exFAT layer and surfaces as `massN:`, exactly the abstraction USB, exFAT-over-ATA and i.LINK all share. That means SMS does not need a special "MX4SIO file browser" — it simply browses the card's raw filesystem and plays whatever media files it finds, wherever they sit. There is no mandatory folder tree to build.
+An MX4SIO adapter takes a microSD card and presents it to the PS2 through the memory-card slot, communicating over the console's **SIO2** controller bus (the same bus the pad and memory card use). To SMS the card looks like any other **BDM** (Block Device Manager) mass-storage volume: it is mounted from the FAT/exFAT layer and surfaces as `mx4sioN:` through the same layer as USB, exFAT-over-ATA and i.LINK. That means SMS does not need a special "MX4SIO file browser" — it simply browses the card's raw filesystem and plays whatever media files it finds, wherever they sit. There is no mandatory folder tree to build.
 
-In the device menu the card appears with the same `massN:` naming as the other mass devices, where `N` is `0`, `1`, `2`… depending on what else is mounted. Point the browser at the card, walk into your folders, and open a file.
+In the device menu the card appears as `mx4sio0:`, where `N` is `0`, `1`, `2`… depending on what else is mounted. Point the browser at the card, walk into your folders, and open a file.
 
 ## Why it is the headline feature
 
@@ -70,7 +70,7 @@ Once MX4SIO is running, the card shows up in the **device menu** (the top row of
 
 ℹ Telling MX4SIO apart from USB
 
- USB and MX4SIO both live in the `massN:` namespace, so under the hood they are the same kind of device. SMS keeps them visually distinct in the device bar by giving MX4SIO its **own icon** — so even with a USB stick and an MX4SIO card mounted at the same time, you can see at a glance which one you are on.
+ USB and MX4SIO are both BDM devices, so under the hood they work the same way. SMS keeps them visually distinct in the device bar by giving MX4SIO its **own icon** — so even with a USB stick and an MX4SIO card mounted at the same time, you can see at a glance which one you are on.
 
 ## MX4SIO vs MMCE
 
@@ -79,8 +79,8 @@ This is the one gotcha worth internalising. Both MX4SIO and MMCE devices physica
 |  | MX4SIO | MMCE (SD2PSX / MemCard PRO2) |
 | --- | --- | --- |
 | Card type | microSD in an SD/SPI adapter | SD card in an SD2PSX or MemCard PRO2 |
-| How SMS sees it | BDM mass storage — `massN:` | MMCE device — `mmce0:` / `mmce1:` |
-| Shares the slot with | USB / HDD / i.LINK (the `massN:` pool) | Its own `mmce` namespace |
+| How SMS sees it | BDM mass storage — `mx4sioN:` | MMCE device — `mmce0:` / `mmce1:` |
+| Handled together with | USB / HDD / i.LINK (BDM) | Its own `mmce` namespace |
 | Enable via | Autostart MX4SIO / Start MX4SIO now | Autostart MMCE / Start MMCE now |
 | Device icon | Its own icon, distinct from USB | Its own icon |
 

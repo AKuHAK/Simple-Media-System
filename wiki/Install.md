@@ -97,7 +97,7 @@ Connect the drive, then start the matching device from the SMS device menu or it
 
 ℹ Device names you'll see
 
- BDM mass-storage devices (USB, MX4SIO, exFAT HDD, i.LINK) all appear as `massN:` where N is 0, 1, 2… MMCE units show as `mmce0:`/`mmce1:`, the internal APA HDD as `hdd0:`, UDPFS as `udpfs:`, and optical discs via `cdfs`. You rarely need to type these — you pick devices by their icon — but they show up in the status line's path.
+ BDM mass-storage devices (USB, MX4SIO, exFAT HDD, i.LINK) appear as `usbN:`, `mx4sioN:`, `ataN:` and `ilinkN:`, where N is 0, 1, 2… MMCE units show as `mmce0:`/`mmce1:`, the internal APA HDD as `hdd0:`, UDPFS as `udpfs:`, and optical discs via `cdfs`. You rarely need to type these — you pick devices by their icon — but they show up in the status line's path.
 
 ## Next steps
 

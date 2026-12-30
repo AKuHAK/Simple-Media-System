@@ -49,6 +49,7 @@ static void *allocate(size_t n) { return ++allocations==fail_at?NULL:malloc(n); 
 static void *aligned(size_t a,size_t n) { return ++allocations==fail_at?NULL:memalign(a,n); }
 #define malloc allocate
 #define memalign aligned
+static int SMS_IsBDMPath ( const char* p ) { return p && ( !strncmp ( p, "mass", 4 ) || !strncmp ( p, "usb", 3 ) || !strncmp ( p, "ata", 3 ) ); }
 static int fileXioOpen(const char *name,int flags) {
  assert(!strcmp(name,path) && flags==O_RDONLY);++opens;return open_failure?-1:42;
 }

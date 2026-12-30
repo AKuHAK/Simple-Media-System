@@ -126,14 +126,19 @@ static void GUI_Initialize(int cold) { (void)cold; applied=g_Config; ++inits; }
 /* drivers: only the one for the late device brings anything back; SMS_IOPStartHDD mounts no partition */
 static const char *late;
 static int start(const char *device) { if(strncmp(late,device,strlen(device))) return 0; mount(late); return 1; }
-static int SMS_IOPStartUSB(int a) { (void)a; return start("mass"); }
+static int SMS_IOPStartUSB(int a) { (void)a; return start("mass")|start("usb"); }
+static int SMS_IOPStartATA(int a) { (void)a; return start("ata"); }
+static int SMS_IOPStartILINK(int a) { (void)a; return start("ilink"); }
+static int SMS_ArgsNeedATA(void) { return 0; }
+static char g_BDMDev[4][12];
 static int SMS_IOPStartMX4SIO(int a) { (void)a; return 0; }
 static int SMS_IOPStartHDD(int a) { (void)a; return 1; }
 static int SMS_IOPStartUDPFS(int a) { (void)a; return start("udpfs"); }
 static int SMS_IOPStartMMCE(int a) { (void)a; if(start("mmce")) g_IOPFlags|=SMS_IOPF_MMCE; return 0; }
-static int checkConnectedMassDev(int unit) { char name[8]; sprintf(name,"mass%d:",unit); return reachable(name); }
+static int checkConnectedMassDev(int unit) { char name[16]; sprintf(name,"usb%d:",unit); if(!reachable(name)) return 0; sprintf(g_BDMDev[unit],"usb%d",unit); return 1; }
 """ + "\n".join([
     optional(cfg, r"^int +g_BootDisplayMode[^\n]*"), optional(iop, r"^int +g_CfgLate;"),
+    line(iop, r"^static const char\* const s_BDMType[^\n]*"), function(iop, "SMS_IsBDMPath"),
     function(cfg, "_derive_smb_path"), function(cfg, "SMS_ConfigSetCWD"), function(cfg, "_mc_get_info"),
     optional(cfg, r"^static int +s_CfgPtr [^\n]*"), optional(cfg, r"^static char s_CfgPtrName\[[^\n]*"),
     function(cfg, "_follow_cfg_pointer") if "_follow_cfg_pointer" in cfg else "",
@@ -144,6 +149,7 @@ static int checkConnectedMassDev(int unit) { char name[8]; sprintf(name,"mass%d:
     "static void config_block(void) {\n" + iop_block + "\n}",
 ]) + r"""
 int main(int argc,char **argv) {
+ const int lfVideo=0;                                /* no -video option */
  static SMSConfig saved;
  const char *boot=argv[1], *config=argv[2];
  int expected_inits=atoi(argv[7]), expected_mode=(int)strtol(argv[8],NULL,0);
@@ -184,6 +190,8 @@ int main(int argc,char **argv) {
 D, HD, NTSC, PAL = "0xFF", "0x51", "0x02", "0x03"
 cases = [  # name, argv[0], SMS.cfg, saved skin, saved mode, late device, card, GUI inits, final mode[, pad override]
     ("USB, saved skin", "mass:/SMS/SMS.ELF", "mass0:/SMS/SMS.cfg", "SMS", D, "mass0:", 1, 2, D),
+    ("usb0:, saved skin", "usb0:/SMS/SMS.ELF", "usb0:/SMS/SMS.cfg", "SMS", D, "usb0:", 1, 2, D),
+    ("ata0:, saved 1080i", "ata0:/SMS/SMS.ELF", "ata0:/SMS/SMS.cfg", "-", HD, "ata0:", 1, 2, HD),
     ("USB, saved 1080i", "mass:/SMS/SMS.ELF", "mass0:/SMS/SMS.cfg", "-", HD, "mass0:", 1, 2, HD),
     ("USB, saved picture position only", "mass:/SMS/SMS.ELF", "mass0:/SMS/SMS.cfg", "-", D, "mass0:", 1, 2, D),
     ("USB, first boot without SMS.cfg", "mass:/SMS/SMS.ELF", "-", "-", D, "mass0:", 1, 1, D),
@@ -194,7 +202,7 @@ cases = [  # name, argv[0], SMS.cfg, saved skin, saved mode, late device, card, 
     ("udpfs server unreachable, config on the card", "udpfs:/SMS/SMS.ELF", "mc0:/SMS/SMS.cfg", "SMS", D, "-", 1, 2, D),
     ("memory card", "mc0:/SMS/SMS.ELF", "mc0:/SMS/SMS.cfg", "SMS", HD, "-", 1, 1, HD),
     ("host:, config on the card", "host:SMS.ELF", "mc0:/SMS/SMS.cfg", "SMS", HD, "-", 1, 1, HD),
-    ("host:, no card, config on USB", "host:SMS.ELF", "mass0:/SMS.cfg", "SMS", D, "mass0:", 0, 2, D),
+    ("host:, no card, config on USB", "host:SMS.ELF", "usb0:/SMS.cfg", "SMS", D, "usb0:", 0, 2, D),
     ("USB, saved 1080i, SELECT+R1", "mass:/SMS/SMS.ELF", "mass0:/SMS/SMS.cfg", "-", HD, "mass0:", 1, 2, NTSC, NTSC),
     ("USB, saved auto mode, SELECT+R2", "mass:/SMS/SMS.ELF", "mass0:/SMS/SMS.cfg", "-", D, "mass0:", 1, 2, PAL, PAL),
     ("HDD, 1080i on the card, SELECT+R2", "pfs0:/SMS/SMS.ELF", "mc0:/SMS/SMS.cfg", "-", HD, "-", 1, 2, PAL, PAL),

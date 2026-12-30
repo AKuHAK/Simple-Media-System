@@ -1,16 +1,16 @@
 # i.LINK (IEEE 1394 / FireWire)
 
-Some early PlayStation 2 models carry a small **i.LINK** port — Sony's name for **IEEE 1394**, the connector the rest of the world calls **FireWire**. This fork of SMS can bring an external i.LINK drive online and play media straight off it, exactly like a USB stick. The drive shows up in the device menu as a `massN:` volume, so once it appears you browse and play from it with the same controls you use everywhere else in SMS.
+Some early PlayStation 2 models carry a small **i.LINK** port — Sony's name for **IEEE 1394**, the connector the rest of the world calls **FireWire**. This fork of SMS can bring an external i.LINK drive online and play media straight off it, exactly like a USB stick. The drive shows up in the device menu as a `ilinkN:` volume, so once it appears you browse and play from it with the same controls you use everywhere else in SMS.
 
 ℹ At a glance
 
- An external **FireWire / IEEE 1394** drive plugged into the PS2's **i.LINK** port is mounted by SMS as a **BDM mass device** (`mass0:`, `mass1:`, …). Format it **FAT32** or **exFAT**, turn on **Autostart i.LINK** (or use **Start i.LINK now**), give it a couple of seconds to be discovered, then browse and play. This has been **confirmed working on hardware** in this fork.
+ An external **FireWire / IEEE 1394** drive plugged into the PS2's **i.LINK** port is mounted by SMS as a **BDM mass device** (`ilink0:`, `ilink1:`, …). Format it **FAT32** or **exFAT**, turn on **Autostart i.LINK** (or use **Start i.LINK now**), give it a couple of seconds to be discovered, then browse and play. This has been **confirmed working on hardware** in this fork.
 
 ## What is i.LINK?
 
 **i.LINK** is Sony's branding for the **IEEE 1394** serial bus — the same standard sold elsewhere as **FireWire** (Apple) or **Lynx** (Texas Instruments). Many PS2 models expose a 4-pin i.LINK port on the front or side of the console. It was originally intended for connecting the PS2 to other PS2s and to digital video gear; in practice, on homebrew, it is a handy way to attach an **external hard drive or SSD enclosure** that speaks FireWire.
 
-When SMS starts its i.LINK support, it loads the IOP driver modules that walk the FireWire bus, find any attached storage, log in to it and expose its partitions to the console's block-device layer. From that point on the drive is just another **BDM mass device** — the same generic storage plumbing that USB sticks, MX4SIO microSD cards and exFAT internal HDDs all ride on. That is why an i.LINK drive appears as `massN:` and behaves identically to a USB drive once it is mounted: SMS does not treat i.LINK as a special "kind" of media, only as another source of `massN:` volumes.
+When SMS starts its i.LINK support, it loads the IOP driver modules that walk the FireWire bus, find any attached storage, log in to it and expose its partitions to the console's block-device layer. From that point on the drive is just another **BDM mass device** — the same generic storage plumbing that USB sticks, MX4SIO microSD cards and exFAT internal HDDs all ride on. That is why an i.LINK drive appears as `ilinkN:` and behaves identically to a USB drive once it is mounted: SMS does not treat i.LINK as a special "kind" of media, only as another source of `ilinkN:` volumes.
 
 Not every PS2 has i.LINK
 
@@ -25,7 +25,7 @@ i.LINK storage in SMS is for **external FireWire drives**: a hard disk or SSD in
 | Connection | i.LINK / IEEE 1394 / FireWire, into the PS2's i.LINK port |
 | Device type | External hard drive or SSD enclosure that implements SBP-2 storage |
 | Filesystem | **FAT32** or **exFAT** |
-| Appears as | `massN:` (shares the BDM namespace with USB, MX4SIO and ATA/exFAT HDD) |
+| Appears as | `ilinkN:` |
 | Role in SMS | A browsable media source — play video, audio and pictures directly from it |
 
 ℹ A modest note on tested drives
@@ -74,11 +74,11 @@ Have the drive connected and ready first
 
 ## Browse & play
 
-Once the drive is discovered it appears in the top **device menu** as a `massN:` volume. From there it behaves exactly like any other storage device in SMS:
+Once the drive is discovered it appears in the top **device menu** as a `ilinkN:` volume. From there it behaves exactly like any other storage device in SMS:
 
 ### Pick the device
 
-In the device menu at the top, use **Left / Right** to highlight your i.LINK volume (a `massN:` entry), then press **Down** to drop into the file list.
+In the device menu at the top, use **Left / Right** to highlight your i.LINK volume (a `ilinkN:` entry), then press **Down** to drop into the file list.
 
 ### Navigate to your file
 
@@ -88,9 +88,9 @@ In the file list, move with **Up / Down**, page through long lists with **L1 / L
 
 Open a video, track or picture and it plays straight from the FireWire drive. During playback, **Select** pauses, **Start** resumes, and **Triangle** stops and returns you to the browser.
 
-ℹ Which massN: is my i.LINK drive?
+ℹ What is my i.LINK drive called?
 
- USB, MX4SIO, i.LINK and exFAT/ATA HDD all share the single `massN:` numbering pool, and the number a device gets depends on what started and in what order. If you have several BDM devices connected at once, the simplest way to tell them apart is to open each `massN:` entry and recognise its contents. With only the i.LINK drive attached it will typically be `mass0:`.
+ The first i.LINK volume is `ilink0:`, the next `ilink1:`. USB, MX4SIO and exFAT/ATA drives have names of their own and do not change these numbers.
 
 ## Notes & good to know
 
@@ -102,7 +102,7 @@ Open a video, track or picture and it plays straight from the FireWire drive. Du
 
 <details><summary>Why does i.LINK take a moment to show up, when USB is instant?</summary>
 
-FireWire storage is reached over a discovery-and-login handshake: after the bus comes up, the driver has to enumerate the devices on it, find the storage node, and log in to it before its partitions can be mounted. That handshake takes a short while — on the order of a couple of seconds — whereas USB tends to enumerate faster. The practical upshot is simply to have the drive connected, powered and spun up before you start i.LINK, and to wait a beat for the `massN:` entry to appear rather than assuming nothing happened.
+FireWire storage is reached over a discovery-and-login handshake: after the bus comes up, the driver has to enumerate the devices on it, find the storage node, and log in to it before its partitions can be mounted. That handshake takes a short while — on the order of a couple of seconds — whereas USB tends to enumerate faster. The practical upshot is simply to have the drive connected, powered and spun up before you start i.LINK, and to wait a beat for the `ilinkN:` entry to appear rather than assuming nothing happened.
 
 </details>
 

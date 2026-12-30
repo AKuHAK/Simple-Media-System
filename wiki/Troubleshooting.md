@@ -54,7 +54,7 @@ Three resource pairs cannot both be active in one boot:
 
 ℹ How devices are named
 
- BDM mass devices (USB, MX4SIO, ATA/exFAT, i.LINK) all share the `massN:` namespace, with `N` counting up from 0. MMCE devices are `mmce0:` / `mmce1:`. The internal APA/PFS HDD is `hdd0:`, and the UDPFS folder is `udpfs:`. If a device is present but numbered differently than you expect, that's usually just the mount order — check the path shown on the status line at the bottom of the screen.
+ BDM mass devices (USB, MX4SIO, ATA/exFAT, i.LINK) are named after their kind: `usbN:`, `mx4sioN:`, `ataN:`, `ilinkN:`, with `N` counting up from 0. MMCE devices are `mmce0:` / `mmce1:`. The internal APA/PFS HDD is `hdd0:`, and the UDPFS folder is `udpfs:`. If a device is present but numbered differently than you expect, that's usually just the mount order — check the path shown on the status line at the bottom of the screen.
 
 ## An SMB share won't connect
 

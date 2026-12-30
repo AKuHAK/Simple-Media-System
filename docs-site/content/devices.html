@@ -8,7 +8,7 @@ of the playback sources.</p>
 <div class="callout info"><div class="h">ℹ The short version</div>
 A fresh config has <b>optional Autostart choices off</b> — you switch on the sources you actually use, either permanently
 (<b>Autostart</b>) or once (<b>Start&nbsp;now</b>). USB, MX4SIO, ATA/exFAT and i.LINK are all "BDM mass" devices and
-share the <code>massN:</code> naming (<code>mass0:</code>, <code>mass1:</code>, …). MMCE cards get their own
+are named after their kind: <code>usb0:</code>, <code>ata0:</code>, <code>mx4sio0:</code>, <code>ilink0:</code>. MMCE cards get their own
 <code>mmce0:</code>/<code>mmce1:</code>, while the folder-served network drive mounts as <code>udpfs:</code>.
 MX4SIO and MMCE share SIO2; APA and ATA/exFAT share ATA; and SMB/host and UDPFS provide two mutually exclusive
 network stacks. Choose only one member of each pair per boot.</div>
@@ -40,8 +40,8 @@ name helps you read the status line and understand which device you're on.</p>
 <table>
 <thead><tr><th>Mount name</th><th>What it is</th></tr></thead>
 <tbody>
-<tr><td><code>mass0:</code>, <code>mass1:</code>, …</td><td><b>BDM mass storage.</b> USB, MX4SIO microSD, ATA/exFAT internal HDD and i.LINK drives all share this one namespace. The number (<code>N</code>&nbsp;=&nbsp;0,&nbsp;1,&nbsp;2…) is assigned in the order the volumes are discovered, <i>not</i> by which kind of device it is — so <code>mass0:</code> might be USB on one boot and your MX4SIO card on another, depending on what started first.</td></tr>
-<tr><td><code>mmce0:</code>, <code>mmce1:</code></td><td><b>MMCE cards.</b> An SD2PSX or MemCard PRO2 in memory-card slot&nbsp;1 or slot&nbsp;2. MMCE is not a BDM mass device, so it keeps its own name rather than joining the <code>massN:</code> pool.</td></tr>
+<tr><td><code>usb0:</code>, <code>ata0:</code>, <code>mx4sio0:</code>, <code>ilink0:</code></td><td><b>BDM mass storage.</b> USB, ATA/exFAT internal HDD, MX4SIO microSD and i.LINK drives. Every kind has its own numbers, in the order its volumes are found: a second USB volume is <code>usb1:</code>. The old common name <code>mass0:</code> is still accepted when another program starts SMS with it.</td></tr>
+<tr><td><code>mmce0:</code>, <code>mmce1:</code></td><td><b>MMCE cards.</b> An SD2PSX or MemCard PRO2 in memory-card slot&nbsp;1 or slot&nbsp;2. MMCE is not a BDM mass device, so it keeps its own name like the others.</td></tr>
 <tr><td><code>hdd0:</code></td><td><b>Internal HDD (APA/PFS).</b> The classic Sony hard-drive path, where SMS reads media from a PFS partition on the drive's APA table.</td></tr>
 <tr><td><code>cdfs</code></td><td><b>CD/DVD data disc.</b> A burned or pressed data disc (including DVD-Video), read through the console's optical drive.</td></tr>
 <tr><td><code>cdda</code></td><td><b>Audio CD.</b> Red-book audio tracks from a music CD.</td></tr>
@@ -51,11 +51,11 @@ name helps you read the status line and understand which device you're on.</p>
 </tbody>
 </table>
 
-<div class="callout amber"><div class="h">The <code>massN:</code> number can move</div>
-Because BDM volumes are numbered in discovery order, a device's number is not fixed forever. If you rely on the icons
+<div class="callout amber"><div class="h">The number can move</div>
+The volumes of one kind are numbered in discovery order, so with two USB drives their numbers are not fixed forever. If you rely on the icons
 on the device bar you'll never have to think about it — each running BDM device shows its own icon (USB, MX4SIO,
 ATA/HDD, i.LINK) so you pick the source visually, and SMS browses the volume behind that icon regardless of its
-<code>massN:</code> number.</div>
+number.</div>
 
 <h2 id="autostart">Autostart vs Start now</h2>
 <p>SMS doesn't blindly poll every bus on boot. Instead, each device has an <b>Autostart</b> toggle in the settings
@@ -82,7 +82,7 @@ if MX4SIO is running, starting MMCE will decline, and vice versa. To use one, ma
 turn off the other's Autostart (or reboot) and start the one you want.</div>
 <div class="callout amber"><div class="h">APA HDD &nbsp;⇄&nbsp; ATA/exFAT HDD — the internal ATA bus</div>
 The classic <a href="hdd.html">internal HDD</a> path (APA/PFS, <code>hdd0:</code>) and the modern
-<b>ATA/exFAT</b> path (which appears as a BDM <code>massN:</code> device) both drive the console's internal
+<b>ATA/exFAT</b> path (which appears as <code>ata0:</code>) both drive the console's internal
 <b>ATA</b> bus. They can't run together — <b>whichever starts first owns the bus</b>, and the other backs off. Pick
 the one that matches how your internal drive is formatted: APA/PFS for a classic Sony-partitioned drive, ATA/exFAT
 for a drive formatted exFAT.</div>
@@ -100,14 +100,14 @@ NIC until the next boot. Pick one of <b>Autostart HOST&nbsp;(ps2dev)</b>, <b>Aut
   <td><a href="usb.html"><b>USB</b></a></td>
   <td>USB port (BDM mass)</td>
   <td>FAT32 / exFAT</td>
-  <td><code>massN:</code></td>
+  <td><code>usbN:</code></td>
   <td>The everyday, no-extras source. Works on any PS2 with a USB port.</td>
 </tr>
 <tr>
   <td><a href="mx4sio.html"><b>MX4SIO</b></a></td>
   <td>Memory-card slot / SIO2 (BDM mass)</td>
   <td>FAT32 / exFAT</td>
-  <td><code>massN:</code></td>
+  <td><code>mx4sioN:</code></td>
   <td>microSD in an MX4SIO adapter. Playback works in this fork — the headline feature. Excludes MMCE.</td>
 </tr>
 <tr>
@@ -121,14 +121,14 @@ NIC until the next boot. Pick one of <b>Autostart HOST&nbsp;(ps2dev)</b>, <b>Aut
   <td><a href="hdd.html"><b>Internal HDD — ATA/exFAT</b></a></td>
   <td>Internal ATA (BDM mass)</td>
   <td>exFAT</td>
-  <td><code>massN:</code></td>
+  <td><code>ataN:</code></td>
   <td>Modern exFAT internal drive over ATA — added in this fork. Excludes the APA path.</td>
 </tr>
 <tr>
   <td><a href="ilink.html"><b>i.LINK</b></a></td>
   <td>i.LINK / IEEE&nbsp;1394 (BDM mass)</td>
   <td>FAT32 / exFAT</td>
-  <td><code>massN:</code></td>
+  <td><code>ilinkN:</code></td>
   <td>A FireWire drive on models with an i.LINK port. Added in this fork.</td>
 </tr>
 <tr>
@@ -136,7 +136,7 @@ NIC until the next boot. Pick one of <b>Autostart HOST&nbsp;(ps2dev)</b>, <b>Aut
   <td>Memory-card slot / SIO2 (non-BDM)</td>
   <td>Handled by the MMCE device</td>
   <td><code>mmce0:</code> / <code>mmce1:</code></td>
-  <td>SD2PSX or MemCard PRO2. Its own device, not <code>massN:</code>. Excludes MX4SIO.</td>
+  <td>SD2PSX or MemCard PRO2. Its own device, not a BDM one. Excludes MX4SIO.</td>
 </tr>
 <tr>
   <td><a href="smb.html"><b>SMB network</b></a></td>
@@ -189,13 +189,12 @@ serving files from a PC over ps2link — it's a developer/testing path, not an e
 <div class="callout info"><div class="h">ℹ Back to a clean slate</div>
 Clearing the config resets SMS to defaults — meaning <b>optional Autostart choices are off</b> ; a remounted boot source may still appear in the device bar. See the <a href="settings.html">Settings Reference</a> for exactly what's stored and how to reset it.</div>
 
-<details class="deep"><summary>Why do USB, MX4SIO, ATA and i.LINK all share <code>massN:</code>?</summary>
+<details class="deep"><summary>What do USB, MX4SIO, ATA and i.LINK have in common?</summary>
 <p>Under the hood, those four are handled by the PS2 homebrew <b>BDM</b> (Block Device Manager) layer: each provides a
-block device, and a shared FAT/exFAT filesystem driver mounts the volumes it finds as <code>mass0:</code>,
-<code>mass1:</code>, and so on. Because they all present the same kind of block device, SMS treats them uniformly —
+block device, and a shared FAT/exFAT filesystem driver mounts the volumes it finds under the name of their kind, such as
+<code>usb0:</code> or <code>ata0:</code>. Because they all present the same kind of block device, SMS treats them uniformly —
 the same browse-and-play code path works for a USB stick, an MX4SIO card, an exFAT internal drive or a FireWire disk.
-The device bar still shows a distinct icon for each so you always know which physical source you're looking at, even
-though they share a naming scheme.</p>
+The device bar still shows a distinct icon for each so you always know which physical source you're looking at.</p>
 </details>
 <details class="deep"><summary>Do I need a hard drive or network adapter to use SMS?</summary>
 <p>No. SMS runs on a bone-stock PS2 and can play straight from USB, MX4SIO, MMCE or a burned disc. The internal-HDD,

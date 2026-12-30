@@ -22,7 +22,7 @@ When changing this path, test failure cleanup, partial reads, stalled input, que
 
 ## Build and test
 
-Use the [existing GCC build instructions](https://nathanneurotic.github.io/Simple-Media-System/building.html). The application uses `ps2dev/ps2dev:v1.0`, EE GCC 3.2.3; this documentation update does not migrate it. Standard, packed, DIAG and BDM=0 compatibility builds have different purposes.
+Use the [existing GCC build instructions](https://nathanneurotic.github.io/Simple-Media-System/building.html). The application is built in `ghcr.io/ps2homebrew/ps2homebrew:main` (EE GCC 15, the current PS2SDK); CI pins the image by its digest. Standard, packed, DIAG and BDM=0 compatibility builds have different purposes.
 
 ```
 python3 tools/test_mpeg_ps_probe.py

@@ -64,7 +64,7 @@ static struct {
  int64_t m_VideoTime,m_AudioTime; SubContext *m_pSubCtx;
 } s_Player;
 static struct { int m_ScrollBarNum; } g_Config;
-static uint64_t g_Timer;
+static uint64_t g_SMSTimer;
 static int g_CMedia;
 static unsigned input[8],input_count,input_pos;
 static int stopped,stops,resets,streams,seeks,hwresets,subresets,suspended;
@@ -92,7 +92,7 @@ static int seek_container(SMS_Container *c,int idx,int dir,int64_t time) {
 }
 static int64_t SMS_Rescale(int64_t v,int64_t n,int64_t d) { return v*n/d; }
 static uint32_t GUI_ReadButtons(void) {
- g_Timer+=1000;assert(input_pos<input_count);return input[input_pos++];
+ g_SMSTimer+=1000;assert(input_pos<input_count);return input[input_pos++];
 }
 static void _sc_repaint(int64_t time,int mode,int pos) {
  assert(repaints<8);
@@ -117,7 +117,7 @@ static void scenario(const char *name,int subtitles) {
  int moved=!strcmp(name,"back") || forward || subscale || !strcmp(name,"failed") || !strcmp(name,"cancel-moved");
  int cancel=!strcmp(name,"cancel") || !strcmp(name,"cancel-moved");
  stopped=stops=resets=streams=seeks=hwresets=subresets=suspended=repaints=0;
- input_pos=input_count=0;seek_ok=strcmp(name,"failed")!=0;no_later_key=fallback;g_Timer=0;
+ input_pos=input_count=0;seek_ok=strcmp(name,"failed")!=0;no_later_key=fallback;g_SMSTimer=0;
  g_Config.m_ScrollBarNum=32;
  s_Player.m_pCont=&container;s_Player.m_VideoIdx=0;s_Player.m_pIPUCtx=&ipu;
  int64_t initial_video_time=subscale?7000:171000;
@@ -196,7 +196,7 @@ static struct {
  SMS_Container *m_pCont; int m_VideoIdx,m_Flags; IPUContext *m_pIPUCtx;
  int64_t m_VideoTime,m_AudioTime; SMS_Codec *m_pVideoCodec; SubContext *m_pSubCtx;
 } s_Player;
-static uint64_t g_Timer;
+static uint64_t g_SMSTimer;
 static unsigned char s_DispBuff[64];
 static SMS_RingBuffer display_queue,packet_queue;
 static SMS_FrameBuffer frame;
@@ -216,7 +216,7 @@ static void PlayerControl_DisplayTime(int op,int64_t time,int clear) { (void)op;
 static void SeekCB(SMS_RingBuffer *q) { (void)q; }
 static void SMS_Codec_MPEG12_Reset(unsigned flags) { (void)flags; }
 static int64_t SMS_Rescale(int64_t v,int64_t n,int64_t d) { return v*n/d; }
-static uint32_t GUI_ReadButtons(void) { g_Timer+=400;return button; }
+static uint32_t GUI_ReadButtons(void) { g_SMSTimer+=400;return button; }
 static void stop_sync(int stop) { (void)stop; }
 static void ipu_nop(void) {}
 static void show(void *f,int64_t pts) { assert(f==&frame && pts==-1); }
@@ -244,7 +244,7 @@ static void rewind(int codec_id,int den,int64_t start_time,int64_t video_time,ui
  SMS_Stream *streams_table[]={&video}; FileContext file={12345,1u<<30,384,stream};
  SMS_Container container={streams_table,&file,start_time,seek_container};
  IPUContext ipu={stop_sync,ipu_nop,ipu_nop,ipu_nop,ipu_nop,show}; SMS_Codec video_codec={decode};
- seeks=streams=0;g_Timer=0;button=press;stream_end=200u*den;
+ seeks=streams=0;g_SMSTimer=0;button=press;stream_end=200u*den;
  s_Player.m_pCont=&container;s_Player.m_VideoIdx=0;s_Player.m_pIPUCtx=&ipu;
  s_Player.m_VideoTime=s_Player.m_AudioTime=video_time;s_Player.m_pVideoCodec=&video_codec;
  int result=PlayerControl_Scroll(-1);

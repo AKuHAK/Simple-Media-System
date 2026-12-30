@@ -9,6 +9,8 @@
 #   - FatFs with UTF-8 names (see tools/build_bdmfs_fatfs.sh)
 #   - ata_bd bound to the dev9 v1.1 of SMS (see tools/build_ata_bd_dev9v11.sh)
 #   - mx4sio_bd with patches/mx4sio_bd-sms.patch, when it applies
+# The bdmfs_fatfs.irx it made, for tools/test_bdmfs_fatfs_module.py
+UTF8_SHA256=05cc51b0081d58e9b985ced2d3c1c5ba521062e12cdb0bd26fbf4b3230e544b4
 set -e
 SDK=$(cd "$1" && pwd); IMAGE=${2:-localhost/ps2build:latest}
 REPO=$(cd "$(dirname "$0")/.." && pwd); WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT

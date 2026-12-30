@@ -55,7 +55,7 @@ SMB1 is required
 
 ## UDPFS network drive
 
-UDPFS serves a real PC directory over the UDPFS/UDPRDMA protocol. It is a **file-level** service: the folder mounts directly as `udpfs:`. It is not UDPBD, does not require a disk image, and does not appear as `massN:`.
+UDPFS serves a real PC directory over the UDPFS/UDPRDMA protocol. It is a **file-level** service: the folder mounts directly as `udpfs:`. It is not UDPBD, does not require a disk image, and does not appear as a BDM device.
 
 ### Configure the PS2 IP
 

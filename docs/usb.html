@@ -24,8 +24,8 @@
 <h1>USB</h1>
 <p class="lead">The simplest way to get media onto SMS: copy your files to a USB flash drive or hard disk, plug it
 into the PlayStation 2's USB port, and browse them straight from the pad. SMS reads the drive's <b>raw filesystem</b>
-and plays your files wherever they sit — there is no special folder tree to build. USB drives mount into the BDM
-mass-storage namespace as <code>mass0:</code>, <code>mass1:</code>, and so on.</p>
+and plays your files wherever they sit — there is no special folder tree to build. USB drives are
+named <code>usb0:</code>, <code>usb1:</code>, and so on.</p>
 
 <div class="callout info"><div class="h">ℹ USB is the friendliest place to start</div>
 Every fat PS2 has a USB port on the front (slim consoles too), so USB needs no extra adapter, no hard drive and no
@@ -35,16 +35,15 @@ and go. See <a href="getting-started.html">Getting Started</a> for the full firs
 <h2 id="overview">Overview</h2>
 <p>A USB mass-storage device — a flash drive/stick, or a self-powered USB hard disk — connects to the PS2's USB port.
 SMS loads its USB driver on the IOP and mounts the drive through <b>BDM</b> (the Block Device Manager), the same
-mounting layer used by MX4SIO, the exFAT internal HDD and i.LINK. Because they all share that layer, USB drives take
-device names in the common <code>massN:</code> namespace: the first mounted BDM volume is <code>mass0:</code>, the
-next <code>mass1:</code>, and so on.</p>
+mounting layer used by MX4SIO, the exFAT internal HDD and i.LINK. The first USB
+volume is <code>usb0:</code>, the next <code>usb1:</code>, and so on; the other kinds of drives have their own names.</p>
 <p>Once mounted, the drive appears as a device icon in the <b>device menu</b> (the top row of the SMS screen). Select
 it and press Down to drop into the <b>file list</b> and browse. SMS plays media directly off the drive — video, audio
 and pictures alike.</p>
 
-<div class="callout amber"><div class="h">Which <code>massN:</code> is my USB stick?</div>
-The number is assigned in mount order, not per port, so it depends on which BDM devices are running and the order they
-came up. If you also run MX4SIO, i.LINK or an exFAT HDD, your USB drive may not always be <code>mass0:</code>. The
+<div class="callout amber"><div class="h">Which <code>usbN:</code> is my USB stick?</div>
+The number is assigned in mount order, not per port, so with two sticks it depends on which one came
+up first. MX4SIO, i.LINK and an exFAT HDD do not change it. The
 active device's name is shown on the <b>status line</b> at the bottom of the screen — just glance there to confirm
 which volume you are browsing.</div>
 
@@ -107,7 +106,7 @@ use USB regularly.</p>
 the driver a moment to load and enumerate the drive, and the USB device appears in the device menu.</p>
 
 <div class="callout info"><div class="h">ℹ Pick USB in the device menu</div>
-Once USB is running, use <b>Left/Right</b> in the device menu to move the highlight onto the USB (<code>massN:</code>)
+Once USB is running, use <b>Left/Right</b> in the device menu to move the highlight onto the USB (<code>usbN:</code>)
 device, then press <b>Down</b> to enter its file list. The status line at the bottom shows the current device and
 path so you always know where you are.</div>
 
@@ -137,7 +136,7 @@ pieces of a file. The simplest fix is to copy everything off, reformat the drive
 contiguously. On slow or old media this matters more than anything else.</li>
 <li><b>Avoid too many small fragments.</b> A near-full drive that has had files added and deleted many times fragments
 faster; leaving some free space and doing occasional clean reformats keeps large videos playing smoothly.</li>
-<li><b>Confirm the device name on the status line.</b> If you are unsure which <code>massN:</code> is your USB drive
+<li><b>Confirm the device name on the status line.</b> If you are unsure which <code>usbN:</code> is your USB drive
 (because MX4SIO, i.LINK or an exFAT HDD are also running), read the bottom status line — it shows the current path,
 which starts with the active device.</li>
 <li><b>Nothing appears?</b> Make sure USB is actually started (Autostart USB, or Start USB now), that the drive is
@@ -146,17 +145,16 @@ power connected. See <a href="troubleshooting.html">Troubleshooting</a> if a dri
 </ul>
 
 <div class="callout info"><div class="h">ℹ USB and the other BDM devices</div>
-USB, MX4SIO, the exFAT (BDM) internal HDD and i.LINK all share the <code>massN:</code> namespace and can generally run
+USB, MX4SIO, the exFAT (BDM) internal HDD and i.LINK are all BDM devices with names of their own and can generally run
 side by side. The one pairing to know about elsewhere is that <b>MX4SIO</b> and <b>MMCE</b> both use the memory-card
 (SIO2) bus, so only one of those two can be active at a time — USB itself is unaffected. See the
 <a href="devices.html">Devices Overview</a> for the full picture.</div>
 
-<details class="deep"><summary>Why does my USB drive show up as <code>massN:</code> and not "usb0:"?</summary>
+<details class="deep"><summary>How are USB drives numbered?</summary>
 <p>This build mounts USB through <b>BDM</b> (the Block Device Manager), a shared block-device layer that also handles
-MX4SIO, the exFAT internal HDD and i.LINK. BDM presents every attached block volume under one unified
-<code>massN:</code> namespace, numbered in the order the volumes are discovered. So the name reflects <i>mount order
-across all BDM devices</i>, not the USB port or the drive brand. Whichever volume comes up first is
-<code>mass0:</code>; the next is <code>mass1:</code>, and so on. When in doubt, the status line at the bottom of the
+MX4SIO, the exFAT internal HDD and i.LINK. Every kind of drive has its own name and numbers, in the
+order its volumes are discovered. So the number reflects <i>mount order among the USB volumes</i>, not the USB port or the
+drive brand: the first one is <code>usb0:</code>, the next <code>usb1:</code>, and so on. When in doubt, the status line at the bottom of the
 screen always tells you which device and path you are currently browsing.</p>
 </details>
 

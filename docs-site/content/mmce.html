@@ -39,7 +39,7 @@ same time</b>.</p>
 <tbody>
 <tr><td>Hardware</td><td>SD2PSX or MemCard PRO2 adapter</td><td>MX4SIO (a.k.a. SIO2SD) microSD adapter</td></tr>
 <tr><td>How SMS reads it</td><td>The <b>bbsan2k MMCE protocol</b></td><td>The MX4SIO block-device (<b>BDM</b>) driver</td></tr>
-<tr><td>Appears as</td><td><code>mmce0:</code> / <code>mmce1:</code></td><td><code>massN:</code> (shared with USB, ATA, i.LINK)</td></tr>
+<tr><td>Appears as</td><td><code>mmce0:</code> / <code>mmce1:</code></td><td><code>mx4sio0:</code></td></tr>
 <tr><td>Enable with</td><td><b>Autostart MMCE</b></td><td><b>Autostart MX4SIO</b></td></tr>
 </tbody>
 </table>
@@ -144,8 +144,8 @@ automatically. See <a href="subtitles.html">Subtitles</a>.</li>
 plug into the PS2's memory-card slot. The adapter presents its SD card to a dedicated IOP driver over a small custom
 command set that SMS speaks directly. The <b>SD2PSX</b> and <b>MemCard PRO2</b> both implement it, and SMS mounts what
 they expose as <code>mmce0:</code> / <code>mmce1:</code>.</p>
-<p><b>MX4SIO</b> is a different SD-in-memory-card adapter. It is driven as a <b>block device</b> (BDM) and mounts into
-the <code>massN:</code> namespace shared with USB, ATA and i.LINK — not as an <code>mmceN:</code> device. The two are
+<p><b>MX4SIO</b> is a different SD-in-memory-card adapter. It is driven as a <b>block device</b> (BDM) and mounts as
+<code>mx4sio0:</code> — not as an <code>mmceN:</code> device. The two are
 entirely distinct: each needs its own driver, and because they share the console's memory-card bus, only one can be
 active at a time.</p>
 </details>

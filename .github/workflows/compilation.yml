@@ -2,13 +2,18 @@ name: build
 
 on:
   push:
-    branches: [master]
+    branches: [master, modern-sdk]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# The toolchain and the PS2SDK the player is built with. Pinned: "main" moves with every change of
+# the SDK, and a new one is to be taken with a test on a console.
+env:
+  SMS_IMAGE: ghcr.io/ps2homebrew/ps2homebrew:main@sha256:f293ffc44ecfb5c4bcad38e4a2dff3134db2daa0d1f92be42765fce3980b97ed
 
 jobs:
   # Legacy non-BDM build. Separate job so it runs in PARALLEL and its failure shows a
@@ -24,8 +29,8 @@ jobs:
         persist-credentials: false
     - name: Verify non-BDM (BDM=0) build links
       run: |
-        docker run --rm -v "$PWD":/src -w /src ps2dev/ps2dev:v1.0@sha256:da02eb0870afcfdb7198195de40d04cd121bd893668c7342fb84b3c4d273e9d1 \
-          sh -c 'apk add --no-cache build-base git zip && make BDM=0 all'
+        docker run --rm -v "$PWD":/src -w /src "$SMS_IMAGE" \
+          sh -c 'make BDM=0 all'
 
   build:
     runs-on: ubuntu-latest
@@ -125,12 +130,8 @@ jobs:
       run: |
         python3 tools/irx_imports.py --assert dev9=1.1 irx/udpfs_smap.irx.xz irx/ata_bd.irx.xz
 
-    # NOTE: we do NOT run the whole job inside the ps2dev container -- modern
-    # GitHub Actions run their JS (checkout / upload) on Node, which the old
-    # Alpine musl in ps2dev/ps2dev:v1.0 can't load. Check out on the host and run
-    # only the build inside the toolchain container (ee-gcc 3.2.3, the exact
-    # toolchain the project builds with locally).
-    - name: Build (ps2dev v1.0 toolchain)
+    # Only the build runs in the container: the host tests above need the tools of the runner.
+    - name: Build (ps2homebrew toolchain)
       run: |
         BID=$(echo "$GITHUB_SHA" | cut -c1-7)
         # Check for updates compares this number ( the commit's time ) with the one published
@@ -140,8 +141,8 @@ jobs:
         if [[ "$GITHUB_REF" == refs/tags/v* ]]; then UPD="$UPD SMS_BUILD_STABLE=1"; fi
         echo "UPD=$UPD" >> "$GITHUB_ENV"
         echo "BUILD_TIME=$(git log -1 --format=%ct HEAD)" >> "$GITHUB_ENV"
-        docker run --rm -v "$PWD":/src -w /src ps2dev/ps2dev:v1.0@sha256:da02eb0870afcfdb7198195de40d04cd121bd893668c7342fb84b3c4d273e9d1 \
-          sh -c 'apk add --no-cache build-base git zip && make SMS_BUILD_ID='"$BID"' '"$UPD"' all pack && make -C tools/mpeg_motion_probe'
+        docker run --rm -v "$PWD":/src -w /src "$SMS_IMAGE" \
+          sh -c 'make SMS_BUILD_ID='"$BID"' '"$UPD"' all pack && make -C tools/mpeg_motion_probe'
 
     - name: Package
       run: |
@@ -181,7 +182,7 @@ jobs:
     - name: Build diagnostic ELF (SMS_DIAG=1)
       run: |
         BID=$(echo "$GITHUB_SHA" | cut -c1-7)
-        docker run --rm -v "$PWD":/src -w /src ps2dev/ps2dev:v1.0@sha256:da02eb0870afcfdb7198195de40d04cd121bd893668c7342fb84b3c4d273e9d1           sh -c 'apk add --no-cache build-base git zip && rm -rf obj bin && make SMS_BUILD_ID='"$BID"' '"$UPD"' SMS_DIAG=1 all'
+        docker run --rm -v "$PWD":/src -w /src "$SMS_IMAGE" sh -c 'rm -rf obj bin && make SMS_BUILD_ID='"$BID"' '"$UPD"' SMS_DIAG=1 all'
         cp bin/SMS.elf dist/Simple-Media-System-DIAG.elf
         ls -la dist
 

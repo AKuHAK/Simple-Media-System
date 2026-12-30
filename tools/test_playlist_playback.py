@@ -24,7 +24,7 @@ typedef int SubtitleFormat;
 typedef struct SMS_Player SMS_Player;
 struct SMS_Player { int (*Play)(SMS_Player *); void (*Destroy)(SMS_Player *); };
 static struct { unsigned m_PlayerFlags; } g_Config;
-static int g_RandSeed, g_Timer=123;
+static int g_RandSeed, g_SMSTimer=123;
 static int opens, plays, destroys, wrappers, menu_cancel;
 static unsigned SMS_rand(void) { return g_RandSeed=(g_RandSeed*17+3)&32767; }
 static void GUI_Initialize(int n) { (void)n; }

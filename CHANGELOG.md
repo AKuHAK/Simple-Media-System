@@ -6,6 +6,19 @@ preserved in full below the marked boundary, unmodified.
 
 ---
 
+## Unreleased
+
+- **Current PS2SDK.** The player is built with `ghcr.io/ps2homebrew/ps2homebrew` (EE GCC 15) instead of
+  `ps2dev/ps2dev:v1.0` (GCC 3.2.3), and its BDM, USB, i.LINK, MX4SIO, ATA and memory card drivers come from
+  the current PS2SDK (`tools/build_bdm_modern.sh`). The inline assembly no longer depends on the registers
+  the old compiler happened to choose. The MX4SIO driver is the stock one: `patches/mx4sio_bd-sms.patch`
+  does not apply to it.
+- **Drives have names of their own:** `usb0:`, `ata0:`, `mx4sio0:` and `ilink0:` instead of a common `massN:`
+  whose number depended on what was found first. `mass0:` is still accepted from programs that start SMS.
+- **`-file=` on the internal exFAT partition:** a file of the disk SMS starts from plays (`-file=ata0:/...`).
+- Tested in PCSX2 with AVI (MPEG-4, DivX 3, AC-3) and MPEG-2 from USB and the internal exFAT partition. Not
+  tested on a console yet.
+
 ## v3.0.0-rev4 (Version 3.0 Rev.4)
 
 Shown in the app as Version 3.0 (Rev.4); the About screen ends with `Build <commit>`. Includes everything in rolling

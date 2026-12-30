@@ -68,7 +68,7 @@ On a clean install SMS defaults optional Autostart flags to off — you turn on 
 
 ### 5 · Pick USB in the device menu
 
-Use **Left/Right** along the top row to highlight the USB device (it appears as a `massN:` device — `mass0:` if it's the only mass-storage device connected), press **Cross** to select it, then **Down** to enter its file list.
+Use **Left/Right** along the top row to highlight the USB device (it appears as `usb0:`), press **Cross** to select it, then **Down** to enter its file list.
 
 ### 6 · Browse to your file
 

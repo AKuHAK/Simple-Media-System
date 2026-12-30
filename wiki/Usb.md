@@ -1,6 +1,6 @@
 # USB
 
-The simplest way to get media onto SMS: copy your files to a USB flash drive or hard disk, plug it into the PlayStation 2's USB port, and browse them straight from the pad. SMS reads the drive's **raw filesystem** and plays your files wherever they sit — there is no special folder tree to build. USB drives mount into the BDM mass-storage namespace as `mass0:`, `mass1:`, and so on.
+The simplest way to get media onto SMS: copy your files to a USB flash drive or hard disk, plug it into the PlayStation 2's USB port, and browse them straight from the pad. SMS reads the drive's **raw filesystem** and plays your files wherever they sit — there is no special folder tree to build. USB drives are named `usb0:`, `usb1:`, and so on.
 
 ℹ USB is the friendliest place to start
 
@@ -8,13 +8,13 @@ The simplest way to get media onto SMS: copy your files to a USB flash drive or 
 
 ## Overview
 
-A USB mass-storage device — a flash drive/stick, or a self-powered USB hard disk — connects to the PS2's USB port. SMS loads its USB driver on the IOP and mounts the drive through **BDM** (the Block Device Manager), the same mounting layer used by MX4SIO, the exFAT internal HDD and i.LINK. Because they all share that layer, USB drives take device names in the common `massN:` namespace: the first mounted BDM volume is `mass0:`, the next `mass1:`, and so on.
+A USB mass-storage device — a flash drive/stick, or a self-powered USB hard disk — connects to the PS2's USB port. SMS loads its USB driver on the IOP and mounts the drive through **BDM** (the Block Device Manager), the same mounting layer used by MX4SIO, the exFAT internal HDD and i.LINK. The first USB volume is `usb0:`, the next `usb1:`, and so on; the other kinds of drives have their own names.
 
 Once mounted, the drive appears as a device icon in the **device menu** (the top row of the SMS screen). Select it and press Down to drop into the **file list** and browse. SMS plays media directly off the drive — video, audio and pictures alike.
 
-Which `massN:` is my USB stick?
+Which `usbN:` is my USB stick?
 
- The number is assigned in mount order, not per port, so it depends on which BDM devices are running and the order they came up. If you also run MX4SIO, i.LINK or an exFAT HDD, your USB drive may not always be `mass0:`. The active device's name is shown on the **status line** at the bottom of the screen — just glance there to confirm which volume you are browsing.
+ The number is assigned in mount order, not per port, so with two sticks it depends on which one came up first. MX4SIO, i.LINK and an exFAT HDD do not change it. The active device's name is shown on the **status line** at the bottom of the screen — just glance there to confirm which volume you are browsing.
 
 ## Compatibility
 
@@ -65,7 +65,7 @@ If USB is not currently running — for example you left Autostart off — SMS o
 
 ℹ Pick USB in the device menu
 
- Once USB is running, use **Left/Right** in the device menu to move the highlight onto the USB (`massN:`) device, then press **Down** to enter its file list. The status line at the bottom shows the current device and path so you always know where you are.
+ Once USB is running, use **Left/Right** in the device menu to move the highlight onto the USB (`usbN:`) device, then press **Down** to enter its file list. The status line at the bottom shows the current device and path so you always know where you are.
 
 ![SMS Device settings scrolled down with Start USB support highlighted](https://nathanneurotic.github.io/Simple-Media-System/assets/ui/start-usb-support.png)
 
@@ -90,16 +90,16 @@ Select a video, music track or picture with **Cross** and it plays. During video
 - **Keep every media file below 2 GiB.** exFAT can store larger files, but SMS still uses signed 32-bit seek offsets on common file paths. Split or re-encode an oversized movie; changing the filesystem does not widen those offsets.
 - **Keep files unfragmented.** On a heavily-fragmented drive, playback can stutter as the PS2 chases scattered pieces of a file. The simplest fix is to copy everything off, reformat the drive, and copy it back so each file lands contiguously. On slow or old media this matters more than anything else.
 - **Avoid too many small fragments.** A near-full drive that has had files added and deleted many times fragments faster; leaving some free space and doing occasional clean reformats keeps large videos playing smoothly.
-- **Confirm the device name on the status line.** If you are unsure which `massN:` is your USB drive (because MX4SIO, i.LINK or an exFAT HDD are also running), read the bottom status line — it shows the current path, which starts with the active device.
+- **Confirm the device name on the status line.** If you are unsure which `usbN:` is your USB drive (because MX4SIO, i.LINK or an exFAT HDD are also running), read the bottom status line — it shows the current path, which starts with the active device.
 - **Nothing appears?** Make sure USB is actually started (Autostart USB, or Start USB now), that the drive is FAT32/exFAT on an MBR table, and that it is fully seated in the port. Powered USB hard disks should have their own power connected. See [Troubleshooting](https://nathanneurotic.github.io/Simple-Media-System/troubleshooting.html) if a drive still won't show up.
 
 ℹ USB and the other BDM devices
 
- USB, MX4SIO, the exFAT (BDM) internal HDD and i.LINK all share the `massN:` namespace and can generally run side by side. The one pairing to know about elsewhere is that **MX4SIO** and **MMCE** both use the memory-card (SIO2) bus, so only one of those two can be active at a time — USB itself is unaffected. See the [Devices Overview](https://nathanneurotic.github.io/Simple-Media-System/devices.html) for the full picture.
+ USB, MX4SIO, the exFAT (BDM) internal HDD and i.LINK are all BDM devices with names of their own and can generally run side by side. The one pairing to know about elsewhere is that **MX4SIO** and **MMCE** both use the memory-card (SIO2) bus, so only one of those two can be active at a time — USB itself is unaffected. See the [Devices Overview](https://nathanneurotic.github.io/Simple-Media-System/devices.html) for the full picture.
 
-<details><summary>Why does my USB drive show up as  massN:  and not &quot;usb0:&quot;?</summary>
+<details><summary>How are USB drives numbered?</summary>
 
-This build mounts USB through **BDM** (the Block Device Manager), a shared block-device layer that also handles MX4SIO, the exFAT internal HDD and i.LINK. BDM presents every attached block volume under one unified `massN:` namespace, numbered in the order the volumes are discovered. So the name reflects *mount order across all BDM devices*, not the USB port or the drive brand. Whichever volume comes up first is `mass0:`; the next is `mass1:`, and so on. When in doubt, the status line at the bottom of the screen always tells you which device and path you are currently browsing.
+This build mounts USB through **BDM** (the Block Device Manager), a shared block-device layer that also handles MX4SIO, the exFAT internal HDD and i.LINK. Every kind of drive has its own name and numbers, in the order its volumes are discovered. So the number reflects *mount order among the USB volumes*, not the USB port or the drive brand: the first one is `usb0:`, the next `usb1:`, and so on. When in doubt, the status line at the bottom of the screen always tells you which device and path you are currently browsing.
 
 </details>
 

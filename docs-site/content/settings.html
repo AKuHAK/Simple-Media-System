@@ -54,12 +54,12 @@ HDD BDM); <b>Network settings…</b> with the three network <b>Autostart</b> row
 <table data-sortable>
 <thead><tr><th>Option</th><th>Device it starts</th><th>Values</th></tr></thead>
 <tbody>
-<tr><td><b>Autostart USB</b></td><td>USB mass storage (<code>massN:</code>). See <a href="usb.html">USB</a>.</td><td>on / off</td></tr>
-<tr><td><b>Autostart i.LINK</b></td><td>An i.LINK (IEEE&nbsp;1394 / FireWire) drive as a BDM <code>massN:</code> device. See <a href="ilink.html">i.LINK</a>.</td><td>on / off</td></tr>
-<tr><td><b>Autostart MX4SIO</b></td><td>The MX4SIO microSD adapter over SIO2 (<code>massN:</code>). The headline feature of this fork. See <a href="mx4sio.html">MX4SIO</a>.</td><td>on / off</td></tr>
+<tr><td><b>Autostart USB</b></td><td>USB mass storage (<code>usbN:</code>). See <a href="usb.html">USB</a>.</td><td>on / off</td></tr>
+<tr><td><b>Autostart i.LINK</b></td><td>An i.LINK (IEEE&nbsp;1394 / FireWire) drive as <code>ilinkN:</code>. See <a href="ilink.html">i.LINK</a>.</td><td>on / off</td></tr>
+<tr><td><b>Autostart MX4SIO</b></td><td>The MX4SIO microSD adapter over SIO2 (<code>mx4sioN:</code>). The headline feature of this fork. See <a href="mx4sio.html">MX4SIO</a>.</td><td>on / off</td></tr>
 <tr><td><b>Autostart MMCE</b></td><td>An MMCE device (SD2PSX / MemCard PRO2) in the memory-card slot (<code>mmce0:</code> / <code>mmce1:</code>). See <a href="mmce.html">MMCE</a>.</td><td>on / off</td></tr>
 <tr><td><b>Autostart HDD APA</b></td><td>The internal HDD via the classic APA/PFS path (<code>hdd0:</code>); SMS lists the drive's PFS partitions so you can pick one. See <a href="hdd.html">Internal HDD</a>.</td><td>on / off</td></tr>
-<tr><td><b>Autostart HDD BDM</b></td><td>The internal HDD via ATA as a BDM <code>massN:</code> device — this is the <b>exFAT</b> path added by this fork. See <a href="hdd.html">Internal HDD</a>.</td><td>on / off</td></tr>
+<tr><td><b>Autostart HDD BDM</b></td><td>The internal HDD via ATA as <code>ataN:</code> — this is the <b>exFAT</b> path added by this fork. See <a href="hdd.html">Internal HDD</a>.</td><td>on / off</td></tr>
 <tr><td><b>Autostart HOST ( ps2dev )</b></td><td>The ps2dev <code>host:</code> stack (ps2client on a PC). One of three mutually exclusive network rows.</td><td>on / off</td></tr>
 <tr><td><b>Autostart SMB</b></td><td>The SMB1/CIFS share client. One of three mutually exclusive network rows. See <a href="network.html">Network Setup</a>.</td><td>on / off</td></tr>
 <tr><td><b>Autostart UDPFS</b></td><td>The folder-served UDPFS network drive (<code>udpfs:</code>). Mutually exclusive with SMB/host for that boot. See <a href="network.html#udpfs">UDPFS</a>.</td><td>on / off</td></tr>
@@ -298,8 +298,7 @@ and updates</a>: setting the clock and installing an update happen immediately a
 <details class="deep"><summary>Why is there both "HDD APA" and "HDD BDM" — aren't they the same drive?</summary>
 <p>They are the same physical internal HDD, but reached two different ways. <b>HDD APA</b> uses the PS2's classic
 APA/PFS filesystem and reads media from the PFS partitions on <code>hdd0:</code> — the traditional SMS
-route. <b>HDD BDM</b> reads the drive as a modern <b>exFAT</b> volume over ATA, appearing as a <code>massN:</code>
-device like USB or MX4SIO — the path this fork adds so you can use a normally-formatted drive. They share the internal
+route. <b>HDD BDM</b> reads the drive as a modern <b>exFAT</b> volume over ATA, appearing as <code>ataN:</code> — the path this fork adds so you can use a normally-formatted drive. They share the internal
 ATA bus, so only one can be active; whichever starts first owns it. Choose the one that matches how your drive is
 formatted. See <a href="hdd.html">Internal HDD</a>.</p>
 </details>

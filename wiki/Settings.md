@@ -42,12 +42,12 @@ Each toggle shows `on` or `off`. On a clean install (no saved settings) every on
 
 | Option | Device it starts | Values |
 | --- | --- | --- |
-| **Autostart USB** | USB mass storage (`massN:`). See [USB](https://nathanneurotic.github.io/Simple-Media-System/usb.html). | on / off |
-| **Autostart i.LINK** | An i.LINK (IEEE 1394 / FireWire) drive as a BDM `massN:` device. See [i.LINK](https://nathanneurotic.github.io/Simple-Media-System/ilink.html). | on / off |
-| **Autostart MX4SIO** | The MX4SIO microSD adapter over SIO2 (`massN:`). The headline feature of this fork. See [MX4SIO](https://nathanneurotic.github.io/Simple-Media-System/mx4sio.html). | on / off |
+| **Autostart USB** | USB mass storage (`usbN:`). See [USB](https://nathanneurotic.github.io/Simple-Media-System/usb.html). | on / off |
+| **Autostart i.LINK** | An i.LINK (IEEE 1394 / FireWire) drive as `ilinkN:`. See [i.LINK](https://nathanneurotic.github.io/Simple-Media-System/ilink.html). | on / off |
+| **Autostart MX4SIO** | The MX4SIO microSD adapter over SIO2 (`mx4sioN:`). The headline feature of this fork. See [MX4SIO](https://nathanneurotic.github.io/Simple-Media-System/mx4sio.html). | on / off |
 | **Autostart MMCE** | An MMCE device (SD2PSX / MemCard PRO2) in the memory-card slot (`mmce0:` / `mmce1:`). See [MMCE](https://nathanneurotic.github.io/Simple-Media-System/mmce.html). | on / off |
 | **Autostart HDD APA** | The internal HDD via the classic APA/PFS path (`hdd0:`); SMS lists the drive's PFS partitions so you can pick one. See [Internal HDD](https://nathanneurotic.github.io/Simple-Media-System/hdd.html). | on / off |
-| **Autostart HDD BDM** | The internal HDD via ATA as a BDM `massN:` device — this is the **exFAT** path added by this fork. See [Internal HDD](https://nathanneurotic.github.io/Simple-Media-System/hdd.html). | on / off |
+| **Autostart HDD BDM** | The internal HDD via ATA as `ataN:` — this is the **exFAT** path added by this fork. See [Internal HDD](https://nathanneurotic.github.io/Simple-Media-System/hdd.html). | on / off |
 | **Autostart HOST ( ps2dev )** | The ps2dev `host:` stack (ps2client on a PC). One of three mutually exclusive network rows. | on / off |
 | **Autostart SMB** | The SMB1/CIFS share client. One of three mutually exclusive network rows. See [Network Setup](https://nathanneurotic.github.io/Simple-Media-System/network.html). | on / off |
 | **Autostart UDPFS** | The folder-served UDPFS network drive (`udpfs:`). Mutually exclusive with SMB/host for that boot. See [UDPFS](https://nathanneurotic.github.io/Simple-Media-System/network.html#udpfs). | on / off |
@@ -275,7 +275,7 @@ Use **Save settings** after changes. On a remountable launch source, `SMS.cfg` n
 
 <details><summary>Why is there both &quot;HDD APA&quot; and &quot;HDD BDM&quot; — aren&#x27;t they the same drive?</summary>
 
-They are the same physical internal HDD, but reached two different ways. **HDD APA** uses the PS2's classic APA/PFS filesystem and reads media from the PFS partitions on `hdd0:` — the traditional SMS route. **HDD BDM** reads the drive as a modern **exFAT** volume over ATA, appearing as a `massN:` device like USB or MX4SIO — the path this fork adds so you can use a normally-formatted drive. They share the internal ATA bus, so only one can be active; whichever starts first owns it. Choose the one that matches how your drive is formatted. See [Internal HDD](https://nathanneurotic.github.io/Simple-Media-System/hdd.html).
+They are the same physical internal HDD, but reached two different ways. **HDD APA** uses the PS2's classic APA/PFS filesystem and reads media from the PFS partitions on `hdd0:` — the traditional SMS route. **HDD BDM** reads the drive as a modern **exFAT** volume over ATA, appearing as `ataN:` — the path this fork adds so you can use a normally-formatted drive. They share the internal ATA bus, so only one can be active; whichever starts first owns it. Choose the one that matches how your drive is formatted. See [Internal HDD](https://nathanneurotic.github.io/Simple-Media-System/hdd.html).
 
 </details>
 

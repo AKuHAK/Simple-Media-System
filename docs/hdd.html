@@ -25,7 +25,7 @@
 <p class="lead">SMS can read media straight off the PlayStation 2's internal hard drive — in <b>two completely
 different ways</b>. There's the classic <b>APA / PFS</b> scheme (the same format HDD-OSD and the OPL-era tools use),
 where SMS lists the drive's PFS partitions and browses whichever one you pick; and there's the modern route, a plain <b>exFAT</b>
-drive read through the <b>ATA block driver</b>, which shows up as an ordinary <code>massN:</code> device you can fill
+drive read through the <b>ATA block driver</b>, which shows up as an ordinary <code>ataN:</code> device you can fill
 with files from any PC. Both live on the same physical disk, so you pick one per boot.</p>
 
 <div class="callout amber"><div class="h">You need the hardware first</div>
@@ -40,7 +40,7 @@ The catch is that the internal drive can be formatted in one of two schemes, and
 different driver stack:</p>
 <div class="grid">
 <a class="tile" href="#apa"><span class="icon icon-book" aria-hidden="true"></span><b>APA / PFS</b><span>The PS2's own partition scheme</span></a>
-<a class="tile" href="#exfat"><span class="icon icon-book" aria-hidden="true"></span><b>exFAT via ATA</b><span>A plain drive as <code>massN:</code></span></a>
+<a class="tile" href="#exfat"><span class="icon icon-book" aria-hidden="true"></span><b>exFAT via ATA</b><span>A plain drive as <code>ataN:</code></span></a>
 </div>
 <p>They are <b>mutually exclusive</b>: both paths want to own the internal ATA bus, so whichever one starts first
 takes it and the other quietly steps aside. You choose which by picking the matching <b>Autostart</b> toggle — see
@@ -51,7 +51,7 @@ takes it and the other quietly steps aside. You choose which by picking the matc
 <tbody>
 <tr><td>Format on the disk</td><td>Sony's APA partition scheme + PFS filesystem</td><td>Plain exFAT partition</td></tr>
 <tr><td>What SMS browses</td><td>Any PFS partition on the drive — you pick one from a list</td><td>The whole exFAT volume, any folders</td></tr>
-<tr><td>Device name in SMS</td><td>Internal HDD (APA)</td><td><code>massN:</code> (shared BDM mass namespace)</td></tr>
+<tr><td>Device name in SMS</td><td>Internal HDD (APA)</td><td><code>ata0:</code></td></tr>
 <tr><td>Made with</td><td>HDD-OSD / OPL-era APA &amp; PFS tools</td><td>Any PC — format exFAT, copy files</td></tr>
 <tr><td>Enable with</td><td><b>Autostart HDD</b> (the APA/PFS row)</td><td><b>Autostart HDD BDM</b></td></tr>
 </tbody>
@@ -95,13 +95,11 @@ from a PC without any PS2-side tools — use the exFAT route below instead.</div
 <p>The modern alternative skips APA entirely. Format the internal drive as plain <b>exFAT</b> on your PC, drop your
 media anywhere on it, and let SMS read the drive through its <b>ATA block driver</b>. Because that driver plugs into
 the same <b>Block Device Manager (BDM)</b> that handles USB, MX4SIO and i.LINK, the internal drive simply appears as
-another <b><code>massN:</code></b> device in SMS — no PS2-specific formatting, no partition juggling.</p>
+the <b><code>ata0:</code></b> device in SMS — no PS2-specific formatting, no partition juggling.</p>
 
-<div class="callout info"><div class="h">ℹ One shared <code>massN:</code> namespace</div>
-USB, MX4SIO, the exFAT internal HDD and i.LINK all mount into the <b>same</b> <code>massN:</code> pool (<code>N</code> =
-0, 1, 2…). The number is assigned as devices come up, so a drive is <code>mass0:</code> if it mounts first,
-<code>mass1:</code> if a USB stick got there ahead of it, and so on. You browse it by picking its device icon in the
-top row, not by memorising the number.</div>
+<div class="callout info"><div class="h">ℹ The name of the drive</div>
+The first volume of the exFAT internal HDD is <code>ata0:</code>, whatever else is connected: USB, MX4SIO and i.LINK drives have
+names of their own. You browse it by picking its device icon in the top row.</div>
 
 <h3 id="exfat-prepare">Preparing an exFAT drive</h3>
 <div class="steps">
@@ -113,9 +111,9 @@ allocation-unit / cluster size at the default for the drive's capacity rather th
 filesystem, so there is no required folder tree (no OPL-style <code>DVD/</code>/<code>CD/</code> layout).</p></div>
 <div class="step"><h3 id="fit-the-drive-and-enable-the-bdm-path">Fit the drive and enable the BDM path</h3>
 <p>Install the drive in the console's HDD bay, then turn on <b>Autostart HDD BDM</b> in SMS (or <b>Start HDD BDM
-now</b>). SMS brings up the ATA driver and the exFAT volume mounts as <code>massN:</code>.</p></div>
+now</b>). SMS brings up the ATA driver and the exFAT volume mounts as <code>ataN:</code>.</p></div>
 <div class="step"><h3 id="browse-and-play-x">Browse and play</h3>
-<p>Select the internal-HDD icon in the device menu and open files just like any other <code>massN:</code> device.</p></div>
+<p>Select the internal-HDD icon in the device menu and open files just like on any other device.</p></div>
 </div>
 
 <div class="callout amber"><div class="h">Copy large files one at a time</div>
@@ -154,7 +152,7 @@ other off.</div>
 <p>Yes — the internal-HDD bus contention is only <i>between the two HDD schemes</i>. Whichever HDD path you choose can
 run happily at the same time as USB, i.LINK and SMB. Note two other exclusions elsewhere in SMS: <b>MX4SIO and
 MMCE</b> share the memory-card (SIO2) bus, so only one of those two runs at once; and the exFAT/ATA HDD is a
-<code>massN:</code> device like USB and MX4SIO, so they simply each take their own slot in that shared namespace.</p>
+<code>ataN:</code> device next to USB and MX4SIO, each under its own name.</p>
 </details>
 
 <h2 id="enabling">Enabling &amp; tips</h2>
@@ -162,7 +160,7 @@ MMCE</b> share the memory-card (SIO2) bus, so only one of those two runs at once
 settings menu:</p>
 <ul class="checklist">
 <li><b>Autostart HDD APA</b> — brings up the classic APA/PFS path at boot and lists the drive's PFS partitions.</li>
-<li><b>Autostart HDD BDM</b> — brings up the exFAT drive over ATA at boot as a <code>massN:</code> device.</li>
+<li><b>Autostart HDD BDM</b> — brings up the exFAT drive over ATA at boot as a <code>ataN:</code> device.</li>
 <li><b>Start HDD … now</b> — when a device isn't already running, SMS also offers an on-demand start item, so you can
 bring the HDD up without a reboot. Handy for testing which scheme your drive actually mounts.</li>
 </ul>
@@ -190,7 +188,7 @@ fitted. Without them, SMS is perfectly happy on <a href="usb.html">USB</a>, <a h
 <h2 id="related">Related pages</h2>
 <div class="grid">
 <a class="tile" href="devices.html"><span class="icon icon-folder" aria-hidden="true"></span><b>Devices Overview</b><span>How every source fits together</span></a>
-<a class="tile" href="usb.html"><span class="icon icon-usb" aria-hidden="true"></span><b>USB</b><span>The other big <code>massN:</code> device</span></a>
+<a class="tile" href="usb.html"><span class="icon icon-usb" aria-hidden="true"></span><b>USB</b><span>The other big BDM device</span></a>
 <a class="tile" href="ilink.html"><span class="icon icon-http" aria-hidden="true"></span><b>i.LINK</b><span>FireWire storage, also BDM mass</span></a>
 <a class="tile" href="settings.html"><span class="icon icon-settings" aria-hidden="true"></span><b>Settings Reference</b><span>Every autostart toggle</span></a>
 </div>

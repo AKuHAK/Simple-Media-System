@@ -32,7 +32,7 @@ prefix = r'''
 #define BDM 1
 #define MX4SIO_RD_CHUNK 4096
 typedef uint64_t u64;
-static u64 g_Timer;
+static u64 g_SMSTimer;
 typedef struct {
  void *m_pData;
  unsigned m_BufSize,m_CurBuf;
@@ -41,14 +41,14 @@ typedef struct {
 static int result=4096;
 static unsigned request_limit=4096;
 static int fileXioRead(int fd,void *buf,unsigned n) {
- (void)fd;assert(n<=request_limit);g_Timer+=8;
+ (void)fd;assert(n<=request_limit);g_SMSTimer+=8;
  if(result<0)return result;
  if(n>(unsigned)result)n=result;
  memset(buf,0x5A,n);return n;
 }
 static int fioRead(int fd,void *buf,unsigned n) { return fileXioRead(fd,buf,n); }
 static unsigned wait_delay;
-static void WaitSema(int id) { if(id==1)g_Timer+=wait_delay; }
+static void WaitSema(int id) { if(id==1)g_SMSTimer+=wait_delay; }
 static void SignalSema(int id) { assert(id==2); }
 '''
 main = r'''
@@ -67,7 +67,7 @@ int main(void) {
  /* Zero bytes are EOF, not a device error. */
  result=0;assert(STIO_Fill(&ctx)==0 && priv.m_ReadErrors==1);
  /* Both a non-BDM fio refill and the low 32-bit timer wrap are accounted. */
- memset(&priv,0,sizeof(priv));ctx.m_BufSize=4096;result=4096;g_Timer=0xFFFFFFF8ULL;
+ memset(&priv,0,sizeof(priv));ctx.m_BufSize=4096;result=4096;g_SMSTimer=0xFFFFFFF8ULL;
  assert(STIO_Fill(&ctx)==4096);
  assert(priv.m_ReadCalls==1 && priv.m_ReadMs==8 && priv.m_RefillMs==8);
  SMS_RingBuffer ring={0};ring.m_Sema[1]=1;ring.m_Sema[2]=2;

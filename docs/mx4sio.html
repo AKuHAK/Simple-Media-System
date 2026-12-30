@@ -23,13 +23,13 @@
 <main class="content" id="main" tabindex="-1">
 <h1>MX4SIO (microSD)</h1>
 <p class="lead"><b>MX4SIO</b> is a microSD adapter that plugs into the PlayStation 2's memory-card slot and talks
-to the console over its <b>SIO2</b> bus. This build of SMS mounts the card as a <code>massN:</code> device and
+to the console over its <b>SIO2</b> bus. This build of SMS mounts the card as a <code>mx4sioN:</code> device and
 plays media straight off it — video, audio and pictures — <b>reliably</b>. Working MX4SIO playback is the
 headline feature of this fork, and the card gets its own device icon in the menu so you can tell it apart from USB.</p>
 
 <div class="callout info"><div class="h">ℹ MX4SIO is not MMCE</div>
 Two very different SD-card adapters live in the memory-card slot. <b>MX4SIO</b> is an SD/SPI adapter that SMS reads
-as a <b>BDM mass-storage device</b> (<code>massN:</code>), sharing that namespace with USB, exFAT HDD and i.LINK.
+as a <b>BDM mass-storage device</b> (<code>mx4sioN:</code>), like USB, exFAT HDD and i.LINK.
 An <b>MMCE</b> device (SD2PSX or MemCard PRO2) speaks a different protocol and mounts as <code>mmce0:</code> /
 <code>mmce1:</code>. Because both sit on the same SIO2 / memory-card bus, <b>only one can be active at a time</b>.
 If you own an SD2PSX or MemCard PRO2, see <a href="mmce.html">MMCE (SD2PSX)</a> instead.</div>
@@ -38,11 +38,11 @@ If you own an SD2PSX or MemCard PRO2, see <a href="mmce.html">MMCE (SD2PSX)</a> 
 <p>An MX4SIO adapter takes a microSD card and presents it to the PS2 through the memory-card slot, communicating
 over the console's <b>SIO2</b> controller bus (the same bus the pad and memory card use). To SMS the card looks
 like any other <b>BDM</b> (Block Device Manager) mass-storage volume: it is mounted from the FAT/exFAT layer and
-surfaces as <code>massN:</code>, exactly the abstraction USB, exFAT-over-ATA and i.LINK all share. That means SMS
+surfaces as <code>mx4sioN:</code> through the same layer as USB, exFAT-over-ATA and i.LINK. That means SMS
 does not need a special "MX4SIO file browser" — it simply browses the card's raw filesystem and plays whatever
 media files it finds, wherever they sit. There is no mandatory folder tree to build.</p>
 
-<p>In the device menu the card appears with the same <code>massN:</code> naming as the other mass devices, where
+<p>In the device menu the card appears as <code>mx4sio0:</code>, where
 <code>N</code> is <code>0</code>, <code>1</code>, <code>2</code>… depending on what else is mounted. Point the browser
 at the card, walk into your folders, and open a file.</p>
 
@@ -120,7 +120,7 @@ to page-scroll, <b>Cross</b> to open a file or folder, and <b>Triangle</b> to st
 back to the device menu).</p>
 
 <div class="callout info"><div class="h">ℹ Telling MX4SIO apart from USB</div>
-USB and MX4SIO both live in the <code>massN:</code> namespace, so under the hood they are the same kind of device.
+USB and MX4SIO are both BDM devices, so under the hood they work the same way.
 SMS keeps them visually distinct in the device bar by giving MX4SIO its <b>own icon</b> — so even with a USB stick
 and an MX4SIO card mounted at the same time, you can see at a glance which one you are on.</div>
 
@@ -132,8 +132,8 @@ they use different drivers and mount under different names.</p>
 <thead><tr><th>&nbsp;</th><th>MX4SIO</th><th>MMCE (SD2PSX / MemCard PRO2)</th></tr></thead>
 <tbody>
 <tr><td>Card type</td><td>microSD in an SD/SPI adapter</td><td>SD card in an SD2PSX or MemCard PRO2</td></tr>
-<tr><td>How SMS sees it</td><td>BDM mass storage — <code>massN:</code></td><td>MMCE device — <code>mmce0:</code> / <code>mmce1:</code></td></tr>
-<tr><td>Shares the slot with</td><td>USB / HDD / i.LINK (the <code>massN:</code> pool)</td><td>Its own <code>mmce</code> namespace</td></tr>
+<tr><td>How SMS sees it</td><td>BDM mass storage — <code>mx4sioN:</code></td><td>MMCE device — <code>mmce0:</code> / <code>mmce1:</code></td></tr>
+<tr><td>Handled together with</td><td>USB / HDD / i.LINK (BDM)</td><td>Its own <code>mmce</code> namespace</td></tr>
 <tr><td>Enable via</td><td>Autostart MX4SIO / Start MX4SIO now</td><td>Autostart MMCE / Start MMCE now</td></tr>
 <tr><td>Device icon</td><td>Its own icon, distinct from USB</td><td>Its own icon</td></tr>
 </tbody>

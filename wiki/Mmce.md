@@ -24,7 +24,7 @@ Both MMCE adapters and [MX4SIO](https://nathanneurotic.github.io/Simple-Media-Sy
 | --- | --- | --- |
 | Hardware | SD2PSX or MemCard PRO2 adapter | MX4SIO (a.k.a. SIO2SD) microSD adapter |
 | How SMS reads it | The **bbsan2k MMCE protocol** | The MX4SIO block-device (**BDM**) driver |
-| Appears as | `mmce0:` / `mmce1:` | `massN:` (shared with USB, ATA, i.LINK) |
+| Appears as | `mmce0:` / `mmce1:` | `mx4sio0:` |
 | Enable with | **Autostart MMCE** | **Autostart MX4SIO** |
 
 Only one memory-card-slot SD device at a time
@@ -110,7 +110,7 @@ Select a video, track or picture and press **Cross** to play it. During playback
 
 **MMCE** (Memory Card Mass-storage Emulation) is a protocol created by **bbsan2k** for SD-card adapters that plug into the PS2's memory-card slot. The adapter presents its SD card to a dedicated IOP driver over a small custom command set that SMS speaks directly. The **SD2PSX** and **MemCard PRO2** both implement it, and SMS mounts what they expose as `mmce0:` / `mmce1:`.
 
-**MX4SIO** is a different SD-in-memory-card adapter. It is driven as a **block device** (BDM) and mounts into the `massN:` namespace shared with USB, ATA and i.LINK — not as an `mmceN:` device. The two are entirely distinct: each needs its own driver, and because they share the console's memory-card bus, only one can be active at a time.
+**MX4SIO** is a different SD-in-memory-card adapter. It is driven as a **block device** (BDM) and mounts as `mx4sio0:` — not as an `mmceN:` device. The two are entirely distinct: each needs its own driver, and because they share the console's memory-card bus, only one can be active at a time.
 
 </details>
 

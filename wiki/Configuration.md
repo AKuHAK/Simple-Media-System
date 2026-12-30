@@ -10,7 +10,7 @@ The active configuration follows the launch path when SMS can remount it. A memo
 | SMB, developer `host:`, optical launch, or a boot mass device that SMS cannot remount after IOP reset | Fallback resolution: an available memory card can retain the card config; otherwise SMS searches writable USB/MMCE roots for an existing `SMS.cfg`, then prefers a USB target, then MMCE. The card path is the final fallback. |
 | No usable launch directory | The configured memory-card default, normally `mc0:/SMS/SMS.cfg` (the selected card slot can differ). |
 
-Examples: `mass0:/APPS/SMS/SMS.elf` normally uses `mass0:/APPS/SMS/SMS.cfg`; `mc1:/APPS/SMS.elf` normally uses `mc1:/APPS/SMS.cfg`. BDM mass numbering can change across boots. A UDPFS server must permit writes for config saved there; an unreachable/read-only boot source can cause fallback.
+Examples: `usb0:/APPS/SMS/SMS.elf` normally uses `usb0:/APPS/SMS/SMS.cfg`; `mc1:/APPS/SMS.elf` normally uses `mc1:/APPS/SMS.cfg`. With several drives of one kind their numbers can change across boots. A UDPFS server must permit writes for config saved there; an unreachable/read-only boot source can cause fallback.
 
 SMS remounts filesystem boot devices before its second settings load. That is why a saved skin or display setting may load later than the first boot screen. The October repaint fix addresses that sequence; [the reported restart case still needs acceptance](https://nathanneurotic.github.io/Simple-Media-System/known-issues.html#skin).
 

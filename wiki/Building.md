@@ -7,12 +7,12 @@ You do not need a compiler to run SMS. Use [the prebuilt downloads](https://nath
 ## Prerequisites
 
 - Docker running on your host and a source checkout, including `irx/`, artwork and fonts.
-- The known-working `ps2dev/ps2dev:v1.0` image for the application, using EE GCC 3.2.3. Do not silently replace it with a current SDK or LLVM build.
+- The `ghcr.io/ps2homebrew/ps2homebrew:main` image with the current PS2SDK and EE GCC 15. CI pins it by digest in `.github/workflows/compilation.yml`; use the same digest to repeat a CI build. The old `ps2dev/ps2dev:v1.0` (EE GCC 3.2.3) no longer builds this source.
 - A separate checkout/build directory when comparing variants. Changing make flags without cleaning can reuse objects built for a different variant.
 
 ## The pinned application toolchain
 
-The old Alpine image can compile SMS, but its musl runtime cannot run modern GitHub Actions JavaScript steps. CI checks out and uploads on the host and runs only make inside Docker. A tag selects the expected toolchain; verify actual output hashes rather than assuming a tag alone guarantees every future build is identical.
+CI checks out and uploads on the host and runs only make inside Docker. A tag selects the expected toolchain; verify actual output hashes rather than assuming a tag alone guarantees every future build is identical.
 
 ## Standard and packed builds
 
@@ -21,14 +21,13 @@ The old Alpine image can compile SMS, but its musl runtime cannot run modern Git
 ```
 git clone https://github.com/NathanNeurotic/Simple-Media-System.git
 cd Simple-Media-System
-docker run --rm -v "$PWD":/src -w /src ps2dev/ps2dev:v1.0 \
-  sh -c 'apk add --no-cache build-base git zip && make all pack'
+docker run --rm -v "$PWD":/src -w /src ghcr.io/ps2homebrew/ps2homebrew:main make all pack
 ```
 
 ### Windows PowerShell
 
 ```
-docker run --rm -v "${PWD}:/src" -w /src ps2dev/ps2dev:v1.0 sh -c 'apk add --no-cache build-base git zip && make all pack'
+docker run --rm -v "${PWD}:/src" -w /src ghcr.io/ps2homebrew/ps2homebrew:main make all pack
 ```
 
 Run the PowerShell command from the repository root. Shell quoting and line continuation differ from POSIX/cmd.exe; do not copy the backslash-continued command into cmd.exe unchanged.

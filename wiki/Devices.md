@@ -4,7 +4,7 @@ SMS is a media player that browses the **raw filesystem** of whatever storage yo
 
 ℹ The short version
 
- A fresh config has **optional Autostart choices off** — you switch on the sources you actually use, either permanently (**Autostart**) or once (**Start now**). USB, MX4SIO, ATA/exFAT and i.LINK are all "BDM mass" devices and share the `massN:` naming (`mass0:`, `mass1:`, …). MMCE cards get their own `mmce0:`/`mmce1:`, while the folder-served network drive mounts as `udpfs:`. MX4SIO and MMCE share SIO2; APA and ATA/exFAT share ATA; and SMB/host and UDPFS provide two mutually exclusive network stacks. Choose only one member of each pair per boot.
+ A fresh config has **optional Autostart choices off** — you switch on the sources you actually use, either permanently (**Autostart**) or once (**Start now**). USB, MX4SIO, ATA/exFAT and i.LINK are all "BDM mass" devices and are named after their kind: `usb0:`, `ata0:`, `mx4sio0:`, `ilink0:`. MMCE cards get their own `mmce0:`/`mmce1:`, while the folder-served network drive mounts as `udpfs:`. MX4SIO and MMCE share SIO2; APA and ATA/exFAT share ATA; and SMB/host and UDPFS provide two mutually exclusive network stacks. Choose only one member of each pair per boot.
 
 ## The device bar
 
@@ -30,8 +30,8 @@ Each source mounts under a short device name, the same style of prefix PS2 homeb
 
 | Mount name | What it is |
 | --- | --- |
-| `mass0:`, `mass1:`, … | **BDM mass storage.** USB, MX4SIO microSD, ATA/exFAT internal HDD and i.LINK drives all share this one namespace. The number (`N` = 0, 1, 2…) is assigned in the order the volumes are discovered, *not* by which kind of device it is — so `mass0:` might be USB on one boot and your MX4SIO card on another, depending on what started first. |
-| `mmce0:`, `mmce1:` | **MMCE cards.** An SD2PSX or MemCard PRO2 in memory-card slot 1 or slot 2. MMCE is not a BDM mass device, so it keeps its own name rather than joining the `massN:` pool. |
+| `usb0:`, `ata0:`, `mx4sio0:`, `ilink0:` | **BDM mass storage.** USB, ATA/exFAT internal HDD, MX4SIO microSD and i.LINK drives. Every kind has its own numbers, in the order its volumes are found: a second USB volume is `usb1:`. The old common name `mass0:` is still accepted when another program starts SMS with it. |
+| `mmce0:`, `mmce1:` | **MMCE cards.** An SD2PSX or MemCard PRO2 in memory-card slot 1 or slot 2. MMCE is not a BDM mass device, so it keeps its own name like the others. |
 | `hdd0:` | **Internal HDD (APA/PFS).** The classic Sony hard-drive path, where SMS reads media from a PFS partition on the drive's APA table. |
 | `cdfs` | **CD/DVD data disc.** A burned or pressed data disc (including DVD-Video), read through the console's optical drive. |
 | `cdda` | **Audio CD.** Red-book audio tracks from a music CD. |
@@ -39,9 +39,9 @@ Each source mounts under a short device name, the same style of prefix PS2 homeb
 | `udpfs:` | **UDPFS network drive.** A PC folder served by the UDPFS card in PS2-Servers and discovered automatically over Ethernet. This is file-level UDPFS, not an emulated disk or UDPBD image. |
 | `host:` | **ps2link host.** Files served from a PC over ps2link — a developer/testing path, not something you use for everyday playback. |
 
-The `massN:` number can move
+The number can move
 
- Because BDM volumes are numbered in discovery order, a device's number is not fixed forever. If you rely on the icons on the device bar you'll never have to think about it — each running BDM device shows its own icon (USB, MX4SIO, ATA/HDD, i.LINK) so you pick the source visually, and SMS browses the volume behind that icon regardless of its `massN:` number.
+ The volumes of one kind are numbered in discovery order, so with two USB drives their numbers are not fixed forever. If you rely on the icons on the device bar you'll never have to think about it — each running BDM device shows its own icon (USB, MX4SIO, ATA/HDD, i.LINK) so you pick the source visually, and SMS browses the volume behind that icon regardless of its number.
 
 ## Autostart vs Start now
 
@@ -77,7 +77,7 @@ MX4SIO ⇄ MMCE — the memory-card / SIO2 bus
 
 APA HDD ⇄ ATA/exFAT HDD — the internal ATA bus
 
- The classic [internal HDD](https://nathanneurotic.github.io/Simple-Media-System/hdd.html) path (APA/PFS, `hdd0:`) and the modern **ATA/exFAT** path (which appears as a BDM `massN:` device) both drive the console's internal **ATA** bus. They can't run together — **whichever starts first owns the bus**, and the other backs off. Pick the one that matches how your internal drive is formatted: APA/PFS for a classic Sony-partitioned drive, ATA/exFAT for a drive formatted exFAT.
+ The classic [internal HDD](https://nathanneurotic.github.io/Simple-Media-System/hdd.html) path (APA/PFS, `hdd0:`) and the modern **ATA/exFAT** path (which appears as `ata0:`) both drive the console's internal **ATA** bus. They can't run together — **whichever starts first owns the bus**, and the other backs off. Pick the one that matches how your internal drive is formatted: APA/PFS for a classic Sony-partitioned drive, ATA/exFAT for a drive formatted exFAT.
 
 SMB / host ⇄ UDPFS — one Ethernet stack per boot
 
@@ -89,12 +89,12 @@ Every storage backend SMS can read, side by side. Click a device to open its ful
 
 | Device | Bus / how it connects | Filesystem | Mount name | Notes |
 | --- | --- | --- | --- | --- |
-| [USB](https://nathanneurotic.github.io/Simple-Media-System/usb.html) | USB port (BDM mass) | FAT32 / exFAT | `massN:` | The everyday, no-extras source. Works on any PS2 with a USB port. |
-| [MX4SIO](https://nathanneurotic.github.io/Simple-Media-System/mx4sio.html) | Memory-card slot / SIO2 (BDM mass) | FAT32 / exFAT | `massN:` | microSD in an MX4SIO adapter. Playback works in this fork — the headline feature. Excludes MMCE. |
+| [USB](https://nathanneurotic.github.io/Simple-Media-System/usb.html) | USB port (BDM mass) | FAT32 / exFAT | `usbN:` | The everyday, no-extras source. Works on any PS2 with a USB port. |
+| [MX4SIO](https://nathanneurotic.github.io/Simple-Media-System/mx4sio.html) | Memory-card slot / SIO2 (BDM mass) | FAT32 / exFAT | `mx4sioN:` | microSD in an MX4SIO adapter. Playback works in this fork — the headline feature. Excludes MMCE. |
 | [Internal HDD — APA](https://nathanneurotic.github.io/Simple-Media-System/hdd.html) | Internal ATA (APA/PFS) | PFS on an APA partition | `hdd0:` | Classic Sony hard-drive path; SMS lists the drive's PFS partitions and mounts the one you pick. Excludes the ATA/exFAT path. |
-| [Internal HDD — ATA/exFAT](https://nathanneurotic.github.io/Simple-Media-System/hdd.html) | Internal ATA (BDM mass) | exFAT | `massN:` | Modern exFAT internal drive over ATA — added in this fork. Excludes the APA path. |
-| [i.LINK](https://nathanneurotic.github.io/Simple-Media-System/ilink.html) | i.LINK / IEEE 1394 (BDM mass) | FAT32 / exFAT | `massN:` | A FireWire drive on models with an i.LINK port. Added in this fork. |
-| [MMCE](https://nathanneurotic.github.io/Simple-Media-System/mmce.html) | Memory-card slot / SIO2 (non-BDM) | Handled by the MMCE device | `mmce0:` / `mmce1:` | SD2PSX or MemCard PRO2. Its own device, not `massN:`. Excludes MX4SIO. |
+| [Internal HDD — ATA/exFAT](https://nathanneurotic.github.io/Simple-Media-System/hdd.html) | Internal ATA (BDM mass) | exFAT | `ataN:` | Modern exFAT internal drive over ATA — added in this fork. Excludes the APA path. |
+| [i.LINK](https://nathanneurotic.github.io/Simple-Media-System/ilink.html) | i.LINK / IEEE 1394 (BDM mass) | FAT32 / exFAT | `ilinkN:` | A FireWire drive on models with an i.LINK port. Added in this fork. |
+| [MMCE](https://nathanneurotic.github.io/Simple-Media-System/mmce.html) | Memory-card slot / SIO2 (non-BDM) | Handled by the MMCE device | `mmce0:` / `mmce1:` | SD2PSX or MemCard PRO2. Its own device, not a BDM one. Excludes MX4SIO. |
 | [SMB network](https://nathanneurotic.github.io/Simple-Media-System/smb.html) | Network adapter (Ethernet) | SMB / CIFS share | `smb:` | A Windows or Samba shared folder, set up fully on-screen. Needs a network adapter. |
 | [UDPFS network drive](https://nathanneurotic.github.io/Simple-Media-System/network.html#udpfs) | Network adapter (Ethernet) | PC folder via UDPFS / UDPRDMA | `udpfs:` | Automatic LAN discovery of a folder served by PS2-Servers' UDPFS card. File-level service, not UDPBD. Excludes SMB/host for that boot. |
 | [CD / DVD](https://nathanneurotic.github.io/Simple-Media-System/cd-dvd.html) | Optical drive | ISO 9660 (incl. DVD-Video) | `cdfs` | A burned or pressed data disc, read through the console's own drive. |
@@ -122,9 +122,9 @@ Use **Save settings** after changes. On a remountable launch source, `SMS.cfg` n
 
  Clearing the config resets SMS to defaults — meaning **optional Autostart choices are off** ; a remounted boot source may still appear in the device bar. See the [Settings Reference](https://nathanneurotic.github.io/Simple-Media-System/settings.html) for exactly what's stored and how to reset it.
 
-<details><summary>Why do USB, MX4SIO, ATA and i.LINK all share  massN: ?</summary>
+<details><summary>What do USB, MX4SIO, ATA and i.LINK have in common?</summary>
 
-Under the hood, those four are handled by the PS2 homebrew **BDM** (Block Device Manager) layer: each provides a block device, and a shared FAT/exFAT filesystem driver mounts the volumes it finds as `mass0:`, `mass1:`, and so on. Because they all present the same kind of block device, SMS treats them uniformly — the same browse-and-play code path works for a USB stick, an MX4SIO card, an exFAT internal drive or a FireWire disk. The device bar still shows a distinct icon for each so you always know which physical source you're looking at, even though they share a naming scheme.
+Under the hood, those four are handled by the PS2 homebrew **BDM** (Block Device Manager) layer: each provides a block device, and a shared FAT/exFAT filesystem driver mounts the volumes it finds under the name of their kind, such as `usb0:` or `ata0:`. Because they all present the same kind of block device, SMS treats them uniformly — the same browse-and-play code path works for a USB stick, an MX4SIO card, an exFAT internal drive or a FireWire disk. The device bar still shows a distinct icon for each so you always know which physical source you're looking at.
 
 </details>
 

@@ -74,6 +74,26 @@ unsigned int g_UdpfsFlags;   /* bit0 = TRANSIENT "raise the mount event" ( SMS_G
 unsigned int g_MmceFlags;   /* pending MMCE connect events: bit0 = mmce0:, bit1 = mmce1: */
 #endif
 
+static const char* const s_BDMType[] = { "usb", "ata", "mx4sio", "ilink" };
+
+int SMS_IsBDMPath ( const char* apPath ) {
+
+ int i;
+
+ if ( !apPath ) return 0;
+
+ for ( i = 0; i < 4; ++i ) {
+
+  int lLen = strlen ( s_BDMType[ i ] );
+
+  if (  !strncmp ( apPath, s_BDMType[ i ], lLen ) && ( apPath[ lLen ] == ':' || ( apPath[ lLen ] >= '0' && apPath[ lLen ] <= '9' ) )  ) return 1;
+
+ }  /* end for */
+
+ return !strncmp ( apPath, "mass", 4 );   /* how other loaders still name the drive they start SMS from */
+
+}  /* end SMS_IsBDMPath */
+
 #ifdef BDM
 #include <fileXio_rpc.h>
 extern unsigned char filexio_irx [];
@@ -676,25 +696,6 @@ int SMS_IOPStartInet ( void ) {
  * numbering ), so a drive that is plugged in again returns to the same slot. */
 char g_BDMDev[ SMS_BDM_SLOTS ][ 12 ];
 
-static const char* const s_BDMType[] = { "usb", "ata", "mx4sio", "ilink" };
-
-int SMS_IsBDMPath ( const char* apPath ) {
-
- int i;
-
- if ( !apPath ) return 0;
-
- for ( i = 0; i < 4; ++i ) {
-
-  int lLen = strlen ( s_BDMType[ i ] );
-
-  if (  !strncmp ( apPath, s_BDMType[ i ], lLen ) && ( apPath[ lLen ] == ':' || ( apPath[ lLen ] >= '0' && apPath[ lLen ] <= '9' ) )  ) return 1;
-
- }  /* end for */
-
- return !strncmp ( apPath, "mass", 4 );   /* how other loaders still name the drive they start SMS from */
-
-}  /* end SMS_IsBDMPath */
 
 static int _bdm_present ( const char* apName ) {
 

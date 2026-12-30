@@ -89,7 +89,7 @@ typedef struct { int m_SampleRate,m_nChannels,m_BitRate; } SMS_AudioInfo;
 static char g_CWD[1024]="mass0:/music",g_SlashStr[]="/",g_pM3UStr[]="M3U";
 static char g_pExtM3UStr[]="#EXTM3U",g_pExtInfStr[]="#EXTINF",g_pPercDStr[]="%u";
 static struct { unsigned m_PlayerFlags; } g_Config;
-static int g_CMedia,g_RandSeed,g_Timer;
+static int g_CMedia,g_RandSeed,g_SMSTimer;
 static void *g_pCDDACtx;
 static unsigned g_RandSeq[]={2,0,0},g_RandIdx;
 static unsigned SMS_rand(void) { return g_RandIdx<3?g_RandSeq[g_RandIdx++]:0; }

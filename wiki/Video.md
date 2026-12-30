@@ -59,7 +59,7 @@ Opening a movie is a three-key affair: pick the device, walk into the folder, pr
 
 ### Pick the device
 
-SMS opens on the **device menu** — the top row of device icons. Use **Left** / **Right** to highlight the device your movie lives on (a `massN:` device for USB / MX4SIO / HDD-exFAT / i.LINK, an `mmce0:` card, the internal `hdd0:`, a CD/DVD, `smb:` or `udpfs:`). If the device you want is not listed, it may not be started yet — see [Devices Overview](https://nathanneurotic.github.io/Simple-Media-System/devices.html) for the Autostart toggles and the "Start <device> now" option.
+SMS opens on the **device menu** — the top row of device icons. Use **Left** / **Right** to highlight the device your movie lives on (`usb0:`, `mx4sio0:`, `ata0:` for HDD-exFAT or `ilink0:`, an `mmce0:` card, the internal `hdd0:`, a CD/DVD, `smb:` or `udpfs:`). If the device you want is not listed, it may not be started yet — see [Devices Overview](https://nathanneurotic.github.io/Simple-Media-System/devices.html) for the Autostart toggles and the "Start <device> now" option.
 
 ### Enter the file list
 
